@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-rxt23v6u> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Skram Studios makes skram and its companions."><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20width%3D%22100%22%20height%3D%22100%22%20role%3D%22img%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20fill%3D%22%23334155%22%20d%3D%22M50%2012%20L86%2042%20a5%205%200%200%201%202%204%20V80%20a8%208%200%200%201-8%208%20H20%20a8%208%200%200%201-8-8%20V46%20a5%205%200%200%201%202-4%20Z%20M50%2048%20C44%2040%2032%2042%2032%2052%20C32%2061%2042%2066%2050%2074%20C58%2066%2068%2061%2068%2052%20C68%2042%2056%2040%2050%2048%20Z%22%2F%3E%3C%2Fsvg%3E"><meta name="build-sha" content="dev"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;family=JetBrains%20Mono:wght@400;700&amp;display=swap" rel="stylesheet"><title>Share a local build for review · Walkthroughs | Skram Studios</title><style>
+:root {
+  --color-primary: #334155;
+  --color-secondary: #64748B;
+  --color-accent: #475569;
+  --color-background: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-border: #E2E8F0;
+  --color-text: #0F172A;
+  --color-muted: #64748B;
+  --color-success: #16A34A;
+  --color-warning: #F59E0B;
+  --color-error: #DC2626;
+  --color-checked-text: #ffffff;
+  
+  --color-success-bg: color-mix(in srgb, #16A34A 12%, #F8FAFC);
+  --color-success-border: color-mix(in srgb, #16A34A 30%, #F8FAFC);
+  --color-warning-bg: color-mix(in srgb, #F59E0B 14%, #F8FAFC);
+  --color-warning-border: color-mix(in srgb, #F59E0B 30%, #F8FAFC);
+  --color-error-bg: color-mix(in srgb, #DC2626 12%, #F8FAFC);
+  --color-error-border: color-mix(in srgb, #DC2626 30%, #F8FAFC);
+  
+  --color-surface-raised: color-mix(in srgb, #FFFFFF 96%, #0F172A);
+  
+  --color-card-background: #FFFFFF;
+  --color-info: #64748B;
+  --color-info-bg: color-mix(in srgb, #64748B 12%, #F8FAFC);
+  --color-info-border: color-mix(in srgb, #64748B 30%, #F8FAFC);
+  --color-muted-bg: color-mix(in srgb, #64748B 12%, #F8FAFC);
+  --color-muted-border: color-mix(in srgb, #64748B 30%, #F8FAFC);
+  --color-accent-muted: color-mix(in srgb, #475569 60%, #F8FAFC);
+  --color-accent-bright: color-mix(in srgb, #475569 85%, white);
+  --color-warm: color-mix(in srgb, #475569 70%, #E7A03C);
+  --color-cool: color-mix(in srgb, #475569 70%, #3C7CE7);
+  --font-numeric: 'Manrope', system-ui, sans-serif;
+  --border-radius: 16px;
+  --card-radius: 20px;
+  --button-radius: 8px;
+  --max-width: 1280px;
+  --color-bg-tint: color-mix(in srgb, #334155 4%, #F8FAFC);
+  --color-bg-deep: #0B0B1F;
+  --color-primary-soft: color-mix(in srgb, #334155 8%, #F8FAFC);
+  --color-line: #E2E8F0;
+  --color-line-soft: color-mix(in srgb, #E2E8F0 50%, transparent);
+  --shadow: 0 1px 3px color-mix(in srgb, #334155 14%, transparent),
+            0 1px 2px color-mix(in srgb, #334155 10%, transparent);
+  --shadow-lg: 0 8px 24px color-mix(in srgb, #334155 18%, transparent);
+}
+html {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-weight: 600;
+}
+code, pre {
+  font-family: 'JetBrains Mono', monospace;
+}
+</style><link rel="stylesheet" href="/_astro/BaseLayout.CQUqlof3.css"><link rel="stylesheet" href="/_astro/DocsPage.PZrv6dPE.css"></head> <body data-astro-cid-rxt23v6u> <header> <a href="/">Skram Studios</a>  · <a href="/skram">skram</a> · <a href="/vault">skram-vault</a> · <a href="/tunnel">skram-tunnel</a> · <a href="/chat">skram-chat</a>
+· <a href="/changelog">Changelog</a> </header> <main data-astro-cid-rxt23v6u>  <div class="skram-sidebar-layout" data-astro-cid-u676xv4f> <aside class="skram-sidebar-layout-nav" aria-label="Walkthroughs navigation" data-astro-cid-u676xv4f>  <a class="docs-nav-home" href="/walkthroughs">Walkthroughs</a> <div class="skram-search"> <pagefind-config instance="docs-walkthroughs" bundle-path="/pagefind/"></pagefind-config> <script type="module" src="/_astro/PagefindConfig.astro_astro_type_script_index_0_lang.CaARqD8S.js"></script> <pagefind-searchbox placeholder="Search Walkthroughs…" instance="docs-walkthroughs" class="skram-search-box"></pagefind-searchbox> </div> <ul class="skram-sidebar-list" data-astro-cid-cl3i2tig> <li data-astro-cid-cl3i2tig> <a href="/walkthroughs" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Overview </a>  </li><li data-astro-cid-cl3i2tig> <a href="/walkthroughs/spread-verification" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Spread verification across machines </a>  </li><li data-astro-cid-cl3i2tig> <a href="/walkthroughs/share-local-build" class="skram-sidebar-link current" aria-current="page" data-astro-cid-cl3i2tig> Share a local build for review </a>  </li><li data-astro-cid-cl3i2tig> <a href="/walkthroughs/secrets-in-every-worktree" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Secrets in every worktree, no .env files </a>  </li><li data-astro-cid-cl3i2tig> <a href="/walkthroughs/human-in-the-loop" class="skram-sidebar-link" data-astro-cid-cl3i2tig> The person in the loop, from anywhere </a>  </li><li data-astro-cid-cl3i2tig> <a href="/walkthroughs/specs-to-shipped" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Specs to shipped, with Matt Pocock&#39;s skills </a>  </li> </ul>  </aside> <article class="skram-sidebar-layout-main" data-pagefind-body data-astro-cid-u676xv4f>    <nav class="skram-breadcrumb" aria-label="Breadcrumb" data-astro-cid-7urytebm> <ol data-astro-cid-7urytebm> <li data-astro-cid-7urytebm><a href="/walkthroughs" data-astro-cid-7urytebm>Walkthroughs</a></li> <li data-astro-cid-7urytebm> <span aria-current="page" data-astro-cid-7urytebm>Share a local build for review</span> </li> </ol> </nav> <div class="docs-body"><h1 id="share-a-local-build-for-review">Share a local build for review</h1>
+<p>You have a build running on your laptop and a reviewer on a phone. This walkthrough brings <a href="https://github.com/skramstudios/postcard">Postcard</a>, a small demo app with a Zitadel sign-in, up through skram, shares it and its sign-in on one public URL with skram-tunnel, checks the link, and hands it to the phone. The phone opens the link, signs in as Postcard’s demo user, and books a stay.</p>
+<p>The film shows two things at once: a terminal on the laptop, and a phone beside it. Both come from one real run, in a sandbox. The tunnel is a free Cloudflare Quick Tunnel, so it needs no account, and its hostname and access code change on every run. The ones in the film are gone.</p>
+<figure class="skram-recording skram-recording--video"><video src="/walkthroughs/_assets/share-local-build/share-local-build.webm" poster="/walkthroughs/_assets/share-local-build/share-local-build.jpg" controls muted playsinline preload="metadata" aria-label="A terminal brings Postcard up, shares it with skram-tunnel and verifies the link, while a phone opens the link, signs in and books a stay"></video><figcaption class="skram-recording-caption">Postcard (commit ca9c779) shared from a laptop with skram-tunnel 0.5.1 on a free Cloudflare Quick Tunnel, then opened, signed in to and booked on sam's phone through the link. One real run, skram 0.24.0. The tunnel's hostname and access code are new on every run.</figcaption></figure>
+<h2 id="set-up">Set up</h2>
+<p>You need skram, <a href="/tunnel">skram-tunnel</a> and Docker on the laptop. skram-tunnel runs Traefik and the tunnel as containers beside Postcard’s.</p>
+<p>Clone Postcard once, before the film starts:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> clone</span><span style="color:#9ECBFF"> https://github.com/skramstudios/postcard</span><span style="color:#9ECBFF"> ~/postcard</span></span></code></pre></div>
+<p>Then add Postcard to <code>~/.config/skram/config.yaml</code>. <code>lane_values: postcard</code> is how <code>stack-up</code> hands the sign-in’s client id to later jobs.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">projects</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  postcard</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    path</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/postcard</span></span>
+<span class="line"><span style="color:#85E89D">    script</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">ops.sh</span></span>
+<span class="line"><span style="color:#85E89D">    resource</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">docker-vm</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">postcard</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#85E89D">    tools</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">docker</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#85E89D">    ephemeral</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">help</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">status</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#85E89D">    secrets</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">postcard/SESSION_SECRET</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#85E89D">    lane_values</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">postcard</span></span></code></pre></div>
+<p>The film’s sandbox has no vault, so its config holds a freshly generated <code>SESSION_SECRET</code> under <code>env:</code> instead of <code>secrets:</code>. <a href="https://github.com/skramstudios/postcard#readme">Postcard’s README</a> explains the secret.</p>
+<h2 id="check-the-versions">Check the versions</h2>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#79B8FF"> --version</span></span>
+<span class="line"><span style="color:#B392F0">skram-tunnel</span><span style="color:#79B8FF"> --version</span></span></code></pre></div>
+<h2 id="bring-postcard-up">Bring Postcard up</h2>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> run</span><span style="color:#9ECBFF"> postcard</span><span style="color:#9ECBFF"> stack-up</span><span style="color:#79B8FF"> -f</span></span></code></pre></div>
+<p><code>-f</code> waits for the job and streams its output. <code>stack-up</code> starts Postcard on <code>localhost:8780</code> and Zitadel on <code>localhost:8781</code>, and creates Postcard’s sign-in app.</p>
+<h2 id="share-it">Share it</h2>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram-tunnel</span><span style="color:#79B8FF"> 8780</span><span style="color:#79B8FF"> --oidc</span><span style="color:#9ECBFF"> zitadel</span><span style="color:#79B8FF"> --idp</span><span style="color:#9ECBFF"> http://localhost:8781</span><span style="color:#79B8FF"> --provider</span><span style="color:#9ECBFF"> cloudflared</span></span></code></pre></div>
+<p><code>--oidc zitadel</code> is the preset for Zitadel’s login, and <code>--idp</code> says where Zitadel answers on this machine. skram-tunnel puts the app and its login on one public origin, so the sign-in’s redirects and cookies work through the link. It prints the link, a QR code for a phone, and an access code. The link carries the access code, which is new on every start. Stopping the tunnel is what revokes a link you shared.</p>
+<p>skram-tunnel starts the tunnel in the background and returns. Only one tunnel runs on a computer at a time.</p>
+<h2 id="check-the-link">Check the link</h2>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram-tunnel</span><span style="color:#9ECBFF"> verify</span></span></code></pre></div>
+<p><code>verify</code> follows the sign-in through the public address: the access code, the home page, the identity provider’s discovery document, and the login pages. It stops at the sign-in form, so <code>PASS</code> means the link is ready to hand over, not that a person has signed in. A failed hop comes with the flags that fix it.</p>
+<h2 id="open-it-on-the-phone">Open it on the phone</h2>
+<p>A person would scan the QR code. In the film the phone opens the same link, read from the terminal’s output. It lands on Postcard’s home page, taps into Fiji and Vale Lagoon, and taps Book. Postcard sends it to Zitadel’s sign-in, still on the tunnel’s hostname. Signing in as <code>demo@postcard.test</code> returns to the booking form, and holding a stay shows <code>Stay held. Nothing was charged.</code></p>
+<p>The phone’s steps are not commands. The film drives a real browser at phone size and records each change on screen.</p>
+<h2 id="stop-sharing">Stop sharing</h2>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram-tunnel</span><span style="color:#9ECBFF"> stop</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> run</span><span style="color:#9ECBFF"> postcard</span><span style="color:#9ECBFF"> stack-down</span><span style="color:#79B8FF"> -f</span></span></code></pre></div>
+<p><code>skram-tunnel stop</code> removes the tunnel’s containers, which ends the link for everyone who has it. <code>stack-down</code> removes Postcard’s containers and volumes, and the stay with them.</p></div>  </article> </div> <div hidden data-skram-copy-defaults data-copied="Copied" data-failed="Copy failed"></div> <script type="module">async function s(e){try{return await navigator.clipboard.writeText(e),!0}catch{return!1}}document.addEventListener("click",async e=>{const t=e.target?.closest("button[data-skram-copy]");if(!t)return;const o=t.closest(".skram-code"),c=o?.querySelector("pre"),a=o?.querySelector(".skram-copy-status");if(!c||!a)return;const r=await s(c.innerText.replace(/\n$/,"")),n=document.querySelector("[data-skram-copy-defaults]");a.textContent=r?t.dataset.copied??n?.dataset.copied??"Copied":t.dataset.failed??n?.dataset.failed??"Copy failed",window.setTimeout(()=>{a.textContent=""},2e3)});</script>   </main> <footer>Skram Studios</footer> </body></html>

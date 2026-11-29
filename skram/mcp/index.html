@@ -1,0 +1,851 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-rxt23v6u> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Skram Studios makes skram and its companions."><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20width%3D%22100%22%20height%3D%22100%22%20role%3D%22img%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20fill%3D%22%23334155%22%20d%3D%22M50%2012%20L86%2042%20a5%205%200%200%201%202%204%20V80%20a8%208%200%200%201-8%208%20H20%20a8%208%200%200%201-8-8%20V46%20a5%205%200%200%201%202-4%20Z%20M50%2048%20C44%2040%2032%2042%2032%2052%20C32%2061%2042%2066%2050%2074%20C58%2066%2068%2061%2068%2052%20C68%2042%2056%2040%2050%2048%20Z%22%2F%3E%3C%2Fsvg%3E"><meta name="build-sha" content="dev"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;family=JetBrains%20Mono:wght@400;700&amp;display=swap" rel="stylesheet"><title>MCP · skram | Skram Studios</title><style>
+:root {
+  --color-primary: #334155;
+  --color-secondary: #64748B;
+  --color-accent: #475569;
+  --color-background: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-border: #E2E8F0;
+  --color-text: #0F172A;
+  --color-muted: #64748B;
+  --color-success: #16A34A;
+  --color-warning: #F59E0B;
+  --color-error: #DC2626;
+  --color-checked-text: #ffffff;
+  
+  --color-success-bg: color-mix(in srgb, #16A34A 12%, #F8FAFC);
+  --color-success-border: color-mix(in srgb, #16A34A 30%, #F8FAFC);
+  --color-warning-bg: color-mix(in srgb, #F59E0B 14%, #F8FAFC);
+  --color-warning-border: color-mix(in srgb, #F59E0B 30%, #F8FAFC);
+  --color-error-bg: color-mix(in srgb, #DC2626 12%, #F8FAFC);
+  --color-error-border: color-mix(in srgb, #DC2626 30%, #F8FAFC);
+  
+  --color-surface-raised: color-mix(in srgb, #FFFFFF 96%, #0F172A);
+  
+  --color-card-background: #FFFFFF;
+  --color-info: #64748B;
+  --color-info-bg: color-mix(in srgb, #64748B 12%, #F8FAFC);
+  --color-info-border: color-mix(in srgb, #64748B 30%, #F8FAFC);
+  --color-muted-bg: color-mix(in srgb, #64748B 12%, #F8FAFC);
+  --color-muted-border: color-mix(in srgb, #64748B 30%, #F8FAFC);
+  --color-accent-muted: color-mix(in srgb, #475569 60%, #F8FAFC);
+  --color-accent-bright: color-mix(in srgb, #475569 85%, white);
+  --color-warm: color-mix(in srgb, #475569 70%, #E7A03C);
+  --color-cool: color-mix(in srgb, #475569 70%, #3C7CE7);
+  --font-numeric: 'Manrope', system-ui, sans-serif;
+  --border-radius: 16px;
+  --card-radius: 20px;
+  --button-radius: 8px;
+  --max-width: 1280px;
+  --color-bg-tint: color-mix(in srgb, #334155 4%, #F8FAFC);
+  --color-bg-deep: #0B0B1F;
+  --color-primary-soft: color-mix(in srgb, #334155 8%, #F8FAFC);
+  --color-line: #E2E8F0;
+  --color-line-soft: color-mix(in srgb, #E2E8F0 50%, transparent);
+  --shadow: 0 1px 3px color-mix(in srgb, #334155 14%, transparent),
+            0 1px 2px color-mix(in srgb, #334155 10%, transparent);
+  --shadow-lg: 0 8px 24px color-mix(in srgb, #334155 18%, transparent);
+}
+html {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-weight: 600;
+}
+code, pre {
+  font-family: 'JetBrains Mono', monospace;
+}
+</style><link rel="stylesheet" href="/_astro/BaseLayout.CQUqlof3.css"><link rel="stylesheet" href="/_astro/DocsPage.PZrv6dPE.css"></head> <body data-astro-cid-rxt23v6u> <header> <a href="/">Skram Studios</a>  · <a href="/skram">skram</a> · <a href="/vault">skram-vault</a> · <a href="/tunnel">skram-tunnel</a> · <a href="/chat">skram-chat</a>
+· <a href="/changelog">Changelog</a> </header> <main data-astro-cid-rxt23v6u>  <div class="skram-sidebar-layout" data-astro-cid-u676xv4f> <aside class="skram-sidebar-layout-nav" aria-label="skram navigation" data-astro-cid-u676xv4f>  <a class="docs-nav-home" href="/skram">skram</a> <div class="skram-search"> <pagefind-config instance="docs-skram" bundle-path="/pagefind/"></pagefind-config> <script type="module" src="/_astro/PagefindConfig.astro_astro_type_script_index_0_lang.CaARqD8S.js"></script> <pagefind-searchbox placeholder="Search skram…" instance="docs-skram" class="skram-search-box"></pagefind-searchbox> </div> <ul class="skram-sidebar-list" data-astro-cid-cl3i2tig> <li data-astro-cid-cl3i2tig> <a href="/skram" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Overview </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/how-it-works" class="skram-sidebar-link" data-astro-cid-cl3i2tig> How it works </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/agent-setup" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Agent setup </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/mcp" class="skram-sidebar-link current" aria-current="page" data-astro-cid-cl3i2tig> MCP </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/config" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Configuration </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/runners" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Runners </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/herdr" class="skram-sidebar-link" data-astro-cid-cl3i2tig> herdr </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/notifications" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Notifications </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/troubleshooting" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Troubleshooting </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/faq" class="skram-sidebar-link" data-astro-cid-cl3i2tig> FAQ </a>  </li> </ul>  </aside> <article class="skram-sidebar-layout-main" data-pagefind-body data-astro-cid-u676xv4f>    <nav class="skram-breadcrumb" aria-label="Breadcrumb" data-astro-cid-7urytebm> <ol data-astro-cid-7urytebm> <li data-astro-cid-7urytebm><a href="/skram" data-astro-cid-7urytebm>skram</a></li> <li data-astro-cid-7urytebm> <span aria-current="page" data-astro-cid-7urytebm>MCP</span> </li> </ol> </nav> <div class="docs-body"><h1 id="the-mcp-server">The MCP server</h1>
+<p><code>skram mcp</code> serves the queue to an editor or an agent over MCP on stdin and
+stdout, until the client disconnects.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> mcp</span></span></code></pre></div>
+<p>Its six tools return the same reports the <code>--json</code> flags print — one set of
+builders, so a tool result and the matching command’s <code>--json</code> output are the
+same object. Nothing but the protocol is ever written to stdout.</p>
+<p><a href="/skram/agent-setup">Agent setup</a> covers registering the server, the
+machine-local files <code>skram agent install-rules</code> writes into a checkout, and
+the guard hook. <a href="/skram/how-it-works">How it works</a> is the behaviour behind these
+reports, and the <a href="/skram/config">configuration reference</a> is the file they read.</p>
+<p>Every example below is real output from a machine with one project, <code>apps</code>,
+whose targets are <code>build</code>, <code>deploy</code>, <code>test</code>, and an ephemeral <code>status</code>.</p>
+<h2 id="what-the-client-gets-at-connect-time">What the client gets at connect time</h2>
+<p><code>initialize</code> answers with the server’s name and version and a block of
+instructions. The instructions are the agent rules — the same text the
+<code>skram://guide</code> resource serves and <code>install-rules</code> writes into a checkout —
+followed by one line per project and a pointer to the resources:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>## Shared-resource jobs (skram)</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>… the short rules: the loop, what to do when the queue is held, the guard,</span></span>
+<span class="line"><span>what to read on demand (`skram://rules/&#x3C;topic>`) …</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Projects and targets (typical duration from history; [ephemeral] runs immediately):</span></span>
+<span class="line"><span>- apps: build (build the image, ~1s) · deploy (roll the new image out, ~12s) · status (print what is running) [ephemeral] · test (run the test suite)</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Read skram://projects/&#x3C;name> for a project's full target table and skram://rules/&#x3C;topic> (ledger, reasons, runners, files, config) for the rules in detail.</span></span></code></pre></div>
+<p>Which projects are listed depends on the directory the client started the
+server in. When the <code>repos:</code> block recognises that directory as a checkout,
+only that checkout’s own projects are listed, under a line naming the repo;
+every other project is still reachable through <code>discover</code>. When it recognises
+nothing, all of them are listed.</p>
+<p>So an agent that reads the instructions knows the project names, the target
+names, and roughly what each costs before it calls anything.</p>
+<h2 id="the-six-tools">The six tools</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>The command it mirrors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>discover</code></td>
+<td><code>skram discover --json</code></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>skram status --json</code></td>
+</tr>
+<tr>
+<td><code>run</code></td>
+<td><code>skram run &#x3C;project> &#x3C;target> --json</code></td>
+</tr>
+<tr>
+<td><code>wait</code></td>
+<td><code>skram wait &#x3C;ref> --json</code></td>
+</tr>
+<tr>
+<td><code>explain</code></td>
+<td><code>skram explain &#x3C;ref> --json</code></td>
+</tr>
+<tr>
+<td><code>logs</code></td>
+<td><code>skram logs &#x3C;ref> --json</code></td>
+</tr>
+</tbody>
+</table>
+<p>The loop is <code>discover</code> once, then <code>run</code> → <code>wait</code>, and <code>explain</code> when something
+fails. Prefer <code>wait</code> to polling <code>status</code>.</p>
+<h3 id="discover">discover</h3>
+<p>Projects, their targets, the help text the backend file carries, whether a
+target is ephemeral, and the typical duration from this machine’s own history.
+Call it first whenever a project or target name is not certain. It always
+reads each project’s configured <code>path:</code>, wherever the server was started;
+<code>skram discover</code> in a shell follows the checkout it is run from.</p>
+<p>Input, all optional:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{ </span><span style="color:#79B8FF">"project"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"apps"</span><span style="color:#E1E4E8"> }</span></span></code></pre></div>
+<p>Output:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "projects"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    "apps"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">      "path"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"/home/you/dev/apps"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "backend"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"script"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "file"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"/home/you/dev/apps/ops.sh"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "resources"</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"docker"</span><span style="color:#E1E4E8">],</span></span>
+<span class="line"><span style="color:#79B8FF">      "script"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"/home/you/dev/apps/ops.sh"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "targets"</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#E1E4E8">        {</span></span>
+<span class="line"><span style="color:#79B8FF">          "name"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"build"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          "help"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"build the image"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          "ephemeral"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          "estimate_seconds"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          "estimate_samples"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">3</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          "estimate_level"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"exact"</span></span>
+<span class="line"><span style="color:#E1E4E8">        },</span></span>
+<span class="line"><span style="color:#E1E4E8">        {</span></span>
+<span class="line"><span style="color:#79B8FF">          "name"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"deploy"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          "help"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"roll the new image out"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          "ephemeral"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          "estimate_seconds"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">12</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          "estimate_samples"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          "estimate_level"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"exact"</span></span>
+<span class="line"><span style="color:#E1E4E8">        },</span></span>
+<span class="line"><span style="color:#E1E4E8">        { </span><span style="color:#79B8FF">"name"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"status"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"help"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"print what is running"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"ephemeral"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8"> },</span></span>
+<span class="line"><span style="color:#E1E4E8">        { </span><span style="color:#79B8FF">"name"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"test"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"help"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"run the test suite"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"ephemeral"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#E1E4E8">      ]</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">  },</span></span>
+<span class="line"><span style="color:#79B8FF">  "runners"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    "studio"</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">"destination"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"me@studio.example.net"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"tools"</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"node"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"pnpm"</span><span style="color:#E1E4E8">] }</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></div>
+<p><code>runners</code> sits beside <code>projects</code>: every runner the config declares, keyed by
+name, with its SSH <code>destination</code> and its <code>tools</code> (see
+<a href="/skram/runners#declaring-a-runner">Runners</a>), and <code>{}</code> when there is none. A
+project’s own <code>runner</code> is the one its jobs go to when a run names none, and
+its <code>tools</code> (absent when it declares none) are the commands each of its jobs
+needs on the machine it starts on (see <a href="/skram/config#tools"><code>tools:</code></a>).</p>
+<p><code>backend</code> is <code>script</code>, <code>make</code>, <code>task</code>, or <code>just</code>, and <code>file</code> is the file the
+targets were read from. <code>resources</code> are the shared resources this project’s
+jobs need: two projects that name the same resource never run at the same
+time. A job sent to a runner waits in that runner’s own lane,
+<code>&#x3C;resource>@&#x3C;runner></code>, instead.</p>
+<p>A target with no <code>estimate_seconds</code> has no usable history yet.
+<code>estimate_level</code> says where the number came from — <code>exact</code> for that exact
+command line, <code>target</code> or <code>project</code> when a shorter prefix of the history key
+supplied it.</p>
+<h3 id="status">status</h3>
+<p>The queue right now. Use it to see what else is going on, not to find out
+whether your own job is done.</p>
+<p>Input, all optional; <code>project</code> narrows the report to one project:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{ </span><span style="color:#79B8FF">"project"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"apps"</span><span style="color:#E1E4E8"> }</span></span></code></pre></div>
+<p>Output, with one job running and one item waiting behind it:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "actor"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"claude-code"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "running"</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#79B8FF">      "job_id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"J20260921_200346_9df790"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "pid"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">65170</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "command"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"run apps deploy"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "project"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"apps"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "target"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"deploy"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "actor"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"claude-code"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "status"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"running"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "started_at"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"2026-09-21T20:03:46.77215-04:00"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "job_dir"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"/home/you/.local/share/skram/logs/J20260921_200346_9df790"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "elapsed_seconds"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">4</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "estimate_seconds"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">12</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "remaining_seconds"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">8</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "estimate_level"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"target"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "estimate_samples"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "estimate"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"~8s remaining (est ~12s · from 1 run · target)"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "item_id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"q_6a2071c8"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "phase"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"running"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "resources"</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"docker"</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">  ],</span></span>
+<span class="line"><span style="color:#79B8FF">  "most_recent"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    "id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"q_a71bf5ae"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "command"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"run apps deploy"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "project"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"apps"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "target"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"deploy"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "actor"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"claude-code"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "status"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"completed"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "added_at"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"2026-09-21T20:03:34.70192-04:00"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "started_at"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"2026-09-21T20:03:34.711815-04:00"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "completed_at"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"2026-09-21T20:03:46.73145-04:00"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "job_id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"J20260921_200334_288ec1"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "exit_code"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "duration_ms"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">12019</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "resources"</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"docker"</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">  },</span></span>
+<span class="line"><span style="color:#79B8FF">  "queue"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    "pending"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "running"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "completed"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">4</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "failed"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "killed"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "cancelled"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "processor_pid"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">65618</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "processor_alive"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "by_actor"</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">"claude-code"</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">"running"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"pending"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8"> } },</span></span>
+<span class="line"><span style="color:#79B8FF">    "eta"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"queue clears in ~9s (1 pending)"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "eta_seconds"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">9</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "lanes"</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#E1E4E8">      {</span></span>
+<span class="line"><span style="color:#79B8FF">        "resource"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"docker"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">        "running"</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#E1E4E8">          {</span></span>
+<span class="line"><span style="color:#79B8FF">            "item_id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"q_6a2071c8"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">            "job_id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"J20260921_200346_9df790"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">            "project"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"apps"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">            "target"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"deploy"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">            "remaining_seconds"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">8</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">            "remaining"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"8s"</span></span>
+<span class="line"><span style="color:#E1E4E8">          }</span></span>
+<span class="line"><span style="color:#E1E4E8">        ],</span></span>
+<span class="line"><span style="color:#79B8FF">        "pending"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">        "eta"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"~9s"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">        "eta_seconds"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">9</span></span>
+<span class="line"><span style="color:#E1E4E8">      }</span></span>
+<span class="line"><span style="color:#E1E4E8">    ]</span></span>
+<span class="line"><span style="color:#E1E4E8">  },</span></span>
+<span class="line"><span style="color:#79B8FF">  "runners"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    "studio"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">      "at"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"2026-09-21T20:01:12.40312-04:00"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "outcome"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"ok"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "version"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"v0.21.0 (engine 0.21.0)"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "os"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"darwin"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "arch"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"arm64"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "probed"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "login_path"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"/opt/homebrew/bin:/usr/bin:/bin"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "missing_tools"</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"pnpm"</span><span style="color:#E1E4E8">],</span></span>
+<span class="line"><span style="color:#79B8FF">      "host_free_bytes"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">128849018880</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "docker_answered"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "docker_engine"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"OrbStack"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "docker_context"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"orbstack"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "docker_free_bytes"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">33285996544</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "last_contact_seconds"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">154</span></span>
+<span class="line"><span style="color:#E1E4E8">    },</span></span>
+<span class="line"><span style="color:#79B8FF">    "old-box"</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">"outcome"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"never"</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></div>
+<p>The top-level <code>actor</code> is who is asking. <code>by_actor</code> is who is waiting, which is
+the field that answers “is a person blocked behind me”. <code>most_recent</code> is the
+last item to finish, and <code>most_recent_artifacts</code> its job’s artifacts archive
+when it has one. <code>lanes</code> lists one entry per lane with anything live on it
+(its <code>resource</code> is the lane’s name, <code>cluster@studio</code> for jobs sent to a
+runner), and the queue’s <code>eta_seconds</code> is the longest lane’s. Each running
+job’s <code>phase</code> is what it is doing now: <code>running</code> for a local job, and for one
+sent to a runner <code>checking</code> (the runner’s hello), <code>shipping</code> (pushing a
+commit), <code>preparing</code> (resetting the runner’s worktree), <code>running</code>, then
+<code>homing</code> (bringing its files home), so a large push is not mistaken for a
+hang. Either kind is in <code>setup</code> while the project’s <code>setup:</code> target runs;
+<code>queue list --json</code> carries the same <code>phase</code> on the running item, and the
+job’s end clears it. A running job sent to a runner carries <code>runner</code>; <code>leases</code>
+lists the leases held on this machine, and <code>waiting_for_runner</code> and
+<code>waiting_for_lease</code> the items waiting on a runner.</p>
+<p><code>runners</code> has one entry per declared <a href="/skram/runners">runner</a>, <code>{}</code> when there is
+none. It is what this machine last heard from each, read from a file the queue
+writes after every hello it makes (before a dispatch, while an item waits, and
+in <code>runner check</code> and <code>doctor</code>), so <code>status</code> never contacts a runner. <code>at</code> is
+that hello’s time and <code>last_contact_seconds</code> its age. <code>outcome</code> is <code>ok</code> (it
+answered), <code>unreachable</code> (it gave no answer, or none skram could read; <code>error</code>
+says what happened), <code>declined</code> (its owner set <code>accept_runner_jobs: false</code>),
+or <code>never</code> (no hello yet: the entry has nothing else). An answer also carries
+the runner’s <code>os</code>, <code>arch</code>, and Skram <code>version</code> (absent when it has none yet);
+<code>probed</code> is true when it was asked about its tools, and then <code>login_path</code>,
+<code>missing_tools</code>, and <code>missing_git</code> are what it said, as in <a href="/skram/runners#checking-a-runner">Checking a
+runner</a>. <code>host_free_bytes</code> is the free space it
+measured on the volume holding its Skram data, absent when it did not measure
+it (an older Skram there), never zero in its place. A hello before a job of a
+project that uses Docker (and <code>runner check</code> or <code>doctor</code> for a runner such a
+project defaults to) also measures the runner’s Docker engine (see <a href="/skram/config#the-docker-engine">the Docker
+engine</a>): <code>docker_answered</code> is whether it
+answered, <code>docker_engine</code> its name (<code>Docker Desktop</code>, <code>OrbStack</code> or <code>Docker Engine</code>), <code>docker_context</code> the <code>docker</code> context it was reached through,
+<code>docker_error</code> its error line when it did not answer, and <code>docker_free_bytes</code>
+the free space inside its storage. They are from the last hello that asked
+about the engine, and <code>docker_at</code> is when that was: a later hello that did not
+ask keeps them. Each is absent when no hello has measured it, and for an
+unreachable runner. <code>skram runner list --json</code> carries the same fields for
+each runner, and its plain output shows them as the <code>LAST PROBE</code>, <code>FREE DISK</code>
+and <code>DOCKER</code> columns.</p>
+<p>While the queue is on hold, <code>queue</code> carries a <code>hold</code> as well:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "pending"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "running"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "processor_alive"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "hold"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    "actor"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"you"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "reason"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"cluster upgrade in progress"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "since"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"2026-09-21T20:04:00.803385-04:00"</span></span>
+<span class="line"><span style="color:#E1E4E8">  },</span></span>
+<span class="line"><span style="color:#79B8FF">  "by_actor"</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">"claude-code"</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">"running"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"pending"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8"> } },</span></span>
+<span class="line"><span style="color:#79B8FF">  "eta"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"queue clears in ~1s (1 pending)"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "eta_seconds"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></div>
+<h3 id="run">run</h3>
+<p>The only way to run a target. Never call the project’s script, <code>make</code>,
+<code>kubectl</code>, or <code>docker build</code> directly; the guard stops those.</p>
+<p>Input:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "project"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"apps"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "target"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"test"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "args"</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"--scope"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"auth"</span><span style="color:#E1E4E8">],</span></span>
+<span class="line"><span style="color:#79B8FF">  "on_error"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"stop"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "checkout"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"/home/you/dev/apps--T-42"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "env"</span><span style="color:#E1E4E8">: {</span><span style="color:#79B8FF">"E2E_GREP"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"login"</span><span style="color:#E1E4E8">}</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></div>
+<p><code>project</code> and <code>target</code> are required and come from <code>discover</code>. <code>args</code> are
+handed to the target verbatim. <code>on_error</code> is <code>stop</code> — if this job fails,
+cancel the items still pending in its lanes — or <code>continue</code>, which is two-way:
+it also means this item, while still pending, survives a <code>stop</code> from a failure
+ahead of it in its lane. Left out, the queue’s own setting applies. <code>checkout</code>
+runs the target in another checkout of the project’s repo — a worktree or
+another clone — instead of its configured path; absolute, or relative to the
+directory the server was started in (never the caller’s, since MCP has no
+notion of “your cwd”). Left out, <code>run</code> uses the configured path, same as no
+<code>-C</code> on the CLI. A <code>checkout</code> that is not a checkout of the project’s repo is
+refused, naming the project’s repo and configured path. <code>env</code> is an object of
+variables for this job alone, the same as <code>--env NAME=VALUE</code> on the CLI: set
+last, over the project’s <code>env:</code> and the server’s environment, and refused when
+a name is not an environment name or is one of the project’s
+<a href="/skram/config#inputs">inputs</a> (see <a href="/skram/how-it-works#per-job-variables---env">per-job
+variables</a>). <code>secrets</code> is a list of
+secret names (<code>NAMESPACE/NAME</code>) for this job alone, the same as <code>--secret</code> on
+the CLI: they join the project’s <a href="/skram/config#secrets"><code>secrets:</code></a>, are resolved
+by <code>skram-vault</code> on the machine that queues the job, and never travel in the
+queue as values; an ephemeral target refuses them.</p>
+<p><code>runner</code> sends the job to another machine, as <code>--runner</code> does on the CLI: the
+name of an entry in the config’s <code>runners:</code> (<code>local</code> runs it here). Left
+out, the project’s own <code>runner:</code> applies, if it has one. A name that is not
+configured is an error result naming the ones that are, and an ephemeral
+target with a named runner is refused. <code>wait</code>, <code>logs</code>, and <code>explain</code> then work
+as for any job. See <a href="/skram/runners">Runners</a>.</p>
+<p>On a target in the project’s <a href="/skram/config#ledger"><code>ledger:</code></a> whose trees,
+target, and args already have a green job, nothing is queued and the result is
+the skip report the CLI’s <code>run --json</code> prints: <code>skipped: true</code>, the green
+<code>job_id</code>, <code>green_at</code>, <code>age_seconds</code>, and the <code>wait</code>, <code>explain</code>, and <code>force</code>
+commands. <code>force: true</code> runs it anyway, as <code>--force</code> does (see <a href="/skram/how-it-works#skipping-a-proof-that-already-passed-ledger">skipping a
+proof that already
+passed</a>).
+<code>need_greens: N</code> skips only once the key has N consecutive greens since its
+last red, as <code>--need-greens</code> does; each call queues at most one job. Pending
+and running jobs of the key count toward N: once the greens plus those reach
+it, nothing is queued and the result is <code>in_flight: true</code> with
+<code>in_flight_items</code> and a <code>wait</code> command for the oldest (see <a href="/skram/how-it-works#consecutive-greens-and-flakes---need-greens">consecutive greens
+and flakes</a>).</p>
+<p>For a project with <a href="/skram/config#inputs">inputs</a> — other repos its targets
+read — pass <code>checkouts</code> instead: a list of directories, one per repo,
+resolved the same way (absolute, or relative to the server’s own cwd) and
+the same way the CLI’s repeatable <code>-C</code> binds them, each classified by the
+repo it is a checkout of. <code>checkout</code> and <code>checkouts</code> may not both be given;
+that call is refused, saying to use one. Neither given, an input takes its
+repo’s default checkout; the server’s own cwd is never followed for
+<code>checkout</code>, <code>checkouts</code>, or a project’s inputs, since it is the parent
+session’s, not the caller’s:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "project"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"apps"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "target"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"test"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "checkouts"</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"/home/you/dev/my-lib--x"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"/home/you/dev/my-e2e--x"</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></div>
+<p>The call returns as soon as the item is queued. It does not wait:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "item_id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"q_6a2071c8"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "project"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"apps"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "target"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"deploy"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "command"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"run apps deploy"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "actor"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"claude-code"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "pending"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "resources"</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"docker"</span><span style="color:#E1E4E8">],</span></span>
+<span class="line"><span style="color:#79B8FF">  "lanes"</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"docker"</span><span style="color:#E1E4E8">],</span></span>
+<span class="line"><span style="color:#79B8FF">  "lane_pending"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "estimate_seconds"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">12</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "estimate"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"~12s (from 1 run · exact)"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "queue_eta_seconds"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">12</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "wait"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"skram wait q_6a2071c8"</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></div>
+<p><code>lane_pending</code> is how many items are already waiting in this one’s lanes;
+<code>queue_eta_seconds</code> adds the remainder of whatever is running there. <code>wait</code> is
+the shell command that does what the <code>wait</code> tool does. Call <code>wait</code> with
+<code>item_id</code> next. A <code>checkout</code> field, the checkout’s absolute path, appears here
+and in every later report naming this item or job (<code>wait</code>, <code>status</code>,
+<code>explain</code>, <code>logs</code>) when the call named one; it is absent for a job in the
+configured path. A project with inputs carries an <code>inputs</code> field the same
+shape as the CLI’s — keyed by variable, each with <code>repo</code>, <code>dir</code> (the checkout
+the job read), and <code>default</code> — in this same set of reports; see
+<a href="/skram/config#inputs">inputs</a> for the full shape. It is absent for a project with
+none. An <code>env</code> field, the variables the call gave, appears in the same reports
+the same way and is absent when the call gave none.</p>
+<p>While the queue is held, the same call still succeeds — the item is queued —
+and says so:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "item_id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"q_41ea3ec9"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "project"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"apps"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "target"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"build"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "actor"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"claude-code"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "pending"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "resources"</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"docker"</span><span style="color:#E1E4E8">],</span></span>
+<span class="line"><span style="color:#79B8FF">  "lanes"</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"docker"</span><span style="color:#E1E4E8">],</span></span>
+<span class="line"><span style="color:#79B8FF">  "lane_pending"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "estimate_seconds"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "queue_eta_seconds"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "held"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "hold"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    "actor"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"you"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "reason"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"cluster upgrade in progress"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "since"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"2026-09-21T20:04:00.803385-04:00"</span></span>
+<span class="line"><span style="color:#E1E4E8">  },</span></span>
+<span class="line"><span style="color:#79B8FF">  "wait"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"skram wait q_41ea3ec9"</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></div>
+<p><code>held: true</code> means a person put the queue on hold, and <code>hold.reason</code> is what
+they said. Wait, or stop and report the reason. Retrying, enqueueing
+more, and running the target by hand are all wrong answers.</p>
+<p>An ephemeral target is read-only: it has no lane, no item, and no job
+directory, so <code>run</code> executes it immediately and returns what it printed.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "ephemeral"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "project"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"apps"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "target"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"status"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "exit_code"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "output"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"nothing running</span><span style="color:#79B8FF">\n</span><span style="color:#9ECBFF">"</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></div>
+<p>It carries <code>checkout</code> and <code>env</code> too when the call gave them, and <code>inputs</code> for a
+project that has them; the child sees each input’s variable and its
+<code>SKRAM_INPUT_&#x3C;VAR>_DEFAULT</code> companion exactly as a queued run’s would.</p>
+<h3 id="wait">wait</h3>
+<p>Block until something finishes. This is the reliable way to learn an outcome.</p>
+<p>Input, all optional:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{ </span><span style="color:#79B8FF">"ref"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"q_6a2071c8"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"timeout_seconds"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">120</span><span style="color:#E1E4E8"> }</span></span></code></pre></div>
+<p><code>ref</code> is an item id (<code>q_…</code>) or a job id (<code>J…</code>). With no <code>ref</code> it waits for the
+whole queue; with <code>resource</code> it waits for one lane instead (a resource name,
+or <code>&#x3C;resource>@&#x3C;runner></code>), and <code>ref</code> and <code>resource</code> cannot both be given.
+<code>timeout_seconds</code> defaults to 1500 (25 minutes) and is capped at 1500, so the
+call always returns before an MCP client gives up on a tool that has sent
+nothing (Claude Code aborts one after 30 minutes). A larger value is capped, and
+the result names the limit it used as <code>timeout_seconds</code>, with
+<code>timeout_capped: true</code>. A job longer than that takes more than one call: see
+the <code>timeout</code> row below. The <code>skram wait</code> command is unchanged and takes any
+<code>--timeout</code>.</p>
+<p>When the request carries a progress token, <code>wait</code> sends a progress
+notification every 30 seconds while it blocks. Its <code>message</code> names the item’s
+phase (<code>pending</code>, <code>waiting_for_runner</code>, <code>waiting_for_lease</code>, or what a running
+job is doing: <code>checking</code>, <code>shipping</code>, <code>preparing</code>, <code>running</code>, <code>homing</code>) and the
+seconds elapsed in the call, for example <code>shipping, 90s elapsed</code>. A request
+without a token gets none.</p>
+<p>Output for an item that finished:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "kind"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"item"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "item_id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"q_6a2071c8"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "job_id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"J20260921_200346_9df790"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "project"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"apps"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "target"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"deploy"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "status"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"completed"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "exit_code"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "duration_ms"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">12021</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "job_dir"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"/home/you/.local/share/skram/logs/J20260921_200346_9df790"</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></div>
+<p>A job with an artifacts archive (the project’s
+<a href="/skram/config#artifacts-and-artifacts_limit"><code>artifacts:</code></a>) adds <code>"artifacts"</code>,
+its path in the job directory; the key is absent when there is none.</p>
+<p><code>status</code> is one of:</p>
+<table>
+<thead>
+<tr>
+<th><code>status</code></th>
+<th>What happened</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>completed</code></td>
+<td>the target ran and exited 0</td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td>it ran and exited non-zero; <code>exit_code</code> is the target’s own</td>
+</tr>
+<tr>
+<td><code>cancelled</code></td>
+<td>the item never ran; <code>cancelled_by</code> says who or what withdrew it</td>
+</tr>
+<tr>
+<td><code>killed</code></td>
+<td>the job was stopped while it was running, by <code>skram kill</code> or any other signal; <code>exit_code</code> is 137</td>
+</tr>
+<tr>
+<td><code>timeout</code></td>
+<td><code>timeout_seconds</code> elapsed and it is still going: call <code>wait</code> again with the same <code>ref</code></td>
+</tr>
+</tbody>
+</table>
+<p>A timeout is not a failure and not an error — the job is still going, and
+calling <code>wait</code> again with the same <code>ref</code> is the right response, never <code>run</code>
+again. The result carries <code>still_running: true</code>, <code>phase</code> (as above),
+<code>elapsed_seconds</code> (spent in this call), and a <code>message</code> saying to call <code>wait</code>
+again. An item still waiting for its runner to answer, or for a lease on it,
+carries <code>waiting_for_runner</code> or <code>waiting_for_lease</code>; that is expected, so wait
+again rather than queueing it a second time:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "kind"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"item"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "item_id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"q_6a2071c8"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "job_id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"J20260921_200346_9df790"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "project"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"apps"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "target"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"deploy"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "status"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"timeout"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "timeout_seconds"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1500</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "still_running"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "phase"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"shipping"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "elapsed_seconds"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1500</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "message"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"still running: call wait again with ref q_6a2071c8; do not run it again (shipping, 1500s elapsed)"</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></div>
+<p>A cancelled item never produced a job, so there is no exit code and no job
+directory:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "kind"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"item"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "item_id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"q_41ea3ec9"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "project"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"apps"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "target"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"build"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "status"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"cancelled"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "cancelled_by"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"claude-code"</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></div>
+<p>Waiting for the whole queue or for one lane answers with <code>kind</code> <code>queue</code> or
+<code>lane</code> instead of <code>item</code>:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{ </span><span style="color:#79B8FF">"kind"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"queue"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"status"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"idle"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"waited_items"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8"> }</span></span></code></pre></div>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{ </span><span style="color:#79B8FF">"kind"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"lane"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"resource"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"docker"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"status"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"idle"</span><span style="color:#E1E4E8"> }</span></span></code></pre></div>
+<h3 id="explain">explain</h3>
+<p>Read this after a failure, before <code>logs</code>. It is one report built from the job’s
+recorded status, the queue, the job’s events, and the estimate history, and it
+ends in <code>next</code>: the commands to run.</p>
+<p>Input, all optional — no <code>ref</code> means the most recent job, and <code>lines</code>
+(default 40) is how much of the stderr tail to include:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{ </span><span style="color:#79B8FF">"ref"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"q_3e419ece"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"lines"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">5</span><span style="color:#E1E4E8"> }</span></span></code></pre></div>
+<p>Output for a job that failed:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "job_id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"J20260921_200400_c8e8d2"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "item_id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"q_3e419ece"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "project"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"apps"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "target"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"test"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "actor"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"claude-code"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "resources"</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"docker"</span><span style="color:#E1E4E8">],</span></span>
+<span class="line"><span style="color:#79B8FF">  "lanes"</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"docker"</span><span style="color:#E1E4E8">],</span></span>
+<span class="line"><span style="color:#79B8FF">  "status"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"failed"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "exit_code"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "duration_ms"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">16</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "command"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"run apps test"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "rerun"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"skram run apps test"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "reason"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"test_failure"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "reason_detail"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"FAIL: 1 test failed"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "tail_stream"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"all"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "tail"</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#9ECBFF">    "bash /home/you/dev/apps/ops.sh test"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#9ECBFF">    "running tests"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#9ECBFF">    "FAIL: 1 test failed"</span></span>
+<span class="line"><span style="color:#E1E4E8">  ],</span></span>
+<span class="line"><span style="color:#79B8FF">  "next"</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#9ECBFF">    "fix the failing test, then: skram run apps test"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#9ECBFF">    "full log: skram logs J20260921_200400_c8e8d2"</span></span>
+<span class="line"><span style="color:#E1E4E8">  ],</span></span>
+<span class="line"><span style="color:#79B8FF">  "job_dir"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"/home/you/.local/share/skram/logs/J20260921_200400_c8e8d2"</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></div>
+<p><code>command</code> is the job’s line as a caller would type it after <code>skram</code>, and <code>rerun</code>
+is the whole line to run it again, repeating the job’s <code>--env</code> and <code>--secret</code>
+flags and its runner. Both are there for a job in any state. Every <code>command</code> in
+Skram’s JSON reports has the same form: it never shows flags the queue adds
+itself, such as <code>--foreground</code>.</p>
+<p><code>reason</code> is the classifier’s verdict on what the target printed, or what Skram
+found before or around it. The classifier reads the last 200 lines of each
+stream against one ordered list of rules, and the first rule with a matching
+line wins:</p>
+<table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>Matched on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>disk_full</code></td>
+<td><code>no space left on device</code> (also set before the job starts, when the machine is short of disk: its host disk, or the Docker engine’s storage for a project that uses Docker)</td>
+</tr>
+<tr>
+<td><code>docker_down</code></td>
+<td><code>Cannot connect to the Docker daemon</code>, <code>failed to connect to the docker API</code>, <code>Docker Desktop is unable to start</code> (also set before the job starts, when the Docker engine of a project that uses Docker does not answer)</td>
+</tr>
+<tr>
+<td><code>test_failure</code></td>
+<td>a test runner’s summary: Playwright’s <code>N failed</code>, Jest’s or Vitest’s <code>Tests: N failed</code>, pytest’s <code>=== N failed … ===</code>, Go’s <code>--- FAIL:</code> or <code>FAIL &#x3C;package> &#x3C;time></code>; else <code>AssertionError</code> or <code>N tests failed</code></td>
+</tr>
+<tr>
+<td><code>script_error</code></td>
+<td>a missing command or module (<code>command not found</code>, pnpm’s <code>Command "…" not found</code>, <code>Cannot find module</code>), then a shell syntax error, <code>No such file or directory</code>, <code>bad interpreter</code>, make’s <code>No rule to make target</code></td>
+</tr>
+<tr>
+<td><code>dependency</code></td>
+<td>Go module and npm/pnpm fetch errors, <code>could not resolve host</code>, <code>TLS handshake timeout</code>, <code>connection reset by peer</code></td>
+</tr>
+<tr>
+<td><code>image_pull</code></td>
+<td><code>ErrImagePull</code>, <code>ImagePullBackOff</code>, <code>pull access denied</code>, <code>manifest unknown</code></td>
+</tr>
+<tr>
+<td><code>k8s_rollout</code></td>
+<td><code>exceeded its progress deadline</code>, <code>CrashLoopBackOff</code>, <code>error: timed out waiting for the condition</code></td>
+</tr>
+<tr>
+<td><code>lint</code></td>
+<td>a linter’s summary or finding: golangci-lint, ESLint, flake8/ruff, RuboCop, Prettier, <code>vet:</code></td>
+</tr>
+<tr>
+<td><code>compilation</code></td>
+<td>a compiler’s <code>file:line:col:</code> error (Go, C, Java, Swift), <code>undefined: …</code>, TypeScript’s <code>error TS…</code>, rustc’s <code>error[E…]</code>, <code>SyntaxError</code></td>
+</tr>
+<tr>
+<td><code>docker_build</code></td>
+<td><code>failed to solve:</code></td>
+</tr>
+<tr>
+<td><code>permission</code></td>
+<td><code>permission denied</code>, <code>access denied</code>, <code>EACCES</code>, <code>operation not permitted</code></td>
+</tr>
+<tr>
+<td><code>unknown</code></td>
+<td>nothing matched</td>
+</tr>
+</tbody>
+</table>
+<p>Rules match whole words or a line’s start, so a log that only mentions
+<code>expected</code>, <code>lint</code> or <code>tsc</code> in passing is not classified by them. Reasons
+Skram sets itself: for a job sent to a runner <code>runner_unreachable</code>,
+<code>runner_refused</code>, <code>runner_lost</code>, or <code>runner_declined</code>; <code>setup_failed</code> when
+the project’s <code>setup:</code> target failed before the target started;
+<code>missing_tool</code> when a command the project’s <code>tools:</code> names was not on that
+machine’s <code>PATH</code> and the target never started; <code>missing_secret</code> when a secret
+the job names did not resolve and the target never started; <code>disk_full</code> when the machine
+it would start on was short of disk before it began; <code>checkout_removed</code>
+when the checkout was gone before the job started; <code>start_failed</code> for a job
+that ended before its target ran; and <code>signal</code> for one killed by a signal
+from outside <code>skram kill</code>. <code>disk_full</code>, <code>docker_down</code>, <code>missing_tool</code>,
+<code>missing_secret</code>, <code>setup_failed</code> and <code>start_failed</code> say the machine was unfit, not that the
+branch is wrong: a job that fails with one is recorded neither green nor red
+on a <a href="/skram/how-it-works#skipping-a-proof-that-already-passed-ledger">ledgered</a>
+target.</p>
+<p><code>reason_detail</code> is the line the rule matched; for <code>test_failure</code>, the test
+runner’s summary line when it printed one. For <code>unknown</code> it is the last line
+that looks like an error (<code>error</code>, <code>fatal</code>, <code>failed</code>, <code>panic</code>), else the last
+stderr line; for <code>start_failed</code>, the error that stopped it. <code>tail_stream</code> is
+<code>stderr</code> when the job wrote any and <code>all</code> when it did not. <code>artifacts</code> is the
+job’s artifacts archive, absent when it has none.</p>
+<p>A job still running explains itself too, with the estimate and how to follow
+or stop it:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "job_id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"J20260921_200346_9df790"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "item_id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"q_6a2071c8"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "project"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"apps"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "target"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"deploy"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "actor"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"claude-code"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "resources"</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"docker"</span><span style="color:#E1E4E8">],</span></span>
+<span class="line"><span style="color:#79B8FF">  "lanes"</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"docker"</span><span style="color:#E1E4E8">],</span></span>
+<span class="line"><span style="color:#79B8FF">  "status"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"running"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "estimate_seconds"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">12</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "tail_stream"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"all"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "tail"</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"bash /home/you/dev/apps/ops.sh deploy"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"deploying"</span><span style="color:#E1E4E8">],</span></span>
+<span class="line"><span style="color:#79B8FF">  "next"</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#9ECBFF">    "follow: skram logs J20260921_200346_9df790 -F"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#9ECBFF">    "stop: skram kill J20260921_200346_9df790"</span></span>
+<span class="line"><span style="color:#E1E4E8">  ],</span></span>
+<span class="line"><span style="color:#79B8FF">  "job_dir"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"/home/you/.local/share/skram/logs/J20260921_200346_9df790"</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></div>
+<p>An item that has not started gives its <code>position</code> in the queue and, when the
+queue is on hold, who held it and what they said:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "job_id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">""</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "item_id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"q_41ea3ec9"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "project"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"apps"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "target"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"build"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "actor"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"claude-code"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "resources"</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"docker"</span><span style="color:#E1E4E8">],</span></span>
+<span class="line"><span style="color:#79B8FF">  "lanes"</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"docker"</span><span style="color:#E1E4E8">],</span></span>
+<span class="line"><span style="color:#79B8FF">  "status"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"pending"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "tail"</span><span style="color:#E1E4E8">: [],</span></span>
+<span class="line"><span style="color:#79B8FF">  "next"</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#9ECBFF">    "held by you: cluster upgrade in progress; wait: skram wait q_41ea3ec9 --timeout 30m; or ask the holder to skram release"</span></span>
+<span class="line"><span style="color:#E1E4E8">  ],</span></span>
+<span class="line"><span style="color:#79B8FF">  "hold"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    "actor"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"you"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "reason"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"cluster upgrade in progress"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "since"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"2026-09-21T20:04:00.803385-04:00"</span></span>
+<span class="line"><span style="color:#E1E4E8">  },</span></span>
+<span class="line"><span style="color:#79B8FF">  "position"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></div>
+<h3 id="logs">logs</h3>
+<p>The last N events of a job’s <code>events.jsonl</code>, as raw objects. Reach for it when
+<code>explain</code>’s tail was not enough.</p>
+<p>Input, all optional — no <code>ref</code> means the most recent job, an item id resolves
+to the job it produced, and <code>tail</code> defaults to 40:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{ </span><span style="color:#79B8FF">"ref"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"q_f9fa2777"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"tail"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">6</span><span style="color:#E1E4E8"> }</span></span></code></pre></div>
+<p>Output:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "job_id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"J20260921_200358_dced18"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "job_dir"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"/home/you/.local/share/skram/logs/J20260921_200358_dced18"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "events"</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#79B8FF">      "ts"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"2026-09-21T20:03:58.794703-04:00"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "job"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"J20260921_200358_dced18"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "project"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"apps"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "target"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"build"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "step"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"build"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "step_id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"build/apps"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "phase"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"job_start"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "level"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"info"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "msg"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Running apps/build"</span></span>
+<span class="line"><span style="color:#E1E4E8">    },</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#79B8FF">      "ts"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"2026-09-21T20:03:58.799377-04:00"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "job"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"J20260921_200358_dced18"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "project"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"apps"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "target"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"build"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "step"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"build"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "step_id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"build/apps"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "phase"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"log"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "level"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"info"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "msg"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"building"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "stream"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"stdout"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "line"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"building"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "meta"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">        "cmd"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"bash /home/you/dev/apps/ops.sh build"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">        "cwd"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"/home/you/dev/apps"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">        "pid"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">70492</span></span>
+<span class="line"><span style="color:#E1E4E8">      }</span></span>
+<span class="line"><span style="color:#E1E4E8">    },</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#79B8FF">      "ts"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"2026-09-21T20:03:59.806944-04:00"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "job"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"J20260921_200358_dced18"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "project"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"apps"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "target"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"build"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "step"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"build"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "step_id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"build/apps"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "phase"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"job_end"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "level"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"info"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "msg"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Finished apps/build: success (exit 0, 1.012s)"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "status"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"success"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "duration_ms"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1012</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">  ]</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></div>
+<p>The phases run <code>job_start</code> → <code>step_start</code> → <code>log</code> → <code>step_end</code> → <code>job_end</code>.
+An output line carries <code>stream</code> (<code>stdout</code>, <code>stderr</code>, or <code>skram</code> for the
+command line the job ran) and <code>line</code>. Never read a job’s <code>raw.log</code> whole.</p>
+<h2 id="errors">Errors</h2>
+<p>A tool that cannot do what was asked returns an error result whose text says
+what was wrong and what the valid values were, rather than an empty answer:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "content"</span><span style="color:#E1E4E8">: [{ </span><span style="color:#79B8FF">"type"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"text"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"text"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"unknown project </span><span style="color:#79B8FF">\"</span><span style="color:#9ECBFF">nope</span><span style="color:#79B8FF">\"</span><span style="color:#9ECBFF"> (projects: apps)"</span><span style="color:#E1E4E8"> }],</span></span>
+<span class="line"><span style="color:#79B8FF">  "isError"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></div>
+<h2 id="resources">Resources</h2>
+<p>Three kinds, all <code>text/markdown</code>:</p>
+<table>
+<thead>
+<tr>
+<th>URI</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>skram://guide</code></td>
+<td>the short agent rules (60 lines at most), byte for byte what <code>install-rules</code> writes into a checkout.</td>
+</tr>
+<tr>
+<td><code>skram://rules/&#x3C;topic></code></td>
+<td>the rules an agent needs only at a certain moment, one resource per topic: <code>ledger</code>, <code>reasons</code>, <code>runners</code>, <code>files</code>, <code>config</code>. <code>skram rules &#x3C;topic></code> prints the same text.</td>
+</tr>
+<tr>
+<td><code>skram://projects/&#x3C;name></code></td>
+<td>one project’s full target table</td>
+</tr>
+</tbody>
+</table>
+<p>Every configured project is listed as its own resource, and
+<code>skram://projects/{name}</code> is offered as a template as well, so a client that
+resolves templates can read a project the listing did not name.</p>
+<p>A project resource reads like this:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>### Targets: apps</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>| Target | What it does | Typical | Notes |</span></span>
+<span class="line"><span>|---|---|---|---|</span></span>
+<span class="line"><span>| `build` | build the image | ~1s |  |</span></span>
+<span class="line"><span>| `deploy` | roll the new image out | ~12s |  |</span></span>
+<span class="line"><span>| `status` | print what is running |  | ephemeral: runs immediately, no job |</span></span>
+<span class="line"><span>| `test` | run the test suite |  | no history yet |</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Entry point: `ops.sh` (script) in `/home/you/dev/apps`. Run: `skram run apps &#x3C;target> [args] --json`.</span></span>
+<span class="line"><span>Resource lane: `docker`. Jobs here serialise with every other project on the same lane.</span></span></code></pre></div>
+<p>A project with <code>inputs:</code> gets one more line, naming each variable and repo
+— never a machine path, so the table stays the same on every machine — for
+example <code>Inputs: `LIB_DIR` (repo `my-lib`), `E2E_DIR` (repo `my-e2e`).</code></p>
+<h2 id="the-job-end-notification">The job-end notification</h2>
+<p>After <code>run</code> enqueues an item the server watches it and, when it ends, sends the
+client one logging notification carrying the object <code>wait</code> would have returned.</p>
+<p>This is best effort and nothing should depend on it. The notification is
+dropped unless the client has set a logging level, and under recent protocol
+versions that level is scoped to a single request, so a notification sent after
+the <code>run</code> call returned is dropped by design. The watcher also gives up after
+four hours.</p>
+<p><code>wait</code> is the reliable path. Treat a notification as an early hint, never as
+the answer.</p></div>  </article> </div> <div hidden data-skram-copy-defaults data-copied="Copied" data-failed="Copy failed"></div> <script type="module">async function s(e){try{return await navigator.clipboard.writeText(e),!0}catch{return!1}}document.addEventListener("click",async e=>{const t=e.target?.closest("button[data-skram-copy]");if(!t)return;const o=t.closest(".skram-code"),c=o?.querySelector("pre"),a=o?.querySelector(".skram-copy-status");if(!c||!a)return;const r=await s(c.innerText.replace(/\n$/,"")),n=document.querySelector("[data-skram-copy-defaults]");a.textContent=r?t.dataset.copied??n?.dataset.copied??"Copied":t.dataset.failed??n?.dataset.failed??"Copy failed",window.setTimeout(()=>{a.textContent=""},2e3)});</script>   </main> <footer>Skram Studios</footer> </body></html>

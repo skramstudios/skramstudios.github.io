@@ -1,0 +1,1145 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-rxt23v6u> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Skram Studios makes skram and its companions."><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20width%3D%22100%22%20height%3D%22100%22%20role%3D%22img%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20fill%3D%22%23334155%22%20d%3D%22M50%2012%20L86%2042%20a5%205%200%200%201%202%204%20V80%20a8%208%200%200%201-8%208%20H20%20a8%208%200%200%201-8-8%20V46%20a5%205%200%200%201%202-4%20Z%20M50%2048%20C44%2040%2032%2042%2032%2052%20C32%2061%2042%2066%2050%2074%20C58%2066%2068%2061%2068%2052%20C68%2042%2056%2040%2050%2048%20Z%22%2F%3E%3C%2Fsvg%3E"><meta name="build-sha" content="dev"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;family=JetBrains%20Mono:wght@400;700&amp;display=swap" rel="stylesheet"><title>Configuration · skram | Skram Studios</title><style>
+:root {
+  --color-primary: #334155;
+  --color-secondary: #64748B;
+  --color-accent: #475569;
+  --color-background: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-border: #E2E8F0;
+  --color-text: #0F172A;
+  --color-muted: #64748B;
+  --color-success: #16A34A;
+  --color-warning: #F59E0B;
+  --color-error: #DC2626;
+  --color-checked-text: #ffffff;
+  
+  --color-success-bg: color-mix(in srgb, #16A34A 12%, #F8FAFC);
+  --color-success-border: color-mix(in srgb, #16A34A 30%, #F8FAFC);
+  --color-warning-bg: color-mix(in srgb, #F59E0B 14%, #F8FAFC);
+  --color-warning-border: color-mix(in srgb, #F59E0B 30%, #F8FAFC);
+  --color-error-bg: color-mix(in srgb, #DC2626 12%, #F8FAFC);
+  --color-error-border: color-mix(in srgb, #DC2626 30%, #F8FAFC);
+  
+  --color-surface-raised: color-mix(in srgb, #FFFFFF 96%, #0F172A);
+  
+  --color-card-background: #FFFFFF;
+  --color-info: #64748B;
+  --color-info-bg: color-mix(in srgb, #64748B 12%, #F8FAFC);
+  --color-info-border: color-mix(in srgb, #64748B 30%, #F8FAFC);
+  --color-muted-bg: color-mix(in srgb, #64748B 12%, #F8FAFC);
+  --color-muted-border: color-mix(in srgb, #64748B 30%, #F8FAFC);
+  --color-accent-muted: color-mix(in srgb, #475569 60%, #F8FAFC);
+  --color-accent-bright: color-mix(in srgb, #475569 85%, white);
+  --color-warm: color-mix(in srgb, #475569 70%, #E7A03C);
+  --color-cool: color-mix(in srgb, #475569 70%, #3C7CE7);
+  --font-numeric: 'Manrope', system-ui, sans-serif;
+  --border-radius: 16px;
+  --card-radius: 20px;
+  --button-radius: 8px;
+  --max-width: 1280px;
+  --color-bg-tint: color-mix(in srgb, #334155 4%, #F8FAFC);
+  --color-bg-deep: #0B0B1F;
+  --color-primary-soft: color-mix(in srgb, #334155 8%, #F8FAFC);
+  --color-line: #E2E8F0;
+  --color-line-soft: color-mix(in srgb, #E2E8F0 50%, transparent);
+  --shadow: 0 1px 3px color-mix(in srgb, #334155 14%, transparent),
+            0 1px 2px color-mix(in srgb, #334155 10%, transparent);
+  --shadow-lg: 0 8px 24px color-mix(in srgb, #334155 18%, transparent);
+}
+html {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-weight: 600;
+}
+code, pre {
+  font-family: 'JetBrains Mono', monospace;
+}
+</style><link rel="stylesheet" href="/_astro/BaseLayout.CQUqlof3.css"><link rel="stylesheet" href="/_astro/DocsPage.PZrv6dPE.css"></head> <body data-astro-cid-rxt23v6u> <header> <a href="/">Skram Studios</a>  · <a href="/skram">skram</a> · <a href="/vault">skram-vault</a> · <a href="/tunnel">skram-tunnel</a> · <a href="/chat">skram-chat</a>
+· <a href="/changelog">Changelog</a> </header> <main data-astro-cid-rxt23v6u>  <div class="skram-sidebar-layout" data-astro-cid-u676xv4f> <aside class="skram-sidebar-layout-nav" aria-label="skram navigation" data-astro-cid-u676xv4f>  <a class="docs-nav-home" href="/skram">skram</a> <div class="skram-search"> <pagefind-config instance="docs-skram" bundle-path="/pagefind/"></pagefind-config> <script type="module" src="/_astro/PagefindConfig.astro_astro_type_script_index_0_lang.CaARqD8S.js"></script> <pagefind-searchbox placeholder="Search skram…" instance="docs-skram" class="skram-search-box"></pagefind-searchbox> </div> <ul class="skram-sidebar-list" data-astro-cid-cl3i2tig> <li data-astro-cid-cl3i2tig> <a href="/skram" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Overview </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/how-it-works" class="skram-sidebar-link" data-astro-cid-cl3i2tig> How it works </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/agent-setup" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Agent setup </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/mcp" class="skram-sidebar-link" data-astro-cid-cl3i2tig> MCP </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/config" class="skram-sidebar-link current" aria-current="page" data-astro-cid-cl3i2tig> Configuration </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/runners" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Runners </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/herdr" class="skram-sidebar-link" data-astro-cid-cl3i2tig> herdr </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/notifications" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Notifications </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/troubleshooting" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Troubleshooting </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/faq" class="skram-sidebar-link" data-astro-cid-cl3i2tig> FAQ </a>  </li> </ul>  </aside> <article class="skram-sidebar-layout-main" data-pagefind-body data-astro-cid-u676xv4f>    <nav class="skram-breadcrumb" aria-label="Breadcrumb" data-astro-cid-7urytebm> <ol data-astro-cid-7urytebm> <li data-astro-cid-7urytebm><a href="/skram" data-astro-cid-7urytebm>skram</a></li> <li data-astro-cid-7urytebm> <span aria-current="page" data-astro-cid-7urytebm>Configuration</span> </li> </ol> </nav> <div class="docs-body"><h1 id="configuration-reference">Configuration reference</h1>
+<p>Skram reads one YAML file. This page lists every key it accepts, the default
+it uses when the key is absent, and what changes when you set it.</p>
+<p>The file is shared with the rest of the family: Skram reads <code>projects:</code>,
+<code>workflows:</code>, <code>reaper:</code>, <code>preflight:</code>, <code>repos:</code>, <code>logs_dir:</code>, and
+<code>queue_dir:</code>, and ignores every other top-level block except the removed ones
+at the end of this page. Only <code>projects:</code> is required.</p>
+<ul>
+<li><a href="#where-the-file-is">Where the file is</a></li>
+<li><a href="#projects"><code>projects:</code></a></li>
+<li><a href="#workflows"><code>workflows:</code></a></li>
+<li><a href="#reaper"><code>reaper:</code></a></li>
+<li><a href="#preflight"><code>preflight:</code></a></li>
+<li><a href="#repos"><code>repos:</code></a></li>
+<li><a href="#logs_dir-and-queue_dir"><code>logs_dir:</code> and <code>queue_dir:</code></a></li>
+<li><a href="#blocks-another-product-owns">Blocks another product owns</a></li>
+<li><a href="#keys-that-are-now-errors">Keys that are now errors</a></li>
+<li><a href="#checking-the-file">Checking the file</a></li>
+</ul>
+<h2 id="where-the-file-is">Where the file is</h2>
+<p><code>~/.config/skram/config.yaml</code>, or <code>$XDG_CONFIG_HOME/skram/config.yaml</code> when
+that variable is set.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> init</span><span style="color:#6A737D">                      # write a starter file at the default path</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> init</span><span style="color:#79B8FF"> --detect</span><span style="color:#6A737D">             # add the checkout you are in as a project</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#79B8FF"> --config</span><span style="color:#9ECBFF"> ./other.yaml</span><span style="color:#9ECBFF"> status</span></span></code></pre></div>
+<p><code>init --detect</code> prints the project it would add, then asks <code>[Y/n]</code> in a
+terminal. Anywhere else it writes only with <code>--yes</code>; without one it writes
+nothing and exits 1 with “Nothing written” on stderr. <code>--dry-run</code> and <code>--json</code>
+write nothing and exit 0, and answering <code>n</code> exits 0.</p>
+<p><code>--config</code> works on every command. The queue processor is started with the
+absolute path of the file the item was enqueued from, and that path is passed
+to the job, so a job always runs against the configuration that queued it.</p>
+<p>The file is read fresh on every command. A bad value stops the command before
+anything is enqueued, and the message names the project and the key.</p>
+<p><code>~/</code> at the start of a value expands to your home directory. This applies to a
+project’s <code>path:</code>, the paths under <code>repos:</code>, <code>logs_dir:</code>, and <code>queue_dir:</code>.
+Nothing else is expanded: environment variables and <code>$HOME</code> are literal text.</p>
+<h2 id="projects"><code>projects:</code></h2>
+<p>A project is a configured place to run targets. The key is the project’s name,
+which is what you type in <code>skram run &#x3C;project> &#x3C;target></code> and what appears in
+the queue.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">projects</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  my-app</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    path</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/dev/my-app</span></span>
+<span class="line"><span style="color:#85E89D">    script</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">ops.sh</span></span>
+<span class="line"><span style="color:#85E89D">  api</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    path</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/dev/api</span></span>
+<span class="line"><span style="color:#85E89D">    makefile</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Makefile</span></span>
+<span class="line"><span style="color:#85E89D">  web</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    path</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/dev/web</span></span>
+<span class="line"><span style="color:#85E89D">    taskfile</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Taskfile.yml</span></span>
+<span class="line"><span style="color:#85E89D">  infra</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    path</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/dev/infra</span></span>
+<span class="line"><span style="color:#85E89D">    justfile</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">justfile</span></span></code></pre></div>
+<h3 id="path"><code>path:</code></h3>
+<p>Required. The directory targets run in. It must be absolute once <code>~/</code> is
+expanded; a relative path is refused with <code>project "my-app" path must be absolute</code>. The directory does not have to exist when the file is read — a
+missing one is reported by <code>skram doctor</code>, not by the loader.</p>
+<h3 id="script-makefile-taskfile-justfile"><code>script:</code>, <code>makefile:</code>, <code>taskfile:</code>, <code>justfile:</code></h3>
+<p>Exactly one of the four. The value is the file targets come from, relative to
+<code>path:</code> unless it is absolute. Setting none is an error naming all four;
+setting two is <code>project "my-app" sets both makefile and justfile; pick one</code>.</p>
+<p>Targets are read by parsing that file. Skram never runs the file to list them,
+so discovery works in a shell hook and on a machine that does not have <code>make</code>,
+<code>task</code>, or <code>just</code> installed. Includes and imports are not followed.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Targets come from</th>
+<th>A target runs as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>script:</code></td>
+<td>the arms of a column-0 <code>case … in</code> block, one-line (<code>deploy) ./do-deploy.sh ;;</code>) or multi-line, quoted or bare, <code>a|b)</code> alternatives each their own target (a flag alternative such as <code>-h</code> is ignored, so <code>help|--help|-h)</code> is <code>help</code>); a trailing <code># comment</code> on the arm (after <code>;;</code> for a one-line arm) is the help text</td>
+<td><code>bash &#x3C;file> &#x3C;target> [args]</code></td>
+</tr>
+<tr>
+<td><code>makefile:</code></td>
+<td>every name in a <code>.PHONY:</code> line and every <code>target: ## help</code> rule; with neither, every plain-name rule</td>
+<td><code>make -f &#x3C;file> &#x3C;target> [args]</code></td>
+</tr>
+<tr>
+<td><code>taskfile:</code></td>
+<td>the top-level <code>tasks:</code> keys, minus <code>internal: true</code>; <code>desc:</code> is the help</td>
+<td><code>task --taskfile &#x3C;file> &#x3C;target> [-- args]</code></td>
+</tr>
+<tr>
+<td><code>justfile:</code></td>
+<td>column-0 recipes, minus <code>[private]</code> and <code>_</code>-prefixed names; the comment run above is the help</td>
+<td><code>just --justfile &#x3C;file> &#x3C;target> [args]</code></td>
+</tr>
+</tbody>
+</table>
+<p>Arguments you add after the target are passed through unchanged.</p>
+<h3 id="resource"><code>resource:</code></h3>
+<p>The shared thing this project’s targets must not touch at the same time as
+another job: a cluster, a Docker VM, a deploy target. Each resource has one
+lane, and a lane runs one job at a time.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">projects</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  api</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    path</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/dev/api</span></span>
+<span class="line"><span style="color:#85E89D">    makefile</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Makefile</span></span>
+<span class="line"><span style="color:#85E89D">    resource</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">kind-dev</span></span>
+<span class="line"><span style="color:#85E89D">  web</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    path</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/dev/web</span></span>
+<span class="line"><span style="color:#85E89D">    taskfile</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Taskfile.yml</span></span>
+<span class="line"><span style="color:#85E89D">    resource</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">kind-dev</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">docker</span><span style="color:#E1E4E8">]</span></span></code></pre></div>
+<p>Default: the project’s own name, so an unconfigured project takes turns only
+with itself. A scalar or a list; a list means the item waits for every one of
+those lanes and holds them all while it runs. Two projects that name the same
+resource share one lane, which is how you stop two checkouts from building
+against the same cluster.</p>
+<p>A name must match <code>^[a-z0-9][a-z0-9._-]*$</code>, so it can be used as a flag value
+and a JSON key. Anything else is refused at load. Names are sorted and
+de-duplicated.</p>
+<h3 id="ephemeral"><code>ephemeral:</code></h3>
+<p>Targets that are read-only and may run immediately: no lane, no item, no job
+directory, no history.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">projects</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  my-app</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    path</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/dev/my-app</span></span>
+<span class="line"><span style="color:#85E89D">    script</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">ops.sh</span></span>
+<span class="line"><span style="color:#85E89D">    expose</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">build</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">deploy</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">status</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#85E89D">    ephemeral</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">status</span><span style="color:#E1E4E8">]</span></span></code></pre></div>
+<p>Default: empty — every target is queued. An ephemeral target runs immediately
+whether or not <code>--now</code> is passed, and <code>--now</code> on any other target is an error
+that tells you to attach with <code>-f</code> instead. The guard also lets an ephemeral
+target through when it sees it on a command line.</p>
+<p>Keep the list to targets that only read. A target listed here bypasses the
+lane, so a write in it can land beside a running job.</p>
+<h3 id="ledger"><code>ledger:</code></h3>
+<p>The project’s proof targets: test runs whose green result Skram remembers, so
+the same proof is not run twice.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">projects</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  my-app</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    path</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/dev/my-app</span></span>
+<span class="line"><span style="color:#85E89D">    script</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">ops.sh</span></span>
+<span class="line"><span style="color:#85E89D">    ledger</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">test</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">e2e</span><span style="color:#E1E4E8">]</span></span></code></pre></div>
+<p>Default: empty — every target runs every time, and nothing is recorded. A
+job of a listed target that exits 0 is recorded green under its key: the git
+tree of its checkout and of each <a href="#inputs">input</a>, read when the job starts,
+plus the target and its arguments. A later <code>skram run</code> of the same key is
+not queued: it exits 0 and names the green job and its age. <code>--force</code> runs it
+anyway, and <code>--need-greens=N</code> asks for N consecutive greens. A job whose
+checkout or input had uncommitted changes or untracked files when it started
+is never recorded. A job may report the trees it actually tested in
+<code>SKRAM_TESTED_TREES</code>. See <a href="/skram/how-it-works#skipping-a-proof-that-already-passed-ledger">skipping a proof that already
+passed</a>.</p>
+<p>List only targets that prove something and change nothing. A deploy, a
+build, or a cluster bring-up must run every time it is asked for, so it never
+belongs here. An ephemeral target on the list is ignored: it has no job to
+record.</p>
+<h3 id="lane_values"><code>lane_values:</code></h3>
+<p>Keep what a target produces for its resource, and hand it to every later job
+there.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">projects</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  cluster</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    path</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/dev/cluster</span></span>
+<span class="line"><span style="color:#85E89D">    script</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">ops.sh</span></span>
+<span class="line"><span style="color:#85E89D">    resource</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">kind-dev</span></span>
+<span class="line"><span style="color:#85E89D">    lane_values</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">kind-dev</span></span></code></pre></div>
+<p>Default: unset. Nothing is recorded and no job gets <code>$SKRAM_LANE_ENV</code>. The
+value is one of the project’s <a href="#resource">resources</a>. Each non-ephemeral job
+of the project on this machine gets <code>$SKRAM_LANE_ENV</code>, a file path. A target
+that mints something every later job needs, such as an API key an <code>up</code>
+rotates, writes <code>KEY=VALUE</code> lines to it:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#79B8FF">echo</span><span style="color:#9ECBFF"> "API_KEY=</span><span style="color:#E1E4E8">$new_key</span><span style="color:#9ECBFF">"</span><span style="color:#F97583"> >></span><span style="color:#9ECBFF"> "</span><span style="color:#E1E4E8">$SKRAM_LANE_ENV</span><span style="color:#9ECBFF">"</span></span></code></pre></div>
+<p>When the job ends, whatever its exit code, Skram records each line against
+the resource and deletes the file. A later line for the same key replaces
+it, <code>KEY=</code> with nothing after it removes it, and a job that writes nothing
+changes nothing. A key that is not an environment variable name, or one
+Skram reserves (<code>SKRAM_*</code>, <code>HERDR_*</code>, <code>PATH</code>, <code>HOME</code>), is dropped with a
+warning in the job’s log.</p>
+<p>Every later job on that resource, from any project and any checkout on this
+machine, starts with the recorded variables in its environment. A variable
+the job’s own <code>env:</code>, an input, <code>--env</code>, or a secret already sets is left as
+that says. The values are blanked in the receiving job’s log, and <code>skram status</code> lists each resource’s value names with the job, target and checkout
+that wrote them, never the values. Ephemeral targets neither write nor
+receive them.</p>
+<p>A job sent to a <a href="/skram/runners">runner</a> takes part on that runner’s own lane
+(<code>kind-dev@mbp2</code>): its <code>$SKRAM_LANE_ENV</code> comes home with the job and is
+recorded here, and later jobs sent to the same runner start with those
+variables, passed in memory like secrets and never written to the runner’s
+disk (Skram names them to the job’s process in <code>SKRAM_LANE_NAMES</code> and removes
+that variable before the target runs). The runner must be new enough to take secrets in memory, or the job is
+refused before anything is sent. Jobs here and jobs on a runner keep separate
+values.</p>
+<h3 id="setup"><code>setup:</code></h3>
+<p>The target that installs what a cold checkout needs, run first in every
+checkout Skram set up.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">projects</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  my-app</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    path</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/dev/my-app</span></span>
+<span class="line"><span style="color:#85E89D">    makefile</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Makefile</span></span>
+<span class="line"><span style="color:#85E89D">    setup</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">install</span></span></code></pre></div>
+<p>Default: none. A job sent to a <a href="/skram/runners">runner</a>, and a local job in a
+checkout other than <code>path:</code> (a worktree or another clone), runs the setup
+target first, as its own step with its own <code>step_start</code> and <code>step_end</code>
+events, then its target. It runs in the same checkout, with the same
+environment (<code>env:</code>, inputs, and the run’s <code>--env</code>), inside the job’s lane,
+lease, and duration. A job in <code>path:</code> skips it, so everyday jobs cost what
+they cost without it. A job of the setup target itself runs it once, and an
+ephemeral target runs none. A workflow job runs a project’s setup once,
+before that project’s first step.</p>
+<p>When the setup target exits non-zero the job ends there, with the reason
+<code>setup_failed</code> and the setup’s exit code, and its target never starts;
+<code>skram explain</code> names the setup target and its output. Skram does not cache
+or skip it, so keep the target cheap when nothing changed (a lockfile check
+before an install, for one). <code>skram discover --json</code> shows it as <code>setup</code>.</p>
+<p>A name that is not a target in the project’s file, or that is listed in
+<code>ephemeral:</code>, fails the config load, naming the project and the target.</p>
+<h3 id="expose"><code>expose:</code></h3>
+<p>The targets this project offers.</p>
+<p>Default: empty, which means every target found in the file, in alphabetical
+order. When the list is not empty it is a filter and an order: <code>skram run</code>,
+<code>skram discover</code>, the MCP server, the TUI, and the agent tables show only
+these, in the order listed, and a name outside the list is not a target you
+can run. A name that is not among the file’s targets is reported
+by <code>skram doctor</code>, as is an ephemeral target that a non-empty <code>expose:</code> leaves
+out (it could never run).</p>
+<h3 id="env"><code>env:</code></h3>
+<p>Extra environment variables for every job of this project.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">projects</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  my-app</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    path</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/dev/my-app</span></span>
+<span class="line"><span style="color:#85E89D">    script</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">ops.sh</span></span>
+<span class="line"><span style="color:#85E89D">    env</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">      NODE_ENV</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">production</span></span>
+<span class="line"><span style="color:#85E89D">      DOCKER_BUILDKIT</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">'1'</span></span></code></pre></div>
+<p>Default: empty. The values are added on top of the environment the job
+inherits, so they win over a variable of the same name. They reach queued
+jobs, attached jobs, ephemeral targets, workflow steps, and runs started
+through the MCP server. Values are literal: nothing inside them is expanded.
+One run can override a value for itself alone with
+<a href="/skram/how-it-works#per-job-variables---env"><code>skram run --env NAME=VALUE</code></a>,
+which is set after <code>env:</code> and wins.</p>
+<h3 id="secrets"><code>secrets:</code></h3>
+<p>Secrets a project’s jobs receive by name, never by value.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">projects</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  my-app</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    path</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/dev/my-app</span></span>
+<span class="line"><span style="color:#85E89D">    script</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">ops.sh</span></span>
+<span class="line"><span style="color:#85E89D">    secrets</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">my-app/STRIPE_TEST_KEY</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">my-app/TS_OAUTH_CLIENT_SECRET</span><span style="color:#E1E4E8">]</span></span></code></pre></div>
+<p>Default: empty. Each entry is <code>&#x3C;namespace>/&#x3C;NAME></code>: a lowercase namespace
+(<code>[a-z0-9][a-z0-9-]*</code>) and a <code>NAME</code> that is an environment variable name. Just
+before a job’s <code>setup:</code> and target start, Skram runs <code>skram-vault secret env &#x3C;names> --json</code> on the machine that queues the job (found on Skram’s own
+<code>PATH</code>, not the job’s; Skram never reads the secret store itself) and exports
+each value to the setup and the target under its bare <code>NAME</code>, after <code>env:</code> and
+the inputs. A job sent to a runner is resolved here too, and each step of a
+workflow gets its project’s secrets.
+<code>skram run --secret NAMESPACE/NAME</code> adds names for one run, and the MCP <code>run</code>
+tool takes <code>secrets</code>; both join the project’s list. An ephemeral target runs
+without a job, so it runs without secrets (the project’s <code>secrets:</code> are not
+given to it) and <code>--secret</code> on one is refused.</p>
+<p>Skram keeps the name and never the value: the queue item and <code>status.json</code>
+carry names only, the stored command carries neither, and every resolved value
+is blanked from the job’s output wherever Skram writes it (<code>raw.log</code>, events,
+the terminal, <code>status</code>, <code>explain</code>, the ledger), each exact occurrence becoming
+<code>‹secret:NAME›</code>. Blanking works line by line, and a value shorter than 8
+characters is blanked only where it stands as a whole word. A multi-line value
+(a PEM key) is blanked whole and line by line, except its <code>-----BEGIN …-----</code>
+and <code>-----END …-----</code> lines. A value that a
+target transforms (base64, a prefix cut off) is not recognised.</p>
+<p>A name that is not <code>&#x3C;namespace>/&#x3C;NAME></code>, two names with one <code>NAME</code>, and a
+<code>NAME</code> that is also a key of the project’s <code>env:</code>, one of its
+<a href="#inputs">inputs</a>, or the run’s <code>--env</code>, or a variable Skram sets itself
+(<code>PATH</code>, <code>HOME</code>, <code>SKRAM_*</code>, <code>HERDR_*</code>), are refused, naming both, when the
+config loads or the run is made. If a name does not resolve or resolves to an
+empty value, or <code>skram-vault</code> is missing from Skram’s <code>PATH</code>, too old to have
+<code>secret env</code>, or silent for two minutes, the job fails at
+once with reason <code>missing_secret</code>: the detail names the secret, the machine,
+and what <code>skram-vault</code> said (its <code>next</code> line is the fix), and neither the
+setup nor the target starts. Like the other environment reasons it records
+nothing on a <a href="#ledger">ledgered</a> target. A job sent to a runner gets its
+secrets too: see <a href="/skram/runners#secrets-on-a-runner">Secrets on a runner</a>.</p>
+<h3 id="inputs"><code>inputs:</code></h3>
+<p>The other repos this project’s targets read, one environment variable each.
+A project whose script builds from one repo and tests from another names both
+here instead of pinning their directories as literals in <code>env:</code>.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">projects</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  my-app</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    path</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/dev/my-app</span></span>
+<span class="line"><span style="color:#85E89D">    script</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">ops.sh</span></span>
+<span class="line"><span style="color:#85E89D">    inputs</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">      LIB_DIR</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">my-lib</span></span>
+<span class="line"><span style="color:#85E89D">      E2E_DIR</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">my-e2e</span></span>
+<span class="line"><span style="color:#85E89D">repos</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  my-lib</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    remote</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">my-org/my-lib</span></span>
+<span class="line"><span style="color:#85E89D">    paths</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">~/dev/my-lib</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">~/work/my-lib</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#85E89D">  my-e2e</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    paths</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">~/dev/my-e2e</span><span style="color:#E1E4E8">]</span></span></code></pre></div>
+<p>Default: empty. The key is the variable, the value the name of an entry under
+<a href="#repos"><code>repos:</code></a>. An input is always the repo’s root; a subdirectory is the
+script’s business. Each input has a default directory: the first of the repo’s
+<code>paths:</code> (after <code>~/</code> and glob expansion) that exists as a directory on this
+machine, so one file works on two machines that keep their checkouts in
+different places.</p>
+<p>The loader refuses, naming the project and the variable:</p>
+<ul>
+<li>a repo that is not under <code>repos:</code>, or one with no <code>paths:</code>;</li>
+<li>a variable that <code>env:</code> also sets, since the file would have two answers
+for it;</li>
+<li>a variable that is not an environment name (<code>^[A-Za-z_][A-Za-z0-9_]*$</code>).</li>
+</ul>
+<p>A repo none of whose paths exists here is not a load error, since another
+machine may have it: <code>skram doctor</code> reports it, one line per project.
+<code>skram discover</code> lists each input under its project with the default
+directory; <code>skram discover --json</code> carries them as <code>inputs</code>, keyed by
+variable, each with <code>repo</code>, <code>default</code>, and <code>error</code> when there is no default.</p>
+<p>A job follows each input the way it follows the project’s own checkout: to the
+checkout of that repo you stand in, to one you name with <code>-C &#x3C;dir></code>
+(repeatable, one per repo, and it beats the directory you stand in), and
+otherwise to the default. So from a worktree of <code>my-lib</code>, <code>skram run my-app build</code> builds that worktree, and <code>skram run my-app test -C ../my-lib--x -C ../my-e2e--x</code> binds both inputs from anywhere. See <a href="/skram/how-it-works#running-in-another-checkout--c">running in another
+checkout</a>.</p>
+<p><code>skram discover</code> follows inputs the same way: run from a checkout of one, or
+with <code>-C</code>, it prints the same <code>input VAR → dir (default …)</code> line <code>run</code>
+prints for each input that resolves off its default, and <code>skram discover --json</code> adds <code>dir</code> (absolute) to that input’s object. Nothing extra when
+every input is on its default. The <code>### Targets: &#x3C;project></code> table
+<code>install-rules</code> writes, and the matching <code>skram://projects/&#x3C;name></code> MCP
+resource, carry one more line for a project with inputs — <code>Inputs: `LIB_DIR` (repo `my-lib`), `E2E_DIR` (repo `my-e2e`).</code> — naming each
+variable and repo, never a machine path, so the table is still a function
+of your config alone.</p>
+<p>The target sees each variable set to the directory it resolved to, and
+<code>SKRAM_INPUT_&#x3C;VAR>_DEFAULT</code> (for example <code>SKRAM_INPUT_LIB_DIR_DEFAULT</code>) set to
+the default directory, so a script can fall back to the default checkout for
+files a worktree does not have. Both are set after <code>env:</code> and the environment
+the job inherits, so they win. This holds for queued, attached (<code>-f</code>), and
+ephemeral runs. <code>skram run --env</code> refuses an input’s variable: <code>-C</code> is the
+only way to move an input.</p>
+<p>A run is refused, before anything is queued, when an input has no default
+and nothing named a checkout of its repo. <code>skram run</code> prints one line on
+stderr for each input that is off its default,
+<code>input LIB_DIR → /home/me/dev/my-lib--x (default /home/me/dev/my-lib)</code>, and
+nothing when every input is on its default. Inputs never create a lane or
+change a target’s estimate history.</p>
+<p>Every job records where its inputs resolved. The queue item, the job’s
+<code>status.json</code>, its <code>job_start</code> and <code>job_end</code> events, and every <code>--json</code>
+report that names the job or item (<code>run</code>, <code>status</code>, <code>queue list</code>, <code>wait</code>,
+<code>explain</code>, <code>logs</code>) carry <code>inputs</code>, keyed by variable, each with <code>repo</code>,
+<code>dir</code> (the absolute checkout the job read), <code>default</code> (the repo’s
+default directory, absent when it has none on this machine), <code>head</code> (the
+commit <code>dir</code> was on when the job was queued), and <code>head_at_start</code> (the
+commit it was on when the job started; absent until then). An input on its
+default has <code>dir</code> equal to <code>default</code>. The key is absent for a project with
+no inputs:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#9ECBFF">"inputs"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">  "E2E_DIR"</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">"repo"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"my-e2e"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"dir"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"/home/me/dev/my-e2e"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"default"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"/home/me/dev/my-e2e"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">               "head"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"3f9c…"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"head_at_start"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"3f9c…"</span><span style="color:#E1E4E8"> },</span></span>
+<span class="line"><span style="color:#79B8FF">  "LIB_DIR"</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">"repo"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"my-lib"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"dir"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"/home/me/dev/my-lib--x"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"default"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"/home/me/dev/my-lib"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">               "head"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"a1b2…"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"head_at_start"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"c3d4…"</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></div>
+<p>Where each input resolved is fixed when the job is queued: editing <code>paths:</code>
+while it waits does not move it. What is in that directory is read when the
+job starts, so a commit or checkout in an input’s directory while the job
+waits changes what it builds. When <code>head_at_start</code> differs from <code>head</code> the job
+still runs, and its log gets one warning line per moved input, also written as
+a <code>warn</code> event tagged <code>input_drift</code>:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>[skram] WARNING: input LIB_DIR HEAD moved between enqueue and start: a1b2… → c3d4… (/home/me/dev/my-lib--x); the job runs what is there now</span></span></code></pre></div>
+<p><code>explain</code> shows the move on that input’s line under <code>Inputs:</code>, lists the
+moved variables as <code>inputs_drifted</code> in <code>--json</code>, and after a failure adds a
+hint naming the commit the job actually ran. This covers an input on its
+default too: the configured checkout switching branch under a pending job
+is visible the same way. An input whose directory is gone (or is no longer
+a git checkout) when the job’s turn comes fails the job without running,
+with the reason <code>checkout_removed</code> and a detail naming the variable and the
+directory; <code>explain</code> suggests re-running with <code>-C</code> naming another checkout
+of that repo, or its default.</p>
+<p>Human output names each input that is off its default by its directory
+name, after the project’s own checkout when that is off <code>path:</code> too, in
+variable order: <code>my-app/build (my-lib--x)</code>, or
+<code>my-app/build (my-app--feature, my-lib--x)</code>. When every input is on its
+default the label is the same as for a project without inputs. <code>status</code>,
+<code>queue list</code>, <code>logs -F</code>, <code>explain</code>, <code>skram tui</code>, the dashboard, and the
+<a href="/skram/herdr">herdr</a> sidebar all use this label; <code>explain</code> also lists every
+input with its directory and default under <code>Inputs:</code>.</p>
+<h3 id="target_inputs"><code>target_inputs:</code></h3>
+<p>By default every target of a project reads every input. A project can say
+which a target reads:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">projects</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  my-app</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    inputs</span><span style="color:#E1E4E8">: {</span><span style="color:#85E89D">LIB_DIR</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">my-lib</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">E2E_DIR</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">my-e2e</span><span style="color:#E1E4E8">}</span></span>
+<span class="line"><span style="color:#85E89D">    target_inputs</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">      test</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">E2E_DIR</span><span style="color:#E1E4E8">]     </span><span style="color:#6A737D"># test reads one input</span></span>
+<span class="line"><span style="color:#85E89D">      lint</span><span style="color:#E1E4E8">: []            </span><span style="color:#6A737D"># lint reads none</span></span></code></pre></div>
+<p>A target listed here reads only those inputs: its job resolves, records,
+reports, keys its ledger on, and checks drift and <code>checkout_removed</code> for those
+alone. A target not listed reads every input, exactly as before.</p>
+<ul>
+<li>The other inputs are still exported to the child at their default checkout
+(<code>VAR</code> and <code>SKRAM_INPUT_&#x3C;VAR>_DEFAULT</code>), so a script that names one keeps
+working. One with no checkout on this machine is not exported, and
+does not stop the run.</li>
+<li>Standing in a checkout of an input the target does not read binds nothing.
+<code>-C</code> naming one is refused, naming the inputs the target reads.</li>
+<li>On a runner, only the inputs the target reads are sent, and only those
+variables are set there; the others’ repos never reach the runner.</li>
+<li>A workflow step scopes by its own target; the workflow’s record is the union
+of what its steps read.</li>
+<li>The loader refuses a name that is not one of the project’s inputs, or one
+listed twice. A key that names no target of the project scopes nothing (the
+target does not exist); <code>skram doctor</code> warns about it, and <code>skram discover</code>
+prints it as a note.</li>
+<li><code>skram discover --json</code> gives each listed target an <code>inputs</code> list (<code>[]</code> for
+none); an unlisted target has no <code>inputs</code> key. <code>skram discover</code> prints
+<code>[reads LIB_DIR]</code> beside it.</li>
+<li><code>--env</code> is still refused for every input’s variable, read or not.</li>
+</ul>
+<h3 id="runner"><code>runner:</code></h3>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">projects</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  api</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    path</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/src/api</span></span>
+<span class="line"><span style="color:#85E89D">    makefile</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Makefile</span></span>
+<span class="line"><span style="color:#85E89D">    runner</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">build-box</span></span></code></pre></div>
+<p>The <a href="/skram/runners#a-projects-default-runner">runner</a> this project’s jobs go to
+when a run names none: a key of the top-level <a href="#runners"><code>runners:</code></a> block.
+Empty (the default) runs jobs on this machine, and <code>--runner local</code> runs one
+here whatever the project says. A name that is not in <code>runners:</code> is a config
+error. An ephemeral target always runs here.</p>
+<h3 id="tools"><code>tools:</code></h3>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">projects</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  api</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    path</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/src/api</span></span>
+<span class="line"><span style="color:#85E89D">    makefile</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Makefile</span></span>
+<span class="line"><span style="color:#85E89D">    tools</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">docker</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">pnpm</span><span style="color:#E1E4E8">]</span></span></code></pre></div>
+<p>The commands this project’s targets need, as bare command names (<code>pnpm</code>, not
+a path); a path or a shell word is a config error naming the project and the
+entry. Empty by default. Unlike a runner’s own <a href="#runners"><code>tools:</code></a>, which
+only warns, these are a requirement. Naming <code>docker</code> is also what arms the
+Docker engine check before each job and the one start of a stopped Docker
+Desktop or OrbStack; a project that runs Docker without naming it gets neither.</p>
+<p>Before a job of the project starts, Skram looks each one up on the <code>PATH</code> the
+job will have, on the machine it starts on: this machine’s (the queue’s own
+<code>PATH</code>, or the one the project’s <code>env:</code> or a run’s <code>--env</code> sets), or a
+runner’s login-shell <code>PATH</code>, asked in the same hello that checks the runner
+before anything is sent. A missing tool fails the job at once with reason
+<code>missing_tool</code>, the detail naming the tool and the machine; on a runner
+nothing has been sent yet. It is an ordinary failed job, with a job
+directory, events, exit code 1, and its <code>--on-error</code> applies. An ephemeral
+target runs as always, unchecked.</p>
+<p>Naming <code>docker</code> also turns on the <a href="#the-docker-engine">Docker engine checks</a>:
+the engine must answer and have room before the job starts. <code>skram discover --json</code> lists the names as the project’s <code>tools</code>, and <code>skram runner check</code>
+looks for them on the runner the project defaults to.</p>
+<p>These checks apply to a <code>skram run &#x3C;project> &#x3C;target></code> job. A
+<a href="#workflows">workflow</a> job is checked only against the host disk floor, not
+for its steps’ projects’ <code>tools:</code> or Docker engine.</p>
+<h3 id="artifacts-and-artifacts_limit"><code>artifacts:</code> and <code>artifacts_limit:</code></h3>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">projects</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  web</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    path</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/src/web</span></span>
+<span class="line"><span style="color:#85E89D">    script</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">ops.sh</span></span>
+<span class="line"><span style="color:#85E89D">    artifacts</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">test-results</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">playwright-report</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">'logs/*.log'</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#85E89D">    artifacts_limit</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">200MB</span></span></code></pre></div>
+<p>Files a job makes that you want to keep: test traces, reports, logs. When a
+job ends, whatever its status, the files these globs match and the job wrote
+are packed into one archive, <code>artifacts.tar.gz</code>, at the top of its <a href="/skram/how-it-works#a-job-on-disk">job
+directory</a>, each at its path relative to the
+project’s directory. A job stopped by <code>skram kill</code> or another signal is
+packed too.</p>
+<p>Each entry is a glob relative to the project’s directory in the checkout the
+job ran in: the directory its script or Makefile runs in (<code>*</code>, <code>?</code>, and <code>[…]</code>,
+one path segment each). A match that is a directory brings every file under
+it. Symlinks are never followed, and a match that resolves outside that
+directory is left out. A file last modified before the job started is left
+out too: a report an earlier job left in the checkout is that job’s, not this
+one’s. Member names in the archive are relative to it too. No match writes no
+archive.</p>
+<p><code>artifacts_limit</code> caps the archive (default <code>500MB</code>; units <code>KB</code>, <code>MB</code>, <code>GB</code>,
+<code>TB</code> are binary, so <code>1MB</code> is 1048576 bytes, and a bare number is bytes).
+Files are added in match order until the next one would pass it; the rest
+are left out, and one warning in the job’s log names how many files and
+bytes and which ones. A job sent to a <a href="/skram/runners">runner</a> is packed there
+and its archive comes home with the rest of the job directory.</p>
+<p><code>wait --json</code> and <code>explain --json</code> name the archive as <code>artifacts</code>, <code>status --json</code> names the most recent job’s as <code>most_recent_artifacts</code>, and <code>explain</code>
+prints it on an <code>Artifacts:</code> line; each leaves it out when there is none.
+<code>skram prune</code> removes it with its job directory.</p>
+<p><code>artifacts:</code> applies to a <code>skram run &#x3C;project> &#x3C;target></code> job. A
+<a href="#workflows">workflow</a> job does not pack its steps’ projects’ artifacts.</p>
+<h3 id="metrics"><code>metrics:</code></h3>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">projects</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  web</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    path</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/src/web</span></span>
+<span class="line"><span style="color:#85E89D">    script</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">ops.sh</span></span>
+<span class="line"><span style="color:#85E89D">    metrics</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">      dashboards</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">monitoring/dashboards</span><span style="color:#6A737D">   # relative to path:</span></span></code></pre></div>
+<p><code>metrics.dashboards</code> names a folder of Grafana dashboard JSON files in the
+project’s checkout, relative to <code>path:</code>. <code>skram metrics up</code> mounts it
+read-only into the host Grafana, which shows it as a folder named after the
+project (<code>web</code> above). Every dashboard file under it, at any depth, appears in
+that one Grafana folder; subfolders do not become folders of their own. Grafana
+reads the files straight from the checkout, so an edit shows up within about 30
+seconds without running <code>up</code> again; adding or removing the key takes another
+<code>metrics up</code>. The folder always comes from <code>path:</code>, never from a worktree or
+<code>-C</code> checkout. An absolute path, one that leaves <code>path:</code>, a project name with a
+<code>/</code>, or two projects naming the same folder is a config error. A folder that is
+not there, is a file, or is a symlink out of <code>path:</code> is a warning on stderr and
+is skipped; <code>up</code> still succeeds. It is the only key under <code>metrics:</code>. See <a href="/skram/how-it-works#project-dashboards">The metrics
+stack</a>.</p>
+<h3 id="e2e"><code>e2e:</code></h3>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">projects</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  my-app</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    path</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/dev/my-app</span></span>
+<span class="line"><span style="color:#85E89D">    script</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">ops.sh</span></span>
+<span class="line"><span style="color:#85E89D">    e2e</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">      scopes</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">smoke</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">checkout</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#85E89D">      iterate</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">skram run my-app test -- --scope=&#x3C;s> "--grep=&#x3C;title>"</span></span>
+<span class="line"><span style="color:#85E89D">      fast</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">--fast</span></span>
+<span class="line"><span style="color:#85E89D">      deploy</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">skram run my-app rebuild-and-deploy &#x3C;svc></span></span>
+<span class="line"><span style="color:#85E89D">      gate</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">skram run my-app cluster-run -- --scope=&#x3C;s></span></span>
+<span class="line"><span style="color:#85E89D">      dev</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">pnpm dev against the running cluster</span></span>
+<span class="line"><span style="color:#85E89D">      runners</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">--runner build-box when this machine is busy</span></span></code></pre></div>
+<p>The end-to-end recipe for this project, written once on this machine so an
+agent does not have to guess it. Every key is optional and free text;
+<code>scopes:</code> is a list, the rest are one line each: <code>iterate</code> (a warm run of one
+test on the running cluster), <code>fast</code> (the flag that shortens timeouts and stops
+at the first failure), <code>deploy</code> (rebuild and redeploy one service), <code>gate</code>
+(the cold, full run), <code>dev</code> (a dev server against the cluster), and <code>runners</code>
+(when to use another machine). Skram checks the shape only and never runs
+these. <code>skram agent install-rules</code> renders the stanza as an <code>### E2E recipe</code>
+table inside the project’s section of <code>AGENTS.local.md</code>, after its targets
+table. When a project has a target named <code>test</code>, <code>tests</code>, <code>e2e</code>, or with one of
+those as a <code>-</code>, <code>_</code> or <code>:</code> separated word (<code>cluster-test</code>), or <code>cluster-run</code>,
+and no <code>e2e:</code> stanza, <code>install-rules</code> prints a <code>SKIP</code> line saying so. The
+line is advisory: it goes by target names alone, so a plain unit <code>test</code>
+target draws it too. Ignore it for a project with no end-to-end suite;
+nothing else changes.</p>
+<h3 id="guard"><code>guard:</code></h3>
+<p>The guard is a shell hook. It reads a command an agent is about to run and
+blocks the ones that would bypass the queue: a project’s ops script anywhere
+(unless the target is ephemeral), a <code>make</code>, <code>task</code>, or <code>just</code> target of a
+project that applies where the command runs and is backed by that file, and
+<code>kubectl</code> mutations, <code>docker build</code>, and <code>compose up</code>/<code>down</code> anywhere. It
+fails open: anything it cannot judge is allowed.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">projects</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  my-app</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    path</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/dev/my-app</span></span>
+<span class="line"><span style="color:#85E89D">    script</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">ops.sh</span></span>
+<span class="line"><span style="color:#85E89D">    guard</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">      enabled</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span></span>
+<span class="line"><span style="color:#85E89D">      allow</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">        - </span><span style="color:#9ECBFF">'^kubectl get '</span></span>
+<span class="line"><span style="color:#E1E4E8">        - </span><span style="color:#9ECBFF">'^docker compose ps'</span></span></code></pre></div>
+<p><code>allow:</code> is a list of RE2 regular expressions. Default: empty. Each pattern is
+matched against the single command and against the whole command line, so a
+pattern can exempt one command in a chain. The allow list of a project applies
+where that project applies: inside a checkout the <code>repos:</code> block ties it to,
+or one that contains the project’s <code>path:</code>. It exempts the <code>kubectl</code>, <code>docker</code>,
+and <code>make</code>/<code>task</code>/<code>just</code> rules; a configured ops script is blocked regardless.</p>
+<p><code>enabled:</code> defaults to true. <code>false</code> takes the project out of the guard: its
+ops script, its <code>make</code>/<code>task</code>/<code>just</code> targets, and its <code>allow:</code> list are all
+ignored. The <code>kubectl</code> and <code>docker</code> rules belong to no project and still
+apply; use <code>allow:</code> on a project that applies there for a command you want
+through. One <code>SKRAM_*</code> variable turns the guard off in a shell, and
+<a href="/skram/troubleshooting">troubleshooting</a> lists it; registering the hook is on the
+<a href="/skram/agent-setup">agent setup</a> page.</p>
+<h3 id="keys-skram-loads-and-does-not-act-on">Keys Skram loads and does not act on</h3>
+<p>Two project keys are parsed, validated as YAML, and then left alone by every
+<code>skram</code> command. They are read by programs that embed Skram’s queue and
+register verbs of their own. Set them only if something you run asks for them.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">projects</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  my-app</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    path</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/dev/my-app</span></span>
+<span class="line"><span style="color:#85E89D">    script</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">ops.sh</span></span>
+<span class="line"><span style="color:#85E89D">    commands</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">      deploy</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">        args</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">deploy</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">--wait</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#85E89D">      full-setup</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">        steps</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">          - </span><span style="color:#85E89D">label</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">create the cluster</span></span>
+<span class="line"><span style="color:#85E89D">            args</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">cluster-create</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#85E89D">            flag</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">with-cluster</span></span>
+<span class="line"><span style="color:#85E89D">            optional</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">false</span></span>
+<span class="line"><span style="color:#85E89D">      release</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">        workflow</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">deploy-stack</span></span>
+<span class="line"><span style="color:#85E89D">    service_routes</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">      web</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">my-app</span></span></code></pre></div>
+<ul>
+<li><code>commands:</code> — named argument lists for an embedder’s own verb. An entry
+takes <code>args:</code>, the arguments handed to the project’s file; or <code>steps:</code>, a
+list run in order, each with its own <code>args:</code>, an optional <code>label:</code> for the
+log, <code>optional:</code> to let a failure pass, and <code>flag:</code> naming a switch that
+must be on for the step to run; or <code>workflow:</code>, naming an entry of the
+<code>workflows:</code> block.</li>
+<li><code>service_routes:</code> — a map an embedder can use to route a name to a project.
+Nothing in Skram reads it.</li>
+</ul>
+<h2 id="workflows"><code>workflows:</code></h2>
+<p>A workflow is several targets with a dependency graph between them.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">workflows</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  deploy-stack</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    steps</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#85E89D">project</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">infra</span></span>
+<span class="line"><span style="color:#85E89D">        target</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">cluster-create</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#85E89D">project</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">api</span></span>
+<span class="line"><span style="color:#85E89D">        target</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">deploy</span></span>
+<span class="line"><span style="color:#85E89D">        depends_on</span><span style="color:#E1E4E8">: [</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#85E89D">        args</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">--wait</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#85E89D">project</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">web</span></span>
+<span class="line"><span style="color:#85E89D">        target</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">deploy</span></span>
+<span class="line"><span style="color:#85E89D">        depends_on</span><span style="color:#E1E4E8">: [</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#85E89D">        optional</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span></span>
+<span class="line"><span style="color:#85E89D">        flag</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">with-web</span></span></code></pre></div>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> workflow</span><span style="color:#9ECBFF"> list</span><span style="color:#6A737D">                          # the workflows this file defines</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> workflow</span><span style="color:#9ECBFF"> run</span><span style="color:#9ECBFF"> deploy-stack</span><span style="color:#6A737D">              # run one</span></span></code></pre></div>
+<p>Default: no workflows. Each step takes:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>project:</code></td>
+<td>required</td>
+<td>the project the step runs in; it must exist</td>
+</tr>
+<tr>
+<td><code>target:</code></td>
+<td>required</td>
+<td>the target to run</td>
+</tr>
+<tr>
+<td><code>args:</code></td>
+<td>empty</td>
+<td>extra arguments after the target; <code>{name}</code> is replaced by the value of a matching <code>--var name=value</code></td>
+</tr>
+<tr>
+<td><code>depends_on:</code></td>
+<td>empty</td>
+<td>indices of steps that must finish first, counting from <code>0</code> in the order written</td>
+</tr>
+<tr>
+<td><code>optional:</code></td>
+<td><code>false</code></td>
+<td>a failure is logged and the workflow continues</td>
+</tr>
+<tr>
+<td><code>flag:</code></td>
+<td>empty</td>
+<td>the step runs only when <code>--flag &#x3C;name></code> is passed; otherwise it is skipped and its dependants still run</td>
+</tr>
+</tbody>
+</table>
+<p>Steps with no unmet dependency run in parallel. An index outside the list, a
+step that depends on itself, a cycle, an empty step list, and a step naming an
+unknown project are all refused before anything runs.</p>
+<p><code>skram workflow run</code> queues the workflow as one job. The item names every
+lane its steps’ projects declare (<code>resource:</code>, or the project’s own name), so
+it starts when all of those lanes are free and holds all of them until its
+last step ends; no queued job runs beside a step on a resource the step’s
+project protects. Inside the job, steps run in parallel where the graph
+allows. The item carries the actor, obeys a hold, and takes <code>-f</code>, <code>--json</code>,
+and <code>--on-error</code> like <code>skram run</code>:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> workflow</span><span style="color:#9ECBFF"> run</span><span style="color:#9ECBFF"> deploy-stack</span><span style="color:#79B8FF"> -f</span><span style="color:#6A737D">            # attach; the exit code is the workflow's</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> workflow</span><span style="color:#9ECBFF"> run</span><span style="color:#9ECBFF"> deploy-stack</span><span style="color:#79B8FF"> --json</span><span style="color:#6A737D">        # the enqueue report, with its lanes</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> wait</span><span style="color:#79B8FF"> --last</span><span style="color:#6A737D">                             # or wait on the item id</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> workflow</span><span style="color:#9ECBFF"> run</span><span style="color:#9ECBFF"> deploy-stack</span><span style="color:#79B8FF"> -C</span><span style="color:#9ECBFF"> ../api--feature</span><span style="color:#6A737D">   # api's steps in that worktree</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> workflow</span><span style="color:#9ECBFF"> run</span><span style="color:#9ECBFF"> deploy-stack</span><span style="color:#79B8FF"> -C</span><span style="color:#9ECBFF"> ../lib--x</span><span style="color:#79B8FF"> -C</span><span style="color:#9ECBFF"> ../e2e--x</span><span style="color:#6A737D">   # each step's inputs follow</span></span></code></pre></div>
+<p>Run from inside another checkout of a step’s repo (a worktree, a second
+clone), the steps whose project is in that repo run there, from that
+checkout’s own backend file, and every other step runs in its <code>path:</code>;
+<code>-C, --checkout &#x3C;dir></code> names the checkout explicitly. The item and
+<code>status.json</code> then carry <code>checkout</code>, and the workflow shows as
+<code>_workflow/&#x3C;name> (&#x3C;checkout dir name>)</code>; when steps of two repos each run in
+a checkout of their own, <code>checkout</code> names the first step’s.</p>
+<p>Steps follow <a href="#inputs">inputs</a> the same way. <code>-C</code> may be given more than once,
+one directory per repo, and each step resolves its own project’s checkout and
+inputs from that one list and the directory you stand in, exactly as
+<code>skram run</code> does for that project: a <code>-C</code> of a repo the step’s project
+neither lives in nor reads is ignored for that step, and a step whose project
+has no inputs is untouched. Each step’s child gets its own input variables
+and <code>SKRAM_INPUT_&#x3C;VAR>_DEFAULT</code>, as a <code>skram run</code> child does. A <code>-C</code> that no
+step’s repo or inputs can use is refused, naming the steps’ projects and
+their input repos. The item and <code>status.json</code> carry <code>inputs</code>, the union of
+every step’s; two steps whose projects bind one variable to different
+checkouts (the same variable name on two different repos) are refused at
+enqueue, since the record has one answer per variable: rename the input in
+one of the projects.</p>
+<p>The job’s directory under <code>logs_dir:</code> has an event per step, its
+<code>status.json</code> names the workflow as <code>_workflow/&#x3C;name></code>, and its exit code is
+the first failing step’s.</p>
+<h2 id="reaper"><code>reaper:</code></h2>
+<p>Repeated image builds fill the Docker disk. The reaper removes old image tags
+(timestamp tags unless you say otherwise) and prunes build caches to a budget.
+It touches the Docker daemon on this machine only: no registry, no cluster
+runtime, no volume.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">reaper</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  enabled</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span></span>
+<span class="line"><span style="color:#85E89D">  keep_tags</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">2</span></span>
+<span class="line"><span style="color:#85E89D">  tag_patterns</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">    - </span><span style="color:#9ECBFF">'^\d{8}-\d{6}$'</span></span>
+<span class="line"><span style="color:#E1E4E8">    - </span><span style="color:#9ECBFF">'^(s\d+|sweep|local)-'</span></span>
+<span class="line"><span style="color:#85E89D">  keep</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">    - </span><span style="color:#9ECBFF">'localhost:6001/*:release-*'</span></span>
+<span class="line"><span style="color:#85E89D">  cache_budget</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">20GB</span></span>
+<span class="line"><span style="color:#85E89D">  image_repos</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">    - </span><span style="color:#9ECBFF">'localhost:6001/*'</span></span>
+<span class="line"><span style="color:#85E89D">  builders</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">    - </span><span style="color:#9ECBFF">multiarch</span></span>
+<span class="line"><span style="color:#85E89D">  after_targets</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">    - </span><span style="color:#9ECBFF">'my-app/build*'</span></span>
+<span class="line"><span style="color:#85E89D">  timeout</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">5m</span></span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>enabled:</code></td>
+<td><code>false</code></td>
+<td>turns on the automatic reaps: after a job matching <code>after_targets:</code>, and once before a job fails its <a href="#preflight">preflight</a> on disk. It does not gate the command: <code>skram reap</code> runs either way</td>
+</tr>
+<tr>
+<td><code>keep_tags:</code></td>
+<td><code>2</code></td>
+<td>how many tags to keep per tag pattern in each image repository, newest first by the image’s creation time (not the tag text)</td>
+</tr>
+<tr>
+<td><code>tag_patterns:</code></td>
+<td><code>['^\d{8}-\d{6}$']</code></td>
+<td>a list of regular expressions; a tag that matches one is eligible, and each pattern keeps its own newest <code>keep_tags:</code> (see below the table). The default matches timestamp tags such as <code>20260921-143005</code>, so <code>latest</code> and version tags are never removed</td>
+</tr>
+<tr>
+<td><code>tag_pattern:</code></td>
+<td>unset</td>
+<td>the older single-pattern key, read as a one-item <code>tag_patterns:</code>. Setting both keys is a config error</td>
+</tr>
+<tr>
+<td><code>keep:</code></td>
+<td>empty</td>
+<td><code>repository:tag</code> glob patterns (for example <code>localhost:6001/*:release-*</code>) that are never removed, whatever group they fall in. A kept image does not use up a <code>keep_tags:</code> slot</td>
+</tr>
+<tr>
+<td><code>image_repos:</code></td>
+<td>empty</td>
+<td>glob patterns for the image repositories to look at, matched against the repository name as <code>docker image ls</code> prints it; <code>*</code> never crosses a <code>/</code>, so <code>localhost:6001/*</code> does not match a local-only <code>skram-e2e-app</code>, which needs its own <code>skram-e2e-*</code>. Nothing is reaped until this is set</td>
+</tr>
+<tr>
+<td><code>cache_budget:</code></td>
+<td><code>20GB</code></td>
+<td>the build cache each builder is pruned down to</td>
+</tr>
+<tr>
+<td><code>builders:</code></td>
+<td>empty</td>
+<td>extra buildx builders to prune besides the default one, which is always pruned. A builder that is not present is skipped</td>
+</tr>
+<tr>
+<td><code>after_targets:</code></td>
+<td>empty</td>
+<td><code>project/target</code> glob patterns. After a job whose project and target match one, and only when it succeeded, a reap runs inside that job</td>
+</tr>
+<tr>
+<td><code>timeout:</code></td>
+<td><code>5m</code></td>
+<td>the budget an automatic reap runs its whole pass under, and the per-call cap on every destructive docker call it makes (<code>rmi</code>, and the image/builder/buildx prunes — a big removal or a cache prune down to budget can legitimately take a while). A read-only call (<code>image ls</code>, <code>buildx inspect</code>, <code>system df</code>) is capped at a shorter, fixed 30s instead, so a wedged Docker daemon is killed rather than left to hang the job’s lane. A <code>system df</code> past its cap only skips the disk usage report. On any other expiry the reap logs which step timed out and stops there, and the job’s own exit code is unchanged</td>
+</tr>
+</tbody>
+</table>
+<p>Within a repository each tag pattern is its own group and keeps its own
+newest <code>keep_tags:</code>, so timestamp tags and a second scheme such as <code>s5-…</code> or
+<code>local-…</code> never push each other out. A tag matching several patterns belongs
+to the first.</p>
+<p>The older single-pattern form still works in place of <code>tag_patterns:</code>:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">reaper</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  tag_pattern</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">'^\d{8}-\d{6}$'</span></span></code></pre></div>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> reap</span><span style="color:#79B8FF"> --dry-run</span><span style="color:#6A737D">            # list what would be removed</span></span></code></pre></div>
+<p>An automatic reap writes its output into the job’s log and never fails the
+job. Removing a tag that is in use is logged and skipped. A structural problem
+— an unparseable <code>tag_patterns:</code> entry, a Docker daemon that cannot be
+reached, or no <code>image_repos:</code> — fails the command, and is a log line when the
+reap runs after a job. One <code>SKRAM_*</code> variable skips automatic reaps without
+editing the file; <a href="/skram/troubleshooting">troubleshooting</a> lists it.</p>
+<p>When the Docker engine keeps images in the containerd image store, build cache
+is freed only by removing images, so a cache prune to budget can report 0B. The
+reap then logs one line saying so, and runs the prune anyway.</p>
+<p>The section also travels with every job sent to a <a href="/skram/runners">runner</a>, so a
+matching job reaps there, and <code>skram reap --runner &#x3C;name></code> reaps a runner now
+with this section and the command’s flags; see
+<a href="/skram/runners#reaping-a-runners-docker">Reaping a runner’s Docker</a>.</p>
+<p>A docker call that hangs past its cap is killed either way — the 30s query
+cap or, for a removal or a prune, <code>timeout:</code>. Run by hand, <code>skram reap</code>
+reports that expiry as an error and exits non-zero; inside a job it is the
+same “structural problem” case above, so it stops the reap and the automatic
+pass logs one line naming the step, without failing the job.</p>
+<h2 id="preflight"><code>preflight:</code></h2>
+<p>Before a job starts, Skram checks the machine it will start on. A disk that
+is about to fill fails the job at once, instead of partway through as
+something that looks like a test failure.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">preflight</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  min_free_disk</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">5GB</span></span>
+<span class="line"><span style="color:#85E89D">  docker_min_free</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">10GB</span></span>
+<span class="line"><span style="color:#85E89D">  start_docker</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span></span>
+<span class="line"><span style="color:#85E89D">  docker_start_timeout</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">2m</span></span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>min_free_disk:</code></td>
+<td><code>5GB</code></td>
+<td>the least free space allowed on the volume holding Skram’s data directory (<code>~/.local/share/skram</code>, or under <code>$XDG_DATA_HOME</code>). Written like <code>cache_budget:</code>: <code>5GB</code>, <code>512MB</code>, <code>1.5TB</code>, or a bare number of bytes; units are binary (1GB is 1024³ bytes). <code>0</code> turns the check off</td>
+</tr>
+<tr>
+<td><code>docker_min_free:</code></td>
+<td><code>10GB</code></td>
+<td>for a project whose <a href="#tools"><code>tools:</code></a> names <code>docker</code>: the least free space allowed inside the Docker engine’s own storage, written like <code>min_free_disk:</code>. <code>0</code> turns this floor off; the engine must still answer</td>
+</tr>
+<tr>
+<td><code>start_docker:</code></td>
+<td><code>true</code></td>
+<td>for a project whose <code>tools:</code> names <code>docker</code>: when the engine does not answer, start it once before failing the job (see <a href="#starting-a-stopped-engine">Starting a stopped engine</a>). <code>false</code> turns that off</td>
+</tr>
+<tr>
+<td><code>docker_start_timeout:</code></td>
+<td><code>2m</code></td>
+<td>how long that start and the wait for the engine to answer may take together, a duration such as <code>90s</code> or <code>3m</code></td>
+</tr>
+</tbody>
+</table>
+<p>The check is on with no <code>preflight:</code> block at all. It runs for every job
+except an <a href="#ephemeral">ephemeral target</a>, on the machine the job starts on:</p>
+<ul>
+<li><strong>A job on this machine</strong> is checked by the queue processor just before
+its target would start.</li>
+<li><strong>A job sent to a <a href="/skram/runners">runner</a></strong> is checked through the runner’s
+answer to the first call Skram makes before sending anything, against this
+machine’s <code>min_free_disk:</code>. A short disk fails the job there, before any
+commit is pushed. A runner whose Skram is older does not report its free
+space; that is “not measured”, and the job is sent as before. The block
+is sent to the runner with the job.</li>
+</ul>
+<p>Below the floor, the job fails with reason <code>disk_full</code>. It is an ordinary
+failed job: it has a job directory and events ending in <code>job_end</code>, <code>skram wait</code> exits <code>1</code>, and <code>--on-error stop</code> cancels the rest of its lane. Its
+<code>reason_detail</code> names the machine, the free space measured and the floor,
+for example <code>this machine (studio) has 3.2GB free on the volume holding /home/you/.local/share/skram, below preflight.min_free_disk 5GB</code>. The job
+never waits for space to come back: free some (see
+<a href="/skram/troubleshooting#running-out-of-disk">Running out of disk</a>) and run it
+again.</p>
+<h3 id="reaping-once-before-failing">Reaping once before failing</h3>
+<p>When a floor is short (the host’s <code>min_free_disk:</code> or the engine’s
+<code>docker_min_free:</code>) and the <a href="#reaper"><code>reaper:</code></a> block is on (<code>enabled: true</code>, with <code>image_repos:</code> set), Skram reaps once on the machine the job was
+about to start on, then measures again. It is the same reap <code>skram reap</code>
+runs, with the block’s <code>keep_tags:</code>, <code>tag_patterns:</code>, <code>keep:</code> and
+<code>cache_budget:</code>, under its <code>timeout:</code>. On a runner it runs there, with this
+machine’s block, before anything is sent.</p>
+<p>The reap is part of the job’s own check: it is never a queued item, takes no
+lane, and runs at most once per job. Its output is in the job’s log as a
+step of its own, named <code>reap</code> (events tagged <code>remedy</code>). With room after it,
+the job starts as usual and its log begins with that step. Still short, the
+job fails with <code>disk_full</code>, and <code>reason_detail</code> ends with what was tried,
+for example <code>…, below preflight.docker_min_free 10GB; a reap was tried first and freed 1.2GB</code>.</p>
+<p>A <code>docker_down</code> engine is never reaped: the job fails at once. With no
+<code>reaper:</code> block, <code>enabled: false</code>, no <code>image_repos:</code>, or
+<code>SKRAM_REAP_DISABLE=1</code> on the machine that runs the queue, nothing is reaped
+and the job fails as soon as the floor is short.</p>
+<h3 id="the-docker-engine">The Docker engine</h3>
+<p>A job of a project whose <a href="#tools"><code>tools:</code></a> names <code>docker</code> gets two more
+checks, on the same machine and at the same moment. “Docker” means whatever
+engine the <code>docker</code> program’s current context reaches there: Docker Desktop,
+OrbStack, or a plain daemon. Skram names the engine and the context in the
+job’s <code>reason_detail</code>, so on a machine with both Docker Desktop and OrbStack
+you can see which one a job reached. Ephemeral targets and projects without
+<code>docker</code> in <code>tools:</code> never call <code>docker</code> here.</p>
+<ul>
+<li><strong>The engine answers.</strong> <code>docker info</code> must answer within 30 seconds (a fixed
+limit). An engine that is stopped, starting, or hung fails the job at once
+with reason <code>docker_down</code>; <code>reason_detail</code> names the machine, the context,
+and the engine’s own error line, for example <code>this machine (studio): the Docker engine through context desktop-linux did not answer: Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?</code>. Before failing, Skram tries to <a href="#starting-a-stopped-engine">start it
+once</a>. A dead engine is never reaped.</li>
+<li><strong>The engine’s storage has room.</strong> Docker Desktop and OrbStack keep images,
+containers, volumes and build cache inside a virtual machine’s disk, which
+can fill while the Mac’s own disk shows plenty free. Skram reads that disk
+image’s size and how much of it is written (no image is pulled and nothing
+runs in the engine), capped by the free space of the volume the image sits
+on. Below <code>docker_min_free:</code> the job fails with reason <code>disk_full</code>, and
+<code>reason_detail</code> says it is the Docker engine’s storage, with the engine,
+the context, the disk image, the free space and the floor.</li>
+</ul>
+<p>Skram measures the engine’s storage for Docker Desktop (its disk image at
+the default location or the one set in its settings) and OrbStack (its
+<code>data.img</code>), and for a plain daemon on Linux whose data root is on the same
+machine. Any other engine (a remote context, a VM tool Skram does not know,
+a disk image it cannot find) is “not measured”: only the answer is checked.</p>
+<h3 id="starting-a-stopped-engine">Starting a stopped engine</h3>
+<p>When the engine does not answer, Skram starts it once on the machine the job
+was about to start on, then waits for <code>docker info</code> to answer, for up to
+<code>docker_start_timeout:</code> (default 2m) in all. Docker Desktop (the
+<code>desktop-linux</code> context, or any context where the <code>docker desktop</code> plugin
+answers) gets <code>docker desktop start</code>; OrbStack (the <code>orbstack</code> context) gets
+<code>orbctl start</code>. Any other engine (a plain daemon, colima, a remote context) is
+not started. A start command that hangs is ended at the timeout.</p>
+<p>The attempt is part of the job’s own check: it is never queued, nothing waits
+for the engine beyond that one bounded attempt, and its lines are in the
+job’s log as a step of its own, named <code>start-docker</code> (events tagged
+<code>remedy</code>): one when the start is attempted, one when the engine answers or
+the wait runs out. An engine that answers goes on to the rest of the
+preflight (its storage floor, and the <a href="#reaping-once-before-failing">reap</a>)
+and the job starts as usual. One that still does not answer fails the job
+with <code>docker_down</code>, and <code>reason_detail</code> ends with what was tried, for example
+<code>…; a start of the Docker engine was tried first (docker desktop start): the engine did not answer within 2m0s of docker desktop start</code>. On a
+<a href="/skram/runners">runner</a> the start runs there, with this machine’s
+<code>start_docker:</code> and <code>docker_start_timeout:</code>, before anything is sent; a
+runner whose Skram cannot start an engine fails the job with <code>docker_down</code>
+and nothing pushed. <code>start_docker: false</code> turns the attempt off.</p>
+<h2 id="repos"><code>repos:</code></h2>
+<p>A repo is one upstream, with the checkouts of it on this machine. The block
+says what is true inside those checkouts: which projects apply there, and
+which vault namespaces are in scope.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">repos</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  my-app</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    remote</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">my-org/my-app</span></span>
+<span class="line"><span style="color:#85E89D">    paths</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">~/dev/my-app</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">~/work/my-app</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#85E89D">    projects</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">api</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">web</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#85E89D">    default</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">api</span></span>
+<span class="line"><span style="color:#85E89D">  local-ops</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    paths</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">~/dev/ops-*</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#85E89D">    projects</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">infra</span><span style="color:#E1E4E8">]</span></span></code></pre></div>
+<p>The entry name must match <code>^[a-z0-9][a-z0-9-]*$</code>. An entry needs <code>remote:</code> or
+at least one path.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>remote:</code></td>
+<td>none</td>
+<td>the upstream: <code>owner/name</code> (GitHub assumed) or any git URL. It is matched against a checkout’s <code>origin</code> after normalising, so the SSH and HTTPS spellings, with or without <code>.git</code>, are the same repo. Two entries may not name one remote</td>
+</tr>
+<tr>
+<td><code>paths:</code></td>
+<td>empty</td>
+<td>checkouts on this machine. <code>~/</code> expands, <code>*</code>, <code>?</code>, and <code>[…]</code> match, and each path must be absolute. They identify a repo that has no origin, and they are the list <code>install-rules</code> and <code>doctor</code> walk</td>
+</tr>
+<tr>
+<td><code>projects:</code></td>
+<td>empty</td>
+<td>the projects that apply inside a checkout. Each must exist under <code>projects:</code>. A project whose <code>path:</code> is inside the checkout applies as well, without being listed</td>
+</tr>
+<tr>
+<td><code>default:</code></td>
+<td>none</td>
+<td>the project to pick when several apply. It must exist under <code>projects:</code></td>
+</tr>
+</tbody>
+</table>
+<p>What the block changes:</p>
+<ul>
+<li><code>skram run &#x3C;target></code> with no project name works inside a checkout: the
+project is the one that applies there, or <code>default:</code> when several do. With
+several and no default, the run is refused and the candidates are named.
+Inside a checkout other than the project’s <code>path:</code> (a worktree, a second
+clone), the run happens in that checkout.</li>
+<li>The guard’s <code>make</code>, <code>task</code>, <code>just</code>, <code>kubectl</code>, and <code>docker</code> rules, and the
+<code>allow:</code> patterns, use the projects that apply where the command runs.</li>
+<li><code>skram agent install-rules</code> visits every path listed here, plus the git root
+of every project’s <code>path:</code>, plus each of those checkouts’ own linked
+worktrees, and writes the machine-local agent files there.</li>
+<li><code>skram doctor</code> reports an entry whose remote no checkout on this machine
+matches, and a path whose spelling differs from the one on disk.</li>
+</ul>
+<p><code>repos.&#x3C;name>.namespaces</code> is in the schema for Skram Vault, which reads it.
+Skram passes it through untouched and never validates it.</p>
+<h2 id="logs_dir-and-queue_dir"><code>logs_dir:</code> and <code>queue_dir:</code></h2>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">logs_dir</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/.local/share/skram/logs</span></span>
+<span class="line"><span style="color:#85E89D">queue_dir</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/.local/share/skram/queue</span></span></code></pre></div>
+<p>Those are the defaults, with <code>$XDG_DATA_HOME/skram</code> in place of
+<code>~/.local/share/skram</code> when that variable is set. Both directories are created
+the first time they are used; until then <code>skram doctor</code> notes them as not
+created yet, which is not an issue.</p>
+<p><code>logs_dir:</code> holds one directory per job, named with the job id, containing
+<code>raw.log</code> (everything the job printed), <code>events.jsonl</code> (one JSON object per
+line), and <code>status.json</code> (project, target, actor, exit code, timing). Job
+history, and so every estimate, is read from these directories, and
+<code>skram prune</code> removes the old ones.</p>
+<p><code>queue_dir:</code> holds <code>queue.json</code> (the items, the hold, the drain flag), the
+lock file that guards it, <code>queue-history/</code> (archived queue files), and
+<code>queue-processor.log</code>.</p>
+<p>Point everything that shares a resource at one <code>queue_dir:</code>. Two settings mean
+two queues, two processors, and two jobs on the same resource at once.</p>
+<h2 id="runners"><code>runners:</code></h2>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">runners</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  build-box</span><span style="color:#E1E4E8">: {}</span></span>
+<span class="line"><span style="color:#85E89D">  studio</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    ssh</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">me@studio.example.net</span></span>
+<span class="line"><span style="color:#85E89D">    tools</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">node</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">pnpm</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">docker</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#85E89D">    prune_after</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">168h</span></span></code></pre></div>
+<p>The machines <code>skram run --runner &#x3C;name></code> may send a job to, by name. <code>ssh:</code> is
+the destination handed to the SSH program; it defaults to the name. <code>local</code>
+is reserved for this machine. What a runner receives and keeps is in
+<a href="/skram/runners">Runners</a>.</p>
+<p><code>tools:</code> names the commands that runner’s jobs need on its login-shell
+<code>PATH</code>, as bare command names (<code>node</code>, not a path). Skram asks the runner
+for them when it checks it (<code>skram doctor</code>, and before each job it sends),
+and reports each one missing; a job is still sent when one is missing, with
+a warning in its events, so a stale list never fails a job. A project’s own
+<a href="#tools"><code>tools:</code></a> is the list that fails a job. Empty by default.</p>
+<p><code>prune_after:</code> is how long that runner keeps a worktree nobody has used and a
+job’s files after they came home, as a duration (<code>72h</code>, <code>168h</code>). Default
+<code>72h</code>; <code>0</code> keeps everything. Each job sent to the runner removes what is older,
+and a removed worktree’s ignored files go with it. See
+<a href="/skram/runners#runner-storage">Runner storage</a>.</p>
+<h2 id="accept_runner_jobs"><code>accept_runner_jobs:</code></h2>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">accept_runner_jobs</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">false</span></span></code></pre></div>
+<p>Default <code>true</code>. Set on a machine other machines send jobs to (a
+<a href="/skram/runners">runner</a>), <code>false</code> makes it decline every one: the job fails at
+once with reason <code>runner_declined</code> on the machine that sent it. Only the file
+at the default path counts, read by the Skram that runs jobs there, and a
+missing or unreadable file accepts. See <a href="/skram/runners#declining-runner-jobs">Declining runner
+jobs</a>.</p>
+<h2 id="blocks-another-product-owns">Blocks another product owns</h2>
+<p><code>vault:</code> and <code>tunnel:</code> belong to Skram Vault and Skram Tunnel. Skram reads
+neither and complains about neither, so one file can configure all three
+products.</p>
+<h2 id="keys-that-are-now-errors">Keys that are now errors</h2>
+<p>These were removed before the first public release. Skram refuses to load a
+file that still has one, rather than ignoring it, so an old file fails with a
+message instead of a surprise.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What to do</th>
+<th>Message</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>consumers:</code></td>
+<td>delete it</td>
+<td><code>config: 'consumers' is no longer supported; delete it (embedders are not checked by doctor any more)</code></td>
+</tr>
+<tr>
+<td><code>cursor:</code></td>
+<td>delete it. Skram writes no editor-specific files into a checkout</td>
+<td><code>config: 'cursor' is no longer supported; skram writes no per-repo tool config (see docs/agent-setup.md in the skram repository)</code></td>
+</tr>
+<tr>
+<td><code>projects.&#x3C;name>.rules_dir</code></td>
+<td>list the checkout under <code>repos.&#x3C;name>.paths</code></td>
+<td><code>config: projects.my-app.rules_dir is no longer supported; list the checkout in repos.&#x3C;name>.paths</code></td>
+</tr>
+<tr>
+<td><code>projects.&#x3C;name>.rules</code></td>
+<td>delete it. Skram installs no skills</td>
+<td><code>config: projects.my-app.rules is no longer supported; skram installs no skills (see docs/agent-setup.md in the skram repository)</code></td>
+</tr>
+<tr>
+<td><code>projects.&#x3C;name>.cursor</code></td>
+<td>delete it, like the top-level key</td>
+<td><code>config: projects.my-app.cursor is no longer supported; skram writes no per-repo tool config (see docs/agent-setup.md in the skram repository)</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="checking-the-file">Checking the file</h2>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> doctor</span><span style="color:#6A737D">                    # projects, paths, targets, data directories</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> discover</span><span style="color:#6A737D">                  # every project with the targets it exposes</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> discover</span><span style="color:#79B8FF"> --json</span><span style="color:#6A737D">           # the same, with resources, inputs, and the ephemeral flag</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> discover</span><span style="color:#79B8FF"> -C</span><span style="color:#9ECBFF"> ../my-app--feature</span><span style="color:#6A737D">   # read a worktree's own files for its repo's projects</span></span></code></pre></div>
+<p><code>skram doctor</code> is the one to run after an edit. It reports a path that does
+not exist, a backend file it cannot find, an <code>expose:</code> or <code>ephemeral:</code> name
+that is not a target, a repo with no checkout here, an input with no default
+directory here, and a path whose casing differs from disk.</p>
+<p>Back to the <a href="/skram">documentation index</a>, or the
+<a href="https://github.com/skramstudios/skram/blob/v0.24.0/README.md">README</a> for installing Skram and the first loop.</p></div>  </article> </div> <div hidden data-skram-copy-defaults data-copied="Copied" data-failed="Copy failed"></div> <script type="module">async function s(e){try{return await navigator.clipboard.writeText(e),!0}catch{return!1}}document.addEventListener("click",async e=>{const t=e.target?.closest("button[data-skram-copy]");if(!t)return;const o=t.closest(".skram-code"),c=o?.querySelector("pre"),a=o?.querySelector(".skram-copy-status");if(!c||!a)return;const r=await s(c.innerText.replace(/\n$/,"")),n=document.querySelector("[data-skram-copy-defaults]");a.textContent=r?t.dataset.copied??n?.dataset.copied??"Copied":t.dataset.failed??n?.dataset.failed??"Copy failed",window.setTimeout(()=>{a.textContent=""},2e3)});</script>   </main> <footer>Skram Studios</footer> </body></html>

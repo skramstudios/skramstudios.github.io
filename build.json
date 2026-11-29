@@ -1,0 +1,9 @@
+{
+  "site": "f5af64a1a96de6525092739e5875ae1f8266c7eb",
+  "products": {
+    "skram": "v0.24.0",
+    "vault": "v0.10.1",
+    "tunnel": "v0.5.1",
+    "chat": "v0.1.1"
+  }
+}

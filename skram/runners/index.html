@@ -1,0 +1,829 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-rxt23v6u> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Skram Studios makes skram and its companions."><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20width%3D%22100%22%20height%3D%22100%22%20role%3D%22img%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20fill%3D%22%23334155%22%20d%3D%22M50%2012%20L86%2042%20a5%205%200%200%201%202%204%20V80%20a8%208%200%200%201-8%208%20H20%20a8%208%200%200%201-8-8%20V46%20a5%205%200%200%201%202-4%20Z%20M50%2048%20C44%2040%2032%2042%2032%2052%20C32%2061%2042%2066%2050%2074%20C58%2066%2068%2061%2068%2052%20C68%2042%2056%2040%2050%2048%20Z%22%2F%3E%3C%2Fsvg%3E"><meta name="build-sha" content="dev"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;family=JetBrains%20Mono:wght@400;700&amp;display=swap" rel="stylesheet"><title>Runners · skram | Skram Studios</title><style>
+:root {
+  --color-primary: #334155;
+  --color-secondary: #64748B;
+  --color-accent: #475569;
+  --color-background: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-border: #E2E8F0;
+  --color-text: #0F172A;
+  --color-muted: #64748B;
+  --color-success: #16A34A;
+  --color-warning: #F59E0B;
+  --color-error: #DC2626;
+  --color-checked-text: #ffffff;
+  
+  --color-success-bg: color-mix(in srgb, #16A34A 12%, #F8FAFC);
+  --color-success-border: color-mix(in srgb, #16A34A 30%, #F8FAFC);
+  --color-warning-bg: color-mix(in srgb, #F59E0B 14%, #F8FAFC);
+  --color-warning-border: color-mix(in srgb, #F59E0B 30%, #F8FAFC);
+  --color-error-bg: color-mix(in srgb, #DC2626 12%, #F8FAFC);
+  --color-error-border: color-mix(in srgb, #DC2626 30%, #F8FAFC);
+  
+  --color-surface-raised: color-mix(in srgb, #FFFFFF 96%, #0F172A);
+  
+  --color-card-background: #FFFFFF;
+  --color-info: #64748B;
+  --color-info-bg: color-mix(in srgb, #64748B 12%, #F8FAFC);
+  --color-info-border: color-mix(in srgb, #64748B 30%, #F8FAFC);
+  --color-muted-bg: color-mix(in srgb, #64748B 12%, #F8FAFC);
+  --color-muted-border: color-mix(in srgb, #64748B 30%, #F8FAFC);
+  --color-accent-muted: color-mix(in srgb, #475569 60%, #F8FAFC);
+  --color-accent-bright: color-mix(in srgb, #475569 85%, white);
+  --color-warm: color-mix(in srgb, #475569 70%, #E7A03C);
+  --color-cool: color-mix(in srgb, #475569 70%, #3C7CE7);
+  --font-numeric: 'Manrope', system-ui, sans-serif;
+  --border-radius: 16px;
+  --card-radius: 20px;
+  --button-radius: 8px;
+  --max-width: 1280px;
+  --color-bg-tint: color-mix(in srgb, #334155 4%, #F8FAFC);
+  --color-bg-deep: #0B0B1F;
+  --color-primary-soft: color-mix(in srgb, #334155 8%, #F8FAFC);
+  --color-line: #E2E8F0;
+  --color-line-soft: color-mix(in srgb, #E2E8F0 50%, transparent);
+  --shadow: 0 1px 3px color-mix(in srgb, #334155 14%, transparent),
+            0 1px 2px color-mix(in srgb, #334155 10%, transparent);
+  --shadow-lg: 0 8px 24px color-mix(in srgb, #334155 18%, transparent);
+}
+html {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-weight: 600;
+}
+code, pre {
+  font-family: 'JetBrains Mono', monospace;
+}
+</style><link rel="stylesheet" href="/_astro/BaseLayout.CQUqlof3.css"><link rel="stylesheet" href="/_astro/DocsPage.PZrv6dPE.css"></head> <body data-astro-cid-rxt23v6u> <header> <a href="/">Skram Studios</a>  · <a href="/skram">skram</a> · <a href="/vault">skram-vault</a> · <a href="/tunnel">skram-tunnel</a> · <a href="/chat">skram-chat</a>
+· <a href="/changelog">Changelog</a> </header> <main data-astro-cid-rxt23v6u>  <div class="skram-sidebar-layout" data-astro-cid-u676xv4f> <aside class="skram-sidebar-layout-nav" aria-label="skram navigation" data-astro-cid-u676xv4f>  <a class="docs-nav-home" href="/skram">skram</a> <div class="skram-search"> <pagefind-config instance="docs-skram" bundle-path="/pagefind/"></pagefind-config> <script type="module" src="/_astro/PagefindConfig.astro_astro_type_script_index_0_lang.CaARqD8S.js"></script> <pagefind-searchbox placeholder="Search skram…" instance="docs-skram" class="skram-search-box"></pagefind-searchbox> </div> <ul class="skram-sidebar-list" data-astro-cid-cl3i2tig> <li data-astro-cid-cl3i2tig> <a href="/skram" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Overview </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/how-it-works" class="skram-sidebar-link" data-astro-cid-cl3i2tig> How it works </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/agent-setup" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Agent setup </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/mcp" class="skram-sidebar-link" data-astro-cid-cl3i2tig> MCP </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/config" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Configuration </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/runners" class="skram-sidebar-link current" aria-current="page" data-astro-cid-cl3i2tig> Runners </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/herdr" class="skram-sidebar-link" data-astro-cid-cl3i2tig> herdr </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/notifications" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Notifications </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/troubleshooting" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Troubleshooting </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/faq" class="skram-sidebar-link" data-astro-cid-cl3i2tig> FAQ </a>  </li> </ul>  </aside> <article class="skram-sidebar-layout-main" data-pagefind-body data-astro-cid-u676xv4f>    <nav class="skram-breadcrumb" aria-label="Breadcrumb" data-astro-cid-7urytebm> <ol data-astro-cid-7urytebm> <li data-astro-cid-7urytebm><a href="/skram" data-astro-cid-7urytebm>skram</a></li> <li data-astro-cid-7urytebm> <span aria-current="page" data-astro-cid-7urytebm>Runners</span> </li> </ol> </nav> <div class="docs-body"><h1 id="runners">Runners</h1>
+<p>A runner is another machine a job can be sent to. The queue stays on this
+machine: you enqueue, <code>wait</code>, and read <code>logs</code> here as for any job, and the
+processor sends the job to the runner over SSH when its lane lets it start.
+The code goes as a commit, the output comes back as the job runs, and the
+job’s files come home when it ends, so every command that works on a local
+job works on this one.</p>
+<p>A runner needs <code>git</code>, the tools the target itself runs, an SSH login this
+machine can use without a prompt, and the same operating system and CPU
+architecture as this machine. It needs no Skram config and no Skram install:
+this machine copies its own binary there. List the tools under the runner’s
+<a href="/skram/config#runners"><code>tools:</code></a> and <code>skram doctor</code> and <code>skram runner check</code>
+check they are there.</p>
+<p>The job gets its <code>PATH</code> from your login shell on the runner (<code>$SHELL -l</code>),
+so what <code>~/.zprofile</code> or <code>~/.bash_profile</code> adds there, such as Docker
+Desktop’s <code>~/.docker/bin</code>, reaches the job the way it reaches a local one.
+<code>~/.zshrc</code> is read only by interactive shells, so a tool put on <code>PATH</code> there
+alone is missing: check with <code>ssh &#x3C;runner> "$SHELL -lc 'command -v docker'"</code>,
+or pass <code>PATH</code> for one job with <code>--env PATH=…</code>, which wins. The rest of the
+environment is the SSH command’s.</p>
+<h2 id="setting-up-a-machine-as-a-runner">Setting up a machine as a runner</h2>
+<p>Each requirement below has one command to run by hand from this machine, the
+one with the queue, and the fix when it fails. <code>&#x3C;dest></code> is the runner’s SSH
+destination. For the login-shell <code>PATH</code>, where most first jobs fail, see the
+paragraph above.</p>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Check, run here</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SSH logs in with no prompt of any kind</td>
+<td><code>ssh -o BatchMode=yes -o ConnectTimeout=10 &#x3C;dest> true; echo $?</code> prints <code>0</code></td>
+<td>On the runner turn Remote Login on (macOS: System Settings, General, Sharing), put this machine’s public key in its <code>~/.ssh/authorized_keys</code>, and log in once by hand to accept the host key. Skram never lets SSH prompt, so a password, passphrase, or host-key question fails the call.</td>
+</tr>
+<tr>
+<td>Same OS and CPU architecture</td>
+<td><code>uname -sm; ssh &#x3C;dest> uname -sm</code> prints two identical lines</td>
+<td>None: use another machine. An Intel runner cannot serve an Apple Silicon queue.</td>
+</tr>
+<tr>
+<td>Skram on the runner</td>
+<td>none needed</td>
+<td>Nothing to install or configure: the first job copies this machine’s binary.</td>
+</tr>
+<tr>
+<td>It accepts jobs</td>
+<td><code>ssh &#x3C;dest> 'grep accept_runner_jobs ~/.config/skram/config.yaml'</code> prints nothing or <code>true</code></td>
+<td>Remove <code>accept_runner_jobs: false</code> from the runner’s own config (<a href="#declining-runner-jobs">Declining runner jobs</a>).</td>
+</tr>
+<tr>
+<td><code>git</code> and <code>git-receive-pack</code> on the plain SSH <code>PATH</code></td>
+<td><code>ssh &#x3C;dest> 'command -v git git-receive-pack'</code> prints two paths</td>
+<td>Install git (on macOS, the Command Line Tools: <code>xcode-select --install</code>, at the machine). The push and the checkout that precede every job run under the bare SSH <code>PATH</code>, not the login shell’s.</td>
+</tr>
+<tr>
+<td>The login-shell <code>PATH</code> is what the jobs need</td>
+<td><code>ssh &#x3C;dest> '$SHELL -lc "echo \$PATH"'</code></td>
+<td>Set it in <code>~/.zprofile</code> or <code>~/.bash_profile</code>, not <code>~/.zshrc</code>, or pass <code>--env PATH=…</code> on each job.</td>
+</tr>
+<tr>
+<td>Each tool the target runs is on that <code>PATH</code></td>
+<td><code>ssh &#x3C;dest> '$SHELL -lc "command -v node pnpm"'</code> (name your tools) prints a path for each</td>
+<td>The same fix. Name the tools under <a href="/skram/config#runners"><code>tools:</code></a> so <code>doctor</code> and <code>runner check</code> look for them every time.</td>
+</tr>
+<tr>
+<td>On a Mac, the runner may sleep between jobs</td>
+<td>none needed</td>
+<td>Nothing: each job holds it awake (<a href="#keeping-machines-awake">Keeping machines awake</a>).</td>
+</tr>
+</tbody>
+</table>
+<p>A job that uses Docker Desktop on a Mac needs a logged-in desktop session on
+the runner, since Docker Desktop runs only inside one: log in once after each
+reboot. While this machine sleeps, nothing new is dispatched and a streaming
+connection drops; on a Mac it holds itself awake while any of its jobs runs,
+here or on a runner.</p>
+<h3 id="keeping-machines-awake">Keeping machines awake</h3>
+<p>On macOS, every job holds the machine that runs it awake for exactly its
+length: Skram starts <code>caffeinate -i -m -s -w &#x3C;pid></code> bound to the job’s
+process, so idle and system sleep wait until the job ends by exit, kill, or
+failure. For a job sent to a runner, the runner’s Skram holds the runner
+awake, and the processor on this machine holds this one awake while it streams
+the job. A pending item, or one waiting for a runner or a lease, holds
+nothing. The display may still sleep, and closing a laptop’s lid still sleeps
+it. Nothing needs <code>sudo</code> and no <code>pmset</code> setting changes. A Mac without
+<code>caffeinate</code>, and any other operating system, runs the job without it.</p>
+<p><code>skram runner check</code> runs all of it, from here, in one command, and prints
+the fix under each row that fails (see <a href="#checking-a-runner">Checking a runner</a>):</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> runner</span><span style="color:#9ECBFF"> check</span><span style="color:#9ECBFF"> studio</span></span></code></pre></div>
+<p><code>skram runner add</code> declares the runner (see <a href="#declaring-a-runner">Declaring a
+runner</a>) and ends by running that check:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> runner</span><span style="color:#9ECBFF"> add</span><span style="color:#9ECBFF"> studio</span><span style="color:#79B8FF"> --ssh</span><span style="color:#9ECBFF"> me@studio.example.net</span><span style="color:#79B8FF"> --tools</span><span style="color:#9ECBFF"> node,pnpm</span></span></code></pre></div>
+<h2 id="declaring-a-runner">Declaring a runner</h2>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">runners</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  build-box</span><span style="color:#E1E4E8">: {}                  </span><span style="color:#6A737D"># reached as `ssh build-box`</span></span>
+<span class="line"><span style="color:#85E89D">  studio</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    ssh</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">me@studio.example.net</span><span style="color:#6A737D">   # any destination your SSH program accepts</span></span>
+<span class="line"><span style="color:#85E89D">    tools</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">node</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">pnpm</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">docker</span><span style="color:#E1E4E8">]  </span><span style="color:#6A737D"># commands its jobs need on its login-shell PATH</span></span></code></pre></div>
+<p>A runner’s name is its SSH destination unless <code>ssh:</code> says otherwise, and
+<code>ssh:</code> is one destination (a host, an alias, or <code>user@host</code>), never a
+command. A name starts with a lowercase letter or digit and continues with
+lowercase letters, digits, <code>.</code>, <code>_</code>, and <code>-</code>. <code>local</code> is this machine and
+cannot be declared. <code>tools:</code> is optional; what it does is in
+<a href="/skram/config#runners">the config reference</a>.</p>
+<p><code>skram runner add</code> writes the entry for you:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> runner</span><span style="color:#9ECBFF"> add</span><span style="color:#9ECBFF"> studio</span><span style="color:#79B8FF"> --ssh</span><span style="color:#9ECBFF"> me@studio.example.net</span><span style="color:#79B8FF"> --tools</span><span style="color:#9ECBFF"> node,pnpm</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> runner</span><span style="color:#9ECBFF"> add</span><span style="color:#9ECBFF"> build-box</span><span style="color:#79B8FF"> --yes</span><span style="color:#6A737D">                                # no ssh: (the name is the destination), no question</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> runner</span><span style="color:#9ECBFF"> add</span><span style="color:#9ECBFF"> studio</span><span style="color:#79B8FF"> --ssh</span><span style="color:#9ECBFF"> me@studio.example.net</span><span style="color:#79B8FF"> --dry-run</span><span style="color:#6A737D">   # print the lines, write nothing</span></span></code></pre></div>
+<p>It prints the lines it would add under <code>runners:</code> (with the <code>runners:</code> key
+when the config has none yet), then asks <code>Add to &#x3C;config>? [Y/n]</code> in a
+terminal. Anywhere else it writes only with <code>--yes</code>; without one it prints the
+lines, writes nothing, and exits 1 with “Nothing written” on stderr, so a
+script does not mistake the proposal for a write. Answering <code>n</code> at the prompt
+exits 0. <code>--dry-run</code> writes nothing and exits 0, even with <code>--yes</code>, and so
+does <code>--json</code>, which prints <code>name</code>, <code>destination</code>, <code>tools</code>, <code>config</code>, <code>lines</code>
+(the exact text), and <code>written</code> (always false). The rest of the file, comments
+and key order included, is left as it was. It refuses a name already declared,
+<code>local</code>, a name outside the rule above, an <code>--ssh</code> with spaces in it, and a
+<code>--tools</code> entry that is not a command name, and writes nothing. After a write
+it runs <code>skram runner check</code> on the new runner (see <a href="#checking-a-runner">Checking a
+runner</a>) and exits with its code, so a runner that cannot
+be reached yet is still declared and the command exits 1.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> runner</span><span style="color:#9ECBFF"> list</span><span style="color:#6A737D">          # one line per runner: SSH destination, tools, projects that default to it</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> runner</span><span style="color:#9ECBFF"> list</span><span style="color:#79B8FF"> --json</span><span style="color:#6A737D">   # the same, keyed by runner name</span></span></code></pre></div>
+<p><code>skram runner list</code> reads the config and this machine’s record of each
+runner’s last answer, and contacts no runner:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>RUNNER     SSH                    TOOLS               DEFAULT FOR  LAST PROBE             FREE DISK  DOCKER</span></span>
+<span class="line"><span>build-box  build-box              -                   -            unreachable, 2h5m ago  -          -</span></span>
+<span class="line"><span>mini       mini                   -                   -            never                  -          -</span></span>
+<span class="line"><span>studio     me@studio.example.net  node, pnpm, docker  api          ok, 3m ago             120GB      OrbStack (context orbstack), up, 31GB free</span></span></code></pre></div>
+<p><code>LAST PROBE</code> is the outcome of the last hello (the first call Skram makes to a
+runner before a job, and in <code>runner check</code> and <code>doctor</code>) this machine made to
+the runner (<code>ok</code>, <code>unreachable</code>, <code>declined</code>, or <code>never</code> when there has been
+none) and how long ago it was, so a machine that went offline shows as
+<code>unreachable</code> rather than looking fine. <code>FREE DISK</code> is the free space that
+hello measured on the volume holding Skram’s data there. <code>DOCKER</code> is the
+Docker engine the runner’s <code>docker</code> context reached (<code>Docker Desktop</code>,
+<code>OrbStack</code> or <code>Docker Engine</code>), the context, <code>up</code> or <code>down</code>, and the free
+space inside its storage; Skram measures the engine only in a hello for a
+project whose <a href="/skram/config#tools"><code>tools:</code></a> names <code>docker</code>. A later hello that
+did not ask keeps what the last one found and adds how old it is (<code>as of 3h ago</code>). <code>-</code> is a value no hello has measured (an unreachable runner, an older
+Skram there, or Docker never asked for), never zero. To refresh the columns,
+run <code>skram runner check &#x3C;name></code> (see <a href="#checking-a-runner">Checking a runner</a>).</p>
+<p>With <code>--json</code> it prints one object keyed by runner name, each with
+<code>destination</code>, <code>tools</code>, and <code>projects</code> (the projects whose <code>runner:</code> is that
+runner), plus the same fields as <code>skram status --json</code>’s <code>runners</code> (<code>outcome</code>,
+<code>at</code>, <code>last_contact_seconds</code>, <code>host_free_bytes</code>, <code>docker_answered</code>,
+<code>docker_engine</code>, <code>docker_context</code>, <code>docker_error</code>, <code>docker_free_bytes</code> and the
+rest; see <a href="/skram/mcp#status"><code>status</code></a>); <code>tools</code> and <code>projects</code> are always lists,
+empty when there are none, a field not measured is absent, and the object is
+<code>{}</code> when no runner is declared. With none declared, the plain output says so
+and names <code>skram runner add &#x3C;name> --ssh &#x3C;dest></code>, and <code>skram doctor</code> prints
+<code>[--] runners: none declared</code> as information. <code>skram discover --json</code> carries
+the same names under <code>runners</code>, each with <code>destination</code> and <code>tools</code>.</p>
+<h2 id="sending-a-job">Sending a job</h2>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> run</span><span style="color:#79B8FF"> --runner</span><span style="color:#9ECBFF"> build-box</span><span style="color:#9ECBFF"> api</span><span style="color:#9ECBFF"> test</span><span style="color:#79B8FF"> --json</span><span style="color:#6A737D">   # queued here, runs there</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> wait</span><span style="color:#F97583"> &#x3C;</span><span style="color:#9ECBFF">ite</span><span style="color:#E1E4E8">m</span><span style="color:#F97583">></span><span style="color:#79B8FF"> --json</span><span style="color:#6A737D">                       # exits with the target's code</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> logs</span><span style="color:#79B8FF"> -F</span><span style="color:#F97583"> &#x3C;</span><span style="color:#9ECBFF">ite</span><span style="color:#E1E4E8">m</span><span style="color:#F97583">></span><span style="color:#6A737D">                           # the target's output, live</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> run</span><span style="color:#79B8FF"> -f</span><span style="color:#79B8FF"> --runner</span><span style="color:#9ECBFF"> build-box</span><span style="color:#9ECBFF"> api</span><span style="color:#9ECBFF"> test</span><span style="color:#6A737D">       # attach, stream, exit with its code</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> run</span><span style="color:#79B8FF"> --runner</span><span style="color:#9ECBFF"> local</span><span style="color:#9ECBFF"> api</span><span style="color:#9ECBFF"> test</span><span style="color:#6A737D">              # run it here after all</span></span></code></pre></div>
+<p><code>--runner</code> goes before or after the target, and <code>--runner=NAME</code> works too. An
+unknown name is refused at once, naming the runners you have. An ephemeral
+target runs here at once, so <code>--runner build-box</code> on one is refused;
+<code>--runner local</code> on one is fine.</p>
+<p>The MCP <code>run</code> tool takes the same choice as <code>runner</code> (<code>local</code> runs it here);
+see <a href="/skram/mcp#run">MCP</a>.</p>
+<p>A sent job waits in its runner’s own lane, <code>&#x3C;resource>@&#x3C;runner></code>
+(<code>cluster@studio</code>), because the runner has its own copy of the resource: two
+jobs sent to one runner on one <code>resource:</code> run one at a time, while a local
+job on that resource, or one sent to another runner, runs beside them. On
+the runner it takes that resource’s lease, so it never overlaps a job the
+runner runs for itself or one another machine sent there: see
+<a href="#sharing-a-resource-with-the-runner">Sharing a resource with the runner</a>.
+Nothing picks a runner for you; a job goes where its <code>--runner</code> or its
+project’s <code>runner:</code> says.</p>
+<h3 id="a-projects-default-runner">A project’s default runner</h3>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">projects</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  api</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    path</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/src/api</span></span>
+<span class="line"><span style="color:#85E89D">    makefile</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Makefile</span></span>
+<span class="line"><span style="color:#85E89D">    runner</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">build-box</span><span style="color:#6A737D">      # every api job goes there unless a run names another</span></span></code></pre></div>
+<p>With <code>runner:</code> set, <code>skram run api test</code>, the MCP <code>run</code> tool, and the TUI’s
+Launch tab send the job to that runner with no flag, and <code>--runner local</code> (or
+an empty <code>--runner=</code>) runs one here. In the Launch tab, <code>ctrl+r</code> cycles the
+runner (<code>local</code> and every declared runner, the project’s default chosen first)
+before <code>Enter</code>; the footer shows the chosen runner and its lane, and an
+ephemeral target offers no choice. An ephemeral target always runs here. A
+name that is not in <code>runners:</code> is a config error. <code>skram discover</code>
+(<code>runner</code> in <code>--json</code>) and the project’s MCP resource
+<code>skram://projects/&#x3C;name></code> show the default. A workflow’s steps run here.</p>
+<h3 id="seeing-where-a-job-runs">Seeing where a job runs</h3>
+<p>A job sent to a runner carries <code>@&#x3C;runner></code> after its label wherever a label is
+shown: <code>skram status</code>, <code>skram queue list</code>, <code>skram logs</code>, the TUI’s Jobs and
+Queue tabs, the dashboard, and the herdr sidebar (<code>build (api--T-3) @build-box 1m20s/4m10s</code>). The item, its <code>status.json</code>, and the JSON of <code>run</code>, <code>status</code>,
+<code>queue list</code>, <code>wait</code>, and <code>explain</code> carry <code>runner</code>. A job’s estimate prefers
+the history of the machine it runs on: that runner’s own past runs when it has
+any, else every run (see <a href="/skram/how-it-works#estimates">Estimates</a>), and <code>wait --timeout auto</code> follows it.</p>
+<p>A job sent to a runner records its phase on its item as it goes: <code>checking</code>
+(the runner’s hello, and sending it this machine’s skram when it differs),
+<code>shipping</code> (pushing a checkout’s commit), <code>preparing</code> (resetting the runner’s
+worktree to it; with inputs, each repo is shipped then prepared in turn),
+<code>setup</code> (the project’s <a href="/skram/config#setup"><code>setup:</code></a> target, when it has one),
+<code>running</code> (the target), and <code>homing</code> (bringing the job’s files home). <code>skram status</code> prints it on the running job’s line, and <code>status --json</code> and <code>queue list --json</code> carry it as <code>phase</code> on the running job and item. A job that
+stays <code>shipping</code> is pushing a large commit, not hung. A local job is
+<code>running</code>; a pending item, one waiting for its runner or a lease, and a
+finished job have no phase.</p>
+<p>The TUI shows both: a running row in Jobs carries its phase (a local job’s plain
+<code>running</code> is left out), and the Queue tab’s <code>state</code> column says why a pending
+item waits, in the same words as <code>skram status</code>.</p>
+<p>Lanes name the runner too: <code>skram status</code>’s Lanes block and each running
+job’s <code>Lane:</code> line, <code>cluster@studio</code> in <code>queue list</code> after a live item’s label
+(<code>lanes</code> on every item in <code>--json</code>), <code>lanes</code> in <code>run --json</code>, <code>explain --json</code>, and each running job in <code>status --json</code> (their <code>resources</code> stay the
+resource names), and the TUI’s Queue tab. A lane that only repeats the
+label, a project with no <code>resource:</code> sent to <code>studio</code>, is not printed.
+<code>skram wait --resource cluster@studio</code> and <code>skram kill --resource cluster@studio</code> address that lane alone; <code>--resource cluster</code> is this
+machine’s.</p>
+<h2 id="splitting-a-suite-across-runners">Splitting a suite across runners</h2>
+<p>To shorten a suite, send one job per destination: one here and one to each
+runner. Each runs in its own lane, so they run at the same time.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> run</span><span style="color:#9ECBFF"> api</span><span style="color:#9ECBFF"> test</span><span style="color:#79B8FF"> --suite</span><span style="color:#9ECBFF"> a</span><span style="color:#79B8FF"> --json</span><span style="color:#6A737D">                       # this machine, lane cluster</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> run</span><span style="color:#79B8FF"> --runner</span><span style="color:#9ECBFF"> studio</span><span style="color:#9ECBFF"> api</span><span style="color:#9ECBFF"> test</span><span style="color:#79B8FF"> --suite</span><span style="color:#9ECBFF"> b</span><span style="color:#79B8FF"> --json</span><span style="color:#6A737D">       # lane cluster@studio</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> run</span><span style="color:#79B8FF"> --runner</span><span style="color:#9ECBFF"> build-box</span><span style="color:#9ECBFF"> api</span><span style="color:#9ECBFF"> test</span><span style="color:#79B8FF"> --suite</span><span style="color:#9ECBFF"> c</span><span style="color:#79B8FF"> --json</span><span style="color:#6A737D">    # lane cluster@build-box</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> wait</span><span style="color:#F97583"> &#x3C;</span><span style="color:#9ECBFF">item-</span><span style="color:#E1E4E8">a</span><span style="color:#F97583">></span><span style="color:#79B8FF"> --json</span><span style="color:#79B8FF"> --timeout</span><span style="color:#9ECBFF"> auto</span><span style="color:#6A737D">                 # one wait per item</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> wait</span><span style="color:#79B8FF"> --queue</span><span style="color:#6A737D">                                        # or wait for every lane</span></span></code></pre></div>
+<ul>
+<li>Arguments after the target pass through as they are, so the split (a suite
+name, a shard, a filter) is whatever the target already accepts.</li>
+<li><code>--runner</code> goes before or after the target. A project’s <code>runner:</code> default
+avoids the flag, and <code>--runner local</code> overrides it for one job.</li>
+<li>Each runner needs its own copy of whatever the suite talks to (a database,
+containers, a cluster, ports). Bring it up with a job sent to that runner,
+never by hand.</li>
+<li>Two jobs sent to one runner on one <code>resource:</code> take turns, and a job’s
+estimate is the same wherever it ran.</li>
+</ul>
+<h2 id="what-is-not-true-about-runners">What is not true about runners</h2>
+<p>Each of these is a wrong assumption that sends a reader looking for something
+that is not there.</p>
+<table>
+<thead>
+<tr>
+<th>If you assume</th>
+<th>What is true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A runner has a Skram command to run, or something keeps running there</td>
+<td>The <code>skram runner</code> commands run here. Nothing runs on a runner between jobs, apart from a <a href="#reaping-a-runners-docker">reap you ask for</a>. See <a href="#declaring-a-runner">Declaring a runner</a>.</td>
+</tr>
+<tr>
+<td>The runner needs Skram installed and configured</td>
+<td>It needs neither: this machine sends its binary and a config for each job, and a <code>skram</code> already on the runner is never used for a sent job. See <a href="#what-goes-to-the-runner">What goes to the runner</a>.</td>
+</tr>
+<tr>
+<td>Declaring runners makes the queue spread jobs</td>
+<td>Nothing picks a runner. A job goes where <code>--runner</code> or its project’s <code>runner:</code> says, else it runs here. To use three machines, enqueue three jobs: see <a href="#splitting-a-suite-across-runners">Splitting a suite across runners</a>.</td>
+</tr>
+<tr>
+<td>You run <code>skram</code>, or the tests, on the runner</td>
+<td>Enqueue, <code>wait</code>, and read logs here only. Nothing needs a login on the runner after setup.</td>
+</tr>
+<tr>
+<td>The runner uses its own checkout of the project</td>
+<td>Its own checkouts are never read. The job runs in a worktree Skram keeps, on the exact commit sent. See <a href="#where-things-live-on-a-runner">Where things live on a runner</a>.</td>
+</tr>
+<tr>
+<td>Installs, <code>.env</code> files, and build output come along</td>
+<td>Files git ignores never leave this machine. The job installs what it needs; pass values with <code>--env</code>, and secrets by name (see <a href="#secrets-on-a-runner">Secrets on a runner</a>).</td>
+</tr>
+<tr>
+<td>An ephemeral target can go to a runner</td>
+<td>It always runs here, and <code>--runner</code> on one is refused. See <a href="#sending-a-job">Sending a job</a>.</td>
+</tr>
+<tr>
+<td>A workflow’s steps can go to runners</td>
+<td>A workflow’s steps run here.</td>
+</tr>
+<tr>
+<td>Any machine can be a runner</td>
+<td>It must have this machine’s OS and CPU architecture, or the job fails as <code>runner_refused</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-goes-to-the-runner">What goes to the runner</h2>
+<p>When a sent job’s lane lets it start:</p>
+<ol>
+<li>Skram asks the runner for its OS, CPU architecture, and Skram build. A
+runner of another OS or architecture is refused, with the reason on the
+job (<code>skram explain</code>). A runner with no Skram, or another build, gets this
+machine’s binary, once; the job always runs under that copy, never
+whatever <code>skram</code> is on the runner’s <code>PATH</code>.</li>
+<li>The checkout is pushed to the runner’s own clone of the repo, into a ref
+under <code>refs/skram/</code>, as one commit: <code>HEAD</code> itself when the checkout is
+clean, otherwise a commit on <code>HEAD</code> holding your uncommitted edits and the
+untracked files git does not ignore. Files git ignores (<code>node_modules</code>,
+build output, <code>.env</code> files) never leave this machine. Nothing is committed
+here: your index, stash, branches, tags, and remotes are untouched, in both
+repositories, and after the first job only the objects the runner lacks
+cross the network.</li>
+<li>Each git submodule initialised in the checkout goes the same way, nested
+ones too: see <a href="#submodules">Submodules</a>.</li>
+<li>The runner checks that commit out into a worktree it keeps for this
+checkout: tracked files are reset to it and untracked files left by an
+earlier job are removed, but files git ignores stay for the next job, so
+caches persist between jobs of one checkout. Two jobs that would use one
+worktree on one runner (two projects in one checkout, or a job reading
+as an input the checkout another runs in) never run at once: the second
+stays pending until the first ends.</li>
+<li>The job runs there detached, so it survives the SSH session, with a config
+Skram sends for that job. It never enters the runner’s own queue. A
+project with a <a href="/skram/config#setup"><code>setup:</code></a> target runs it first in that
+worktree, as its own step; when it fails, the job ends as <code>setup_failed</code>
+and the target never starts.</li>
+<li>While it runs, its output streams back line by line into this machine’s
+job directory, so <code>skram logs -F</code>, <code>skram logs --json</code>, and <code>skram run -f</code>
+show it as it happens, and <code>skram status</code> shows the job running on its
+runner.</li>
+<li>When it ends, its <code>raw.log</code>, <code>events.jsonl</code>, and <code>status.json</code> are copied
+into this machine’s job directory, so <code>logs</code>, <code>explain</code>, history, and
+estimates read it like any other job. So is its <code>artifacts.tar.gz</code>: the
+runner packs the project’s
+<a href="/skram/config#artifacts-and-artifacts_limit"><code>artifacts:</code></a> from its worktree
+as the job ends, even after a kill, so a trace the next job there would
+wipe is read here, never on the runner.</li>
+</ol>
+<p>The project must sit in a git checkout, and its script, Makefile, Taskfile, or
+justfile must be inside that checkout (a project in a subdirectory of the
+repo is fine), since only the repo’s commit travels. A checkout with no
+commit yet is refused.</p>
+<p>The item, its <code>status.json</code>, and the JSON of <code>status</code>, <code>queue list</code>, <code>wait</code>,
+and <code>explain</code> record what went as <code>sent</code>:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#9ECBFF">"sent"</span><span style="color:#E1E4E8">: {</span><span style="color:#79B8FF">"head"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"3f9c…"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"commit"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"a41e…"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"dirty"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">}</span></span></code></pre></div>
+<p><code>commit</code> is exactly the code the job ran; <code>dirty</code> says whether it carried
+uncommitted changes on top of <code>head</code>, in the checkout or in one of its
+submodules, and when it is <code>false</code>, <code>commit</code> is <code>head</code>. A checkout with
+submodules adds <code>submodules</code>, below.</p>
+<h3 id="secrets-on-a-runner">Secrets on a runner</h3>
+<p>A job sent to a runner receives its <a href="/skram/config#secrets"><code>secrets:</code></a> and
+<code>--secret</code> names like a local one, and the runner keeps nothing. This machine
+runs <code>skram-vault</code> before anything is sent, so a secret that does not resolve
+fails the job here as <code>missing_secret</code>, with no call to the runner and the
+detail naming this machine. The values then travel inside the SSH session
+that starts the job and live only in the memory of the job’s process and the
+target’s environment: no file on the runner holds one, not the job’s config,
+its <code>status.json</code>, its logs, or what comes home, where each appears as
+<code>‹secret:NAME›</code>. The runner never runs <code>skram-vault</code>, needs no vault, and has
+nothing to clean up when the job ends. The job’s own environment never shows
+<code>SKRAM_SECRET_NAMES</code>, the list of names Skram sets to tell the job’s process
+that its values arrived this way, and removes at once.</p>
+<p>A runner whose Skram is too old to take secrets this way is refused before
+anything is sent, as <code>runner_refused</code>; the detail says to upgrade Skram there.
+A job whose copy of Skram is replaced first (see
+<a href="#what-goes-to-the-runner">What goes to the runner</a>) never meets this.</p>
+<h3 id="submodules">Submodules</h3>
+<p>A submodule initialised in the checkout travels as the checkout does, from
+this machine over the same SSH connection: its commit (the one the
+checkout records for it), or a commit on it holding its uncommitted changes,
+is pushed into the runner’s own clone of that submodule, and the runner sets
+the submodule in the checkout’s worktree to it. A submodule inside a
+submodule goes the same way. The runner never fetches: it needs no network
+access and no credentials for a submodule’s remote. Files git ignores in a
+submodule stay here, as in the checkout.</p>
+<p>Shallow clones ship. A submodule cloned at <code>--depth 1</code> (or <code>shallow = true</code>
+in <code>.gitmodules</code>) needs no <code>git fetch --unshallow</code> first, and neither does a
+shallow checkout of the project or of an input: the runner’s clone takes the
+history your clone has. A job there sees no more history than that. The
+runner’s clone also remembers where the history stopped, so a later job from a
+full clone of the same repo runs as usual, but <code>git log</code> or <code>git describe</code> in
+its runner worktree may stop at the same place. To have the full history sent
+again, remove both <code>repos/&#x3C;repo>.git</code> and <code>worktrees/&#x3C;repo></code> there (see
+<a href="#where-things-live-on-a-runner">Where things live on a runner</a>) while none of
+its jobs runs.</p>
+<p>The runner’s worktree mirrors your checkout. A submodule with uncommitted
+changes makes the job’s <code>sent</code> <code>dirty</code>, so a <a href="/skram/config#ledger">ledgered</a>
+target records nothing. A submodule you have not initialised here
+(<code>git submodule update --init --recursive</code>) is absent there too, an empty
+directory, and the job’s events hold one warning tagged <code>missing_submodule</code>
+naming each one; the job runs anyway, since the same build would fail here.</p>
+<p><code>sent</code> lists each submodule shipped, by its path from the checkout’s root:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#9ECBFF">"sent"</span><span style="color:#E1E4E8">: {</span><span style="color:#79B8FF">"head"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"3f9c…"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"commit"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"3f9c…"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"dirty"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"submodules"</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#E1E4E8">  {</span><span style="color:#79B8FF">"path"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"deps/common"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"head"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"8b21…"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"commit"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"c07d…"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"dirty"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">},</span></span>
+<span class="line"><span style="color:#E1E4E8">  {</span><span style="color:#79B8FF">"path"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"deps/common/inner"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"head"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"51e0…"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"commit"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"51e0…"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"dirty"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">}]}</span></span></code></pre></div>
+<h3 id="where-things-live-on-a-runner">Where things live on a runner</h3>
+<p>Everything a runner holds is under <code>$XDG_DATA_HOME/skram/runner</code> there
+(<code>~/.local/share/skram/runner</code> by default), so removing that directory removes
+all of it:</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bin/skram</code></td>
+<td>the binary this machine sent</td>
+</tr>
+<tr>
+<td><code>repos/&#x3C;repo>.git</code></td>
+<td>one bare clone per repo, named by its <code>repos:</code> entry, else its folder; every checkout of a repo shares it, and a submodule gets one too</td>
+</tr>
+<tr>
+<td><code>worktrees/&#x3C;repo>/&#x3C;checkout></code></td>
+<td>one worktree per checkout, named by the checkout’s folder, where its ignored caches live; each submodule in it is a worktree of the submodule’s clone; removed once idle (see <a href="#runner-storage">Runner storage</a>)</td>
+</tr>
+<tr>
+<td><code>logs/</code></td>
+<td>the runner’s copy of each job’s <code>raw.log</code>, <code>events.jsonl</code>, <code>status.json</code>, and <code>artifacts.tar.gz</code></td>
+</tr>
+<tr>
+<td><code>runs/&#x3C;job></code></td>
+<td>the config sent for one job and the detached process’s output</td>
+</tr>
+</tbody>
+</table>
+<p>The leases are beside it, in <code>$XDG_DATA_HOME/skram/leases</code>: one file per
+resource, shared by the runner’s own queue and the jobs sent to it. On the
+machine that sends the jobs, <code>$XDG_DATA_HOME/skram/runners/&#x3C;name>.json</code> is
+what it last heard from each runner (see <a href="#checking-a-runner">Checking a runner</a>).</p>
+<p>Two checkouts of one repo whose folders share a name would share a worktree, so
+a job that reads both is refused; rename one.</p>
+<h3 id="runner-storage">Runner storage</h3>
+<p>Each job sent to a runner first removes, on that runner, what has been idle
+longer than the runner’s <a href="/skram/config#runners"><code>prune_after:</code></a> (default <code>72h</code>;
+<code>0</code> turns this off):</p>
+<ul>
+<li>a worktree whose last job ended, and which no job has been prepared in,
+longer ago than that;</li>
+<li>the <code>logs/&#x3C;job></code> and <code>runs/&#x3C;job></code> of a job whose files came home longer ago
+than that.</li>
+</ul>
+<p>A worktree a running job uses, a job that is running, and a job whose files
+never came home are kept, and so are the clones under <code>repos/</code>, so the next
+job for a removed checkout name gets a fresh worktree from the clone. What was
+removed (a count and the bytes) is one line in this machine’s
+<code>queue-processor.log</code>; the job’s own events do not mention it. Nothing there
+fails the job.</p>
+<p>A removed worktree loses its ignored files: an install your setup target
+rebuilds comes back on the next job, slower once; anything you copied into the
+worktree by hand is gone after it sat idle for <code>prune_after</code>.</p>
+<h3 id="inputs">Inputs</h3>
+<p>A project with <a href="/skram/config#inputs">inputs</a> sends every checkout it reads. Each
+input’s checkout, the one the job resolved here (<code>-C</code>, your working directory,
+or the repo’s default), goes to the runner like the project’s own: one commit
+into the runner’s clone of that repo, checked out into a worktree kept for
+that checkout, with its <a href="#submodules">submodules</a>. On the runner each input
+variable names that worktree, and <code>SKRAM_INPUT_&#x3C;VAR>_DEFAULT</code> is set only when
+the input is on its default checkout (to the same worktree), since the default
+checkout itself does not travel. Each input in the <code>inputs</code> of the item and
+<code>status.json</code> records its own <code>sent</code>:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#9ECBFF">"inputs"</span><span style="color:#E1E4E8">: {</span><span style="color:#79B8FF">"LIB_DIR"</span><span style="color:#E1E4E8">: {</span><span style="color:#79B8FF">"repo"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"lib"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"dir"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"/src/lib--T-1"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"sent"</span><span style="color:#E1E4E8">: {</span><span style="color:#79B8FF">"head"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"…"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"commit"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"…"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"dirty"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">}}}</span></span></code></pre></div>
+<p>The config the runner receives holds the job’s project, with its path and
+every input’s pointing at the runner’s worktrees, and only the <code>repos:</code>
+entries the job reads, plus this machine’s <code>reaper:</code> section; no other project
+or repo leaves this machine. The target sees the same <code>env:</code> values, <code>--env</code>
+values, <code>SKRAM_ACTOR</code>, and herdr workspace and session as it would here. An
+input checkout removed before the job starts fails it as <code>checkout_removed</code>,
+and the runner is never contacted.</p>
+<h2 id="reaping-a-runners-docker">Reaping a runner’s Docker</h2>
+<p>Image builds fill a runner’s Docker disk as they fill this machine’s. The
+<a href="/skram/config#reaper"><code>reaper:</code> section</a> of this machine’s config goes with every
+sent job, so a job whose project and target match <code>after_targets:</code> and that
+succeeds reaps on the runner afterwards, inside the job: the reap’s lines are
+in the job’s log before it ends, and it never fails the job.
+<code>SKRAM_REAP_DISABLE=1</code> here skips that reap there too.</p>
+<p>To reap a runner now, name it:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> reap</span><span style="color:#79B8FF"> --runner</span><span style="color:#9ECBFF"> mini</span><span style="color:#79B8FF"> --dry-run</span><span style="color:#6A737D">    # what would be removed there</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> reap</span><span style="color:#79B8FF"> --runner</span><span style="color:#9ECBFF"> mini</span><span style="color:#6A737D">              # remove it</span></span></code></pre></div>
+<p>The reap runs on the runner with this machine’s <code>reaper:</code> section and the
+command’s own flags (<code>--dry-run</code>, <code>--keep</code>, <code>--cache-budget</code>, <code>--images-only</code>,
+<code>--cache-only</code>); its output streams back and the exit code is the reap’s. The
+runner needs no Skram config, and nothing is queued, so it can run while a job
+builds there: an image that job is using survives, because its removal fails
+and is skipped. A name not under <code>runners:</code> is refused with the declared ones;
+<code>--runner local</code> is the plain reap on this machine. A runner whose owner
+<a href="#declining-runner-jobs">declines runner jobs</a> declines this too.</p>
+<p><code>image_repos:</code> globs match the repository name as <code>docker image ls</code> prints it
+on the machine being reaped, and <code>*</code> never crosses a <code>/</code>. Images a runner
+builds for itself (<code>skram-e2e-app</code>, say) have no registry prefix, so they need
+their own glob (<code>skram-e2e-*</code>) beside <code>localhost:6001/*</code>.</p>
+<h2 id="sharing-a-resource-with-the-runner">Sharing a resource with the runner</h2>
+<p>Every resource is guarded by a lease on the machine that has it. A job takes
+the lease for each of its <code>resource:</code> names as it starts and gives it back
+when it ends, on this machine for a local job and on the runner for a sent
+one. The runner’s own queue takes the same leases, so a job you send to a
+Mac and a job that Mac queues for itself on the same resource never run at
+once, in either order. Two machines share a resource only when both configs
+give it the same name; a project with no <code>resource:</code> uses its own name.
+This machine’s leases never hold a job sent elsewhere, and a sent job takes
+none here: a local job and a sent job on one resource run at once, each on
+its own machine’s copy.</p>
+<p>When a job is sent and the runner’s lease is held, nothing starts there and
+the job does not fail: the item goes back to pending at the head of its lane,
+waiting for the lease, and Skram asks the runner again about once a minute. It
+is sent as soon as the lease is free. If the runner stops answering while the
+item waits, it waits for the runner instead (<code>waiting_for_runner</code>, as in <a href="#when-the-runner-is-off">When
+the runner is off</a>), and once the runner answers it
+is sent, or waits for the lease again. On the runner, an item of its own queue
+whose resource is leased to a job sent there waits the same way and starts by
+itself when that job ends.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> status</span><span style="color:#6A737D">                  # "Waiting for a lease on a runner:" names the resource, runner, holder, and ETA</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> queue</span><span style="color:#9ECBFF"> list</span><span style="color:#79B8FF"> --json</span><span style="color:#6A737D">       # the item carries waiting_for_lease</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> wait</span><span style="color:#F97583"> &#x3C;</span><span style="color:#9ECBFF">ite</span><span style="color:#E1E4E8">m</span><span style="color:#F97583">></span><span style="color:#79B8FF"> --json</span><span style="color:#6A737D">      # waiting_for_lease on a timeout; the text wait names the holder on stderr</span></span></code></pre></div>
+<p><code>waiting_for_lease</code> names who holds the resource and until when they should:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#9ECBFF">"waiting_for_lease"</span><span style="color:#E1E4E8">: {</span><span style="color:#79B8FF">"resource"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"cluster"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"runner"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"studio"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"machine"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"laptop"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "actor"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"claude-code"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"job_id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"J20260929_101500_1a2b3c"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "since"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"2026-09-29T10:15:00Z"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"eta"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"2026-09-29T10:33:00Z"</span><span style="color:#E1E4E8">}</span></span></code></pre></div>
+<p><code>machine</code> is where the holding job was queued, <code>since</code> is when it took the
+lease, and <code>eta</code> is when its machine’s estimate says it ends (absent with no
+history).</p>
+<p>On any machine, <code>skram status</code> lists the leases held there, marking each job
+sent from another machine as inbound, with that machine, the actor, the job
+id, and the estimated release. A lease held by a job already under
+“Running:” is left out, so a machine with only its own jobs shows no leases
+block; <code>skram status --json</code> has every lease as <code>leases</code>:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Leases on this machine:</span></span>
+<span class="line"><span>  cluster  job J20260929_101500_1a2b3c inbound from laptop (claude-code) since 10:15:00 (3m0s); free in ~15m</span></span></code></pre></div>
+<p>A lease whose job died (a crash, <code>kill -9</code>) or that was taken before the
+machine last booted is taken over by the next job that wants the resource, so
+a dead job never holds one for ever. Each takeover is a <code>lease_reclaimed</code> line
+in <code>$XDG_DATA_HOME/skram/leases/events.jsonl</code>, and the queue processor’s log
+names it too.</p>
+<h2 id="stopping-a-runner-job">Stopping a runner job</h2>
+<p>The controls are the ones for a local job, run on this machine:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> kill</span><span style="color:#F97583"> &#x3C;</span><span style="color:#9ECBFF">ite</span><span style="color:#E1E4E8">m</span><span style="color:#F97583">></span><span style="color:#6A737D">            # ends the job's processes on the runner; wait exits 137</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> queue</span><span style="color:#9ECBFF"> cancel</span><span style="color:#F97583"> &#x3C;</span><span style="color:#9ECBFF">ite</span><span style="color:#E1E4E8">m</span><span style="color:#F97583">></span><span style="color:#6A737D">    # a pending item: withdrawn here, nothing is sent</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> hold</span><span style="color:#6A737D">                   # running jobs finish, on runners too; nothing new starts</span></span></code></pre></div>
+<p><code>kill</code> asks the runner to stop the job’s whole process tree there and stores
+it as killed, both there and here, before it returns. A job that is still
+being sent is stopped as it starts. Stopping the queue processor (SIGINT or
+SIGTERM) sends the same signal to every job it has on a runner and waits for
+them to end, as it does for local jobs; a job still being sent, or waiting to
+retry a call, stops at once and is stored as killed by that signal.</p>
+<h2 id="when-the-runner-is-off">When the runner is off</h2>
+<p>Each call made before the job starts is retried at once, then 15 s and 45 s
+after it first failed. If the runner still cannot be reached, the job has not
+started and does not fail: the item goes back to pending, ahead of everything
+else in its lane, and waits for the runner. Other lanes keep running. About
+once a minute Skram asks the runner again, and the job starts soon after it
+answers. If the connection dropped after the start was sent, the job may
+have started there anyway: when Skram next reaches the runner it kills that
+job before sending the item again, and leaves its files on the runner. If
+the runner answers but the job still cannot be sent there (its disk is full,
+say), the job fails with the last error rather than waiting again: as
+<code>runner_refused</code> when the runner rejected the <code>git push</code>, else as
+<code>runner_unreachable</code>.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> status</span><span style="color:#6A737D">                                # "Waiting for a runner:" names the item, the runner, and since when</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> queue</span><span style="color:#9ECBFF"> list</span><span style="color:#79B8FF"> --json</span><span style="color:#6A737D">                     # the item carries waiting_for_runner and unreachable_since</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> wait</span><span style="color:#F97583"> &#x3C;</span><span style="color:#9ECBFF">ite</span><span style="color:#E1E4E8">m</span><span style="color:#F97583">></span><span style="color:#79B8FF"> --timeout</span><span style="color:#9ECBFF"> 30m</span><span style="color:#6A737D">             # bounded as for any item (124 on timeout)</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> queue</span><span style="color:#9ECBFF"> cancel</span><span style="color:#F97583"> &#x3C;</span><span style="color:#9ECBFF">ite</span><span style="color:#E1E4E8">m</span><span style="color:#F97583">></span><span style="color:#6A737D">                   # stop waiting; nothing more is sent</span></span></code></pre></div>
+<p><code>run -f</code> keeps attaching while the item waits.</p>
+<h2 id="when-the-connection-drops">When the connection drops</h2>
+<p>A dropped connection is not a failed job. The job runs on, detached, on the
+runner while this machine reattaches at once, then 15 s and 45 s after the
+drop. Each reattach resumes the log from the last line this machine
+holds, so <code>logs -F</code> and <code>run -f</code> go on with no line lost or repeated. A
+connection that goes quiet counts as dropped too: while the job prints
+nothing the runner sends a heartbeat every 5 s, and after 30 s with nothing
+from the runner this machine ends the connection and reattaches. A
+reattach that gets further starts the three tries again, and bringing the
+job’s files home at the end is retried the same way.</p>
+<p>When all three fail, the job ends here as failed, reason <code>runner_lost</code> (even
+if it finished there but its files never came home): <code>wait</code> and <code>run -f</code> exit
+1, <code>explain</code> names the runner and gives the re-run, and its lane is free: the
+next item in it starts, whatever <code>--on-error</code> says, since it was the
+connection that failed, not the job.</p>
+<p>The job may still be running there. Skram remembers it, and the next time it
+reaches that runner (the next job sent there, or <code>skram doctor</code>) it kills the
+job there and copies its <code>raw.log</code> and <code>events.jsonl</code> home, with the runner’s
+own <code>status.json</code> beside them as <code>runner-status.json</code>. The job’s <code>status.json</code>
+here stays <code>runner_lost</code>. <code>doctor</code> prints a line for each job it reclaims this
+way.</p>
+<h2 id="when-it-goes-wrong">When it goes wrong</h2>
+<p><code>skram explain &#x3C;item></code> names the reason, and its hints give the re-run and a
+way to run it here instead:</p>
+<table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>runner_refused</code></td>
+<td>The runner cannot take the job as things stand: another OS or architecture, a runner no longer in <code>runners:</code>, a checkout with nothing to send, a copied binary that will not run there, a job with secrets for a runner whose Skram cannot take them, or a <code>git push</code> the runner rejected (<code>reason_detail</code> has git’s message). Nothing ran.</td>
+</tr>
+<tr>
+<td><code>runner_unreachable</code></td>
+<td>The runner answered, but a call there kept failing before the job started. Nothing ran.</td>
+</tr>
+<tr>
+<td><code>runner_lost</code></td>
+<td>The job started, but contact was lost and every reattach failed. It may still be running there.</td>
+</tr>
+<tr>
+<td><code>runner_declined</code></td>
+<td>The runner’s owner set <code>accept_runner_jobs: false</code> there (see <a href="#declining-runner-jobs">Declining runner jobs</a>). Nothing ran, and nothing was retried.</td>
+</tr>
+<tr>
+<td><code>setup_failed</code></td>
+<td>The project’s <a href="/skram/config#setup"><code>setup:</code></a> target failed in the runner worktree, so the target never started. The tail shows the setup’s output.</td>
+</tr>
+<tr>
+<td><code>missing_tool</code></td>
+<td>A command the project’s <a href="/skram/config#tools"><code>tools:</code></a> names is not on the runner’s login-shell <code>PATH</code>. Nothing was sent.</td>
+</tr>
+<tr>
+<td><code>disk_full</code></td>
+<td>The runner is short of disk: its host disk, or for a project that uses Docker, the engine’s storage. Nothing was pushed.</td>
+</tr>
+<tr>
+<td><code>docker_down</code></td>
+<td>The project uses Docker and the engine the runner’s <code>docker</code> context reaches did not answer. Nothing was pushed.</td>
+</tr>
+</tbody>
+</table>
+<p>The last three come from the checks Skram makes in its first call to the
+runner, before anything is pushed, and <code>reason_detail</code> names the runner and
+what it found.</p>
+<ul>
+<li><strong><code>missing_tool</code></strong>: put the tool on the runner’s login-shell <code>PATH</code>
+(<code>~/.zprofile</code> or <code>~/.bash_profile</code>), confirm with <code>skram runner check &#x3C;name></code>, then run the job again.</li>
+<li><strong><code>disk_full</code></strong>: the floor is this machine’s
+<a href="/skram/config#preflight"><code>preflight.min_free_disk</code></a> (default 5GB) for the
+volume holding Skram’s data on the runner, or
+<a href="/skram/config#the-docker-engine"><code>preflight.docker_min_free</code></a> (default 10GB)
+inside the Docker engine. With the <a href="/skram/config#reaper"><code>reaper:</code></a> block on,
+Skram has already <a href="/skram/config#reaping-once-before-failing">reaped there once</a>
+and <code>reason_detail</code> ends with what that freed. Free space on the runner
+(<code>skram reap --runner &#x3C;name></code>, see <a href="#reaping-a-runners-docker">Reaping a runner’s
+Docker</a>), or run the job here.</li>
+<li><strong><code>docker_down</code></strong>: for Docker Desktop and OrbStack, Skram has already
+<a href="/skram/config#starting-a-stopped-engine">started the engine there once</a>, and
+<code>reason_detail</code> names the command and how it ended. Restart the engine on
+the runner, or run the job here. A job that had started and then printed
+that the engine stopped answering gets the same reason, with that line as
+<code>reason_detail</code>.</li>
+</ul>
+<p>A runner that cannot be reached at all is not a failure: see
+<a href="#when-the-runner-is-off">When the runner is off</a>.</p>
+<h2 id="checking-a-runner">Checking a runner</h2>
+<p><code>skram doctor</code> asks each runner what it is (giving up after 15 s) and prints
+one line per runner:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>[ok] runner build-box: reachable, darwin/arm64, skram v0.19.0 (engine 0.19.0); data ~/.local/share/skram/runner; last contact 3m ago</span></span>
+<span class="line"><span>[--] runner studio (me@studio.example.net): reachable, darwin/arm64, no skram yet (the first job sends this machine's v0.19.0 (engine 0.19.0)); data ~/.local/share/skram/runner; last contact never</span></span>
+<span class="line"><span>[!!] runner old-box: unreachable through ssh: runner call hello exited 255: ssh: connect to host old-box port 22: Connection refused; last contact 2h5m ago (unreachable)</span></span>
+<span class="line"><span>[--] runner lab-mac: reachable, darwin/arm64, skram v0.19.0 (engine 0.19.0), declines runner jobs (accept_runner_jobs: false there); data ~/.local/share/skram/runner; last contact 1d3h ago (declined)</span></span>
+<span class="line"><span>[!!] runner mini: reachable, darwin/arm64, skram v0.19.0 (engine 0.19.0); data ~/.local/share/skram/runner; login PATH /usr/bin:/bin:/usr/sbin:/sbin; missing on login PATH: node, pnpm; disk: 120GB free (preflight.min_free_disk 5GB); last contact just now</span></span>
+<span class="line"><span>[ok] runner pc: reachable, darwin/arm64, skram v0.19.0 (engine 0.19.0); data ~/.local/share/skram/runner; login PATH /opt/homebrew/bin:/usr/bin:/bin; disk: 120GB free (preflight.min_free_disk 5GB); docker: OrbStack (context orbstack), up, 31GB free; last contact 1m ago</span></span></code></pre></div>
+<p>A reachable runner’s line gives the <code>PATH</code> a job there gets from the login
+shell. Every line ends with the last contact before this one: how long ago
+this machine last said hello to the runner (<code>never</code> when it has not), with the
+outcome when that hello did not get an ordinary answer. A runner that is
+unreachable, or of another OS or architecture, is an issue and makes <code>doctor</code>
+exit 1, and so is one missing a tool its <code>tools:</code> names from that <code>PATH</code>, or
+missing <code>git</code> or <code>git-receive-pack</code> from the plain SSH <code>PATH</code> every job’s push
+runs under. One with no Skram or another build is information only: the next
+job sends this machine’s. A runner’s free disk follows, against this machine’s
+<a href="/skram/config#preflight"><code>preflight.min_free_disk</code></a>; below it is an issue. When a
+project that defaults to the runner, or the runner’s own <code>tools:</code>, names
+<code>docker</code>, the hello also asks for the Docker engine there, and the line names
+it and its context: an engine that does not answer, or one below
+<a href="/skram/config#the-docker-engine"><code>preflight.docker_min_free</code></a>, is an issue. A
+value the runner’s Skram did not measure is left out. A runner still on an
+older Skram build is probed through plain <code>sh</code> instead, so its <code>PATH</code>, <code>git</code>
+and tools are checked too; “not probed” appears only when that probe could not
+run at all. <code>skram runner check</code> is the row-by-row form of that line, with the
+fix under each failed row.</p>
+<p>The queue keeps each runner’s last answer in
+<code>$XDG_DATA_HOME/skram/runners/&#x3C;name>.json</code> on this machine, written after
+every hello it makes: before a dispatch, while an item waits for the runner,
+and in <code>runner check</code> and <code>doctor</code>. <code>skram status --json</code> carries those files
+as <code>runners</code>, each with <code>last_contact_seconds</code>, without contacting anyone (the
+fields are under <a href="/skram/mcp#status"><code>status</code></a>). The hello before a job of a
+project whose <code>tools:</code> names <code>docker</code> also measures the runner’s Docker
+engine, so the file records which engine its <code>docker</code> context reached, whether
+it answered, and its free space; a runner on an older Skram reports none of
+that, which fails nothing.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> runner</span><span style="color:#9ECBFF"> check</span><span style="color:#6A737D">                            # every declared runner, in name order</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> runner</span><span style="color:#9ECBFF"> check</span><span style="color:#9ECBFF"> studio</span><span style="color:#79B8FF"> --tools</span><span style="color:#9ECBFF"> node,pnpm</span><span style="color:#6A737D">   # look for these tools instead of its tools:</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> runner</span><span style="color:#9ECBFF"> check</span><span style="color:#9ECBFF"> studio</span><span style="color:#79B8FF"> --json</span><span style="color:#6A737D">              # the same rows as data</span></span></code></pre></div>
+<p>It asks each runner once (a second call asks a macOS runner’s <code>pmset</code> about
+sleep) and prints one row per item: SSH, OS and architecture, the Skram build
+there, whether it accepts jobs, <code>git</code> on the plain SSH <code>PATH</code>, the login-shell
+<code>PATH</code>, each tool, free disk, the Docker engine when the tools it looks for
+name <code>docker</code>, and sleep. <code>check</code> sends nothing and pushes nothing, so it
+is safe to run at any time.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>runner studio (me@studio.example.net)</span></span>
+<span class="line"><span>[ok] SSH connects without a prompt</span></span>
+<span class="line"><span>[ok] darwin/arm64, same as this machine</span></span>
+<span class="line"><span>[--] no skram yet (the first job sends this machine's v0.21.0 (engine 0.21.0))</span></span>
+<span class="line"><span>[ok] accepts jobs</span></span>
+<span class="line"><span>[ok] git and git-receive-pack on the SSH PATH</span></span>
+<span class="line"><span>[ok] login PATH /opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</span></span>
+<span class="line"><span>[ok] node on the login PATH</span></span>
+<span class="line"><span>[!!] pnpm missing from the login PATH</span></span>
+<span class="line"><span>     fix: add its directory to PATH in the runner's login profile (~/.zprofile or ~/.bash_profile; ~/.zshrc is not read), or pass --env PATH=… on each job</span></span>
+<span class="line"><span>[ok] disk: 120GB free (preflight.min_free_disk 5GB)</span></span>
+<span class="line"><span>[ok] docker: OrbStack (context orbstack), up, 31GB free</span></span>
+<span class="line"><span>[--] sleep allowed (pmset sleep 10): jobs hold the machine awake while they run</span></span></code></pre></div>
+<p><code>[!!]</code> is a problem a job would hit, and makes <code>check</code> exit 1; <code>[--]</code> is
+information. When SSH fails, that row and its fix are all a runner gets, since
+nothing else can be asked. With no name it checks every declared runner. The
+tools it looks for are the runner’s own <code>tools:</code> plus the
+<a href="/skram/config#tools"><code>tools:</code></a> of every project whose default runner it is, each
+once; <code>--tools a,b</code> replaces that list for this one call. The disk row is the
+free space on the volume holding Skram’s data there, against this machine’s
+<a href="/skram/config#preflight"><code>preflight.min_free_disk</code></a>: below it, the row fails, as
+a job sent there would. The Docker row names the engine the runner’s <code>docker</code>
+context reached (on a machine with both Docker Desktop and OrbStack, the one
+its current context picks) and fails when the engine does not answer (<code>docker: down (context desktop-linux): &#x3C;its error></code>) or has less free space inside than
+<a href="/skram/config#the-docker-engine"><code>preflight.docker_min_free</code></a>. A runner whose
+Skram is too old to measure either gets a <code>[--] … not measured</code> row, which
+fails nothing; the next job sends it this machine’s. <code>--json</code> prints an object
+keyed by runner name, each a list of rows in the order above: <code>name</code> (<code>ssh</code>,
+<code>platform</code>, <code>build</code>, <code>accepts</code>, <code>git</code>, <code>login_path</code>, <code>tool:&#x3C;name></code>, <code>disk</code>,
+<code>docker</code>, <code>sleep</code>), <code>ok</code> (false only for <code>[!!]</code>), <code>warn</code> (true for <code>[--]</code>),
+<code>detail</code>, and <code>fix</code> (absent when there is none).</p>
+<h2 id="declining-runner-jobs">Declining runner jobs</h2>
+<p>A machine’s owner can refuse every job sent to it, from any machine’s queue,
+in their own config file (<code>~/.config/skram/config.yaml</code> there):</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">accept_runner_jobs</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">false</span></span></code></pre></div>
+<p>The Skram that runs a job there reads only this key from that file, so the
+file needs nothing else, and a missing or unreadable file accepts. A job sent
+to a machine that declines fails at once, with no retries and nothing run
+there: reason <code>runner_declined</code>, and <code>skram explain</code> names the runner and the
+setting. <code>skram doctor</code> adds <code>declines runner jobs</code> to that runner’s line, as
+information, not an issue. A job already running there when the owner sets it
+runs to the end. Remove the key, or set it <code>true</code>, and the machine is a runner
+again, with no other step.</p>
+<h3 id="tailscale-ssh">Tailscale SSH</h3>
+<p>On a tailnet, Tailscale SSH is off until a device’s owner turns it on for that
+device (<code>tailscale set --ssh</code>), so leaving it off is the network-level way to
+keep a machine from being a runner. <code>accept_runner_jobs: false</code> is Skram’s own
+switch, for a machine that keeps SSH on for other reasons.</p>
+<p>Plan limits, as Tailscale’s pricing page stated them in September 2026:</p>
+<ul>
+<li>The free Personal plan covers up to 6 users, for non-commercial use only.</li>
+<li>Tailscale SSH and tags work on every plan; the pricing page lists basic SSH
+on Personal as up to 5 hosts.</li>
+<li>Sharing one device with someone does not add a user; inviting them to the
+tailnet does. Tagged devices do not count as users.</li>
+<li>Machines that belong to a company go on a tailnet of the company’s own
+domain, on the Standard plan, priced per user.</li>
+</ul>
+<h2 id="the-ssh-program">The SSH program</h2>
+<p>Every call to a runner, git’s included, goes through one program:
+<code>$SKRAM_SSH</code>, else <code>ssh</code>, invoked as <code>&#x3C;program> &#x3C;destination> &#x3C;command></code>.
+It must log in without a prompt (a key, an agent, or Tailscale SSH) and run
+the command in the runner’s shell, as <code>ssh</code> does. Your <code>~/.ssh/config</code>
+applies, so a <code>Host</code> alias works as a runner name. With <code>SKRAM_SSH</code> unset,
+Skram runs <code>ssh -o BatchMode=yes -o ConnectTimeout=10 -o ServerAliveInterval=5 -o ServerAliveCountMax=3 -o ControlMaster=auto -o ControlPath=&#x3C;dir>/%C -o ControlPersist=60s &#x3C;destination> &#x3C;command></code>: it never prompts, gives up
+on a connect after 10 s, notices a dead connection in about 15 s, and shares
+one connection per runner, so the calls of a job after the first skip the
+login (about 0.06 s instead of 0.2 s each). <code>&#x3C;dir></code> is <code>ssh/</code> in Skram’s data
+directory, or <code>/tmp/skram-&#x3C;uid></code> when that path is too long for a socket
+(macOS allows 104 bytes); if neither is a private directory of yours, no
+sharing options are added. A
+program you set in <code>SKRAM_SSH</code> is run exactly as above, with nothing added.
+Point <code>SKRAM_SSH</code> at a wrapper to add options, or to test a setup without
+a second machine.</p></div>  </article> </div> <div hidden data-skram-copy-defaults data-copied="Copied" data-failed="Copy failed"></div> <script type="module">async function s(e){try{return await navigator.clipboard.writeText(e),!0}catch{return!1}}document.addEventListener("click",async e=>{const t=e.target?.closest("button[data-skram-copy]");if(!t)return;const o=t.closest(".skram-code"),c=o?.querySelector("pre"),a=o?.querySelector(".skram-copy-status");if(!c||!a)return;const r=await s(c.innerText.replace(/\n$/,"")),n=document.querySelector("[data-skram-copy-defaults]");a.textContent=r?t.dataset.copied??n?.dataset.copied??"Copied":t.dataset.failed??n?.dataset.failed??"Copy failed",window.setTimeout(()=>{a.textContent=""},2e3)});</script>   </main> <footer>Skram Studios</footer> </body></html>

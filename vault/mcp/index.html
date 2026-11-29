@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-rxt23v6u> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Skram Studios makes skram and its companions."><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20width%3D%22100%22%20height%3D%22100%22%20role%3D%22img%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20fill%3D%22%23334155%22%20d%3D%22M50%2012%20L86%2042%20a5%205%200%200%201%202%204%20V80%20a8%208%200%200%201-8%208%20H20%20a8%208%200%200%201-8-8%20V46%20a5%205%200%200%201%202-4%20Z%20M50%2048%20C44%2040%2032%2042%2032%2052%20C32%2061%2042%2066%2050%2074%20C58%2066%2068%2061%2068%2052%20C68%2042%2056%2040%2050%2048%20Z%22%2F%3E%3C%2Fsvg%3E"><meta name="build-sha" content="dev"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;family=JetBrains%20Mono:wght@400;700&amp;display=swap" rel="stylesheet"><title>MCP · skram-vault | Skram Studios</title><style>
+:root {
+  --color-primary: #334155;
+  --color-secondary: #64748B;
+  --color-accent: #475569;
+  --color-background: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-border: #E2E8F0;
+  --color-text: #0F172A;
+  --color-muted: #64748B;
+  --color-success: #16A34A;
+  --color-warning: #F59E0B;
+  --color-error: #DC2626;
+  --color-checked-text: #ffffff;
+  
+  --color-success-bg: color-mix(in srgb, #16A34A 12%, #F8FAFC);
+  --color-success-border: color-mix(in srgb, #16A34A 30%, #F8FAFC);
+  --color-warning-bg: color-mix(in srgb, #F59E0B 14%, #F8FAFC);
+  --color-warning-border: color-mix(in srgb, #F59E0B 30%, #F8FAFC);
+  --color-error-bg: color-mix(in srgb, #DC2626 12%, #F8FAFC);
+  --color-error-border: color-mix(in srgb, #DC2626 30%, #F8FAFC);
+  
+  --color-surface-raised: color-mix(in srgb, #FFFFFF 96%, #0F172A);
+  
+  --color-card-background: #FFFFFF;
+  --color-info: #64748B;
+  --color-info-bg: color-mix(in srgb, #64748B 12%, #F8FAFC);
+  --color-info-border: color-mix(in srgb, #64748B 30%, #F8FAFC);
+  --color-muted-bg: color-mix(in srgb, #64748B 12%, #F8FAFC);
+  --color-muted-border: color-mix(in srgb, #64748B 30%, #F8FAFC);
+  --color-accent-muted: color-mix(in srgb, #475569 60%, #F8FAFC);
+  --color-accent-bright: color-mix(in srgb, #475569 85%, white);
+  --color-warm: color-mix(in srgb, #475569 70%, #E7A03C);
+  --color-cool: color-mix(in srgb, #475569 70%, #3C7CE7);
+  --font-numeric: 'Manrope', system-ui, sans-serif;
+  --border-radius: 16px;
+  --card-radius: 20px;
+  --button-radius: 8px;
+  --max-width: 1280px;
+  --color-bg-tint: color-mix(in srgb, #334155 4%, #F8FAFC);
+  --color-bg-deep: #0B0B1F;
+  --color-primary-soft: color-mix(in srgb, #334155 8%, #F8FAFC);
+  --color-line: #E2E8F0;
+  --color-line-soft: color-mix(in srgb, #E2E8F0 50%, transparent);
+  --shadow: 0 1px 3px color-mix(in srgb, #334155 14%, transparent),
+            0 1px 2px color-mix(in srgb, #334155 10%, transparent);
+  --shadow-lg: 0 8px 24px color-mix(in srgb, #334155 18%, transparent);
+}
+html {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-weight: 600;
+}
+code, pre {
+  font-family: 'JetBrains Mono', monospace;
+}
+</style><link rel="stylesheet" href="/_astro/BaseLayout.CQUqlof3.css"><link rel="stylesheet" href="/_astro/DocsPage.PZrv6dPE.css"></head> <body data-astro-cid-rxt23v6u> <header> <a href="/">Skram Studios</a>  · <a href="/skram">skram</a> · <a href="/vault">skram-vault</a> · <a href="/tunnel">skram-tunnel</a> · <a href="/chat">skram-chat</a>
+· <a href="/changelog">Changelog</a> </header> <main data-astro-cid-rxt23v6u>  <div class="skram-sidebar-layout" data-astro-cid-u676xv4f> <aside class="skram-sidebar-layout-nav" aria-label="skram-vault navigation" data-astro-cid-u676xv4f>  <a class="docs-nav-home" href="/vault">skram-vault</a> <div class="skram-search"> <pagefind-config instance="docs-vault" bundle-path="/pagefind/"></pagefind-config> <script type="module" src="/_astro/PagefindConfig.astro_astro_type_script_index_0_lang.CaARqD8S.js"></script> <pagefind-searchbox placeholder="Search skram-vault…" instance="docs-vault" class="skram-search-box"></pagefind-searchbox> </div> <ul class="skram-sidebar-list" data-astro-cid-cl3i2tig> <li data-astro-cid-cl3i2tig> <a href="/vault" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Overview </a>  </li><li data-astro-cid-cl3i2tig> <a href="/vault/agent-setup" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Agent setup </a>  </li><li data-astro-cid-cl3i2tig> <a href="/vault/mcp" class="skram-sidebar-link current" aria-current="page" data-astro-cid-cl3i2tig> MCP </a>  </li><li data-astro-cid-cl3i2tig> <a href="/vault/secrets" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Secrets </a>  </li><li data-astro-cid-cl3i2tig> <a href="/vault/troubleshooting" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Troubleshooting </a>  </li><li data-astro-cid-cl3i2tig> <a href="/vault/vault-shape" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Vault shape </a>  </li> </ul>  </aside> <article class="skram-sidebar-layout-main" data-pagefind-body data-astro-cid-u676xv4f>    <nav class="skram-breadcrumb" aria-label="Breadcrumb" data-astro-cid-7urytebm> <ol data-astro-cid-7urytebm> <li data-astro-cid-7urytebm><a href="/vault" data-astro-cid-7urytebm>skram-vault</a></li> <li data-astro-cid-7urytebm> <span aria-current="page" data-astro-cid-7urytebm>MCP</span> </li> </ol> </nav> <div class="docs-body"><h1 id="the-mcp-server-and-agent-files">The MCP server and agent files</h1>
+<p><code>skram-vault mcp</code> is a stdio MCP server over the same vault the CLI uses. It
+starts in the directory the agent was started in, works out which namespaces
+cover that checkout from the <code>repos:</code> block, and tells the agent so in its
+instructions, with up to 40 topic summaries per namespace. Every tool call
+that writes is one git commit in the vault, attributed to the agent.</p>
+<h2 id="register-it">Register it</h2>
+<p><strong>Claude Code</strong>, once, for every project:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">claude</span><span style="color:#9ECBFF"> mcp</span><span style="color:#9ECBFF"> add</span><span style="color:#79B8FF"> --scope</span><span style="color:#9ECBFF"> user</span><span style="color:#9ECBFF"> skram-vault</span><span style="color:#79B8FF"> --</span><span style="color:#9ECBFF"> skram-vault</span><span style="color:#9ECBFF"> mcp</span></span>
+<span class="line"><span style="color:#B392F0">claude</span><span style="color:#9ECBFF"> mcp</span><span style="color:#9ECBFF"> list</span><span style="color:#6A737D">        # skram-vault should be listed as connected</span></span></code></pre></div>
+<p><strong>Any other MCP client</strong> that launches stdio servers from a JSON file (Cursor’s
+<code>~/.cursor/mcp.json</code>, for one) takes the same definition:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "mcpServers"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    "skram-vault"</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">"command"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"skram-vault"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"args"</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"mcp"</span><span style="color:#E1E4E8">] }</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></div>
+<p>The client must be able to find <code>skram-vault</code> on its <code>PATH</code>; give the absolute
+path (<code>~/.local/bin/skram-vault</code>, expanded) if it cannot. To use a config file
+other than <code>~/.config/skram/config.yaml</code>, put <code>--config &#x3C;file></code> before <code>mcp</code>
+in the arguments.</p>
+<p><code>skram-vault doctor</code> checks the Claude Code registration: missing prints the
+line above, and one that launches something other than <code>skram-vault mcp</code> is
+reported as an issue.</p>
+<h2 id="tools">Tools</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>search</code></td>
+<td>search lore, specs, and tickets (titles, summaries, and bodies; closed tickets included) across every namespace, narrowed by <code>kinds</code> and <code>namespaces</code>; call it first when you remember there was a ticket or spec about something</td>
+</tr>
+<tr>
+<td><code>lore_index</code></td>
+<td>topics for the namespaces covering the working directory</td>
+</tr>
+<tr>
+<td><code>lore_search</code></td>
+<td>search headings, summaries, and bodies; call it before debugging</td>
+</tr>
+<tr>
+<td><code>lore_read</code></td>
+<td>one topic with its recent history</td>
+</tr>
+<tr>
+<td><code>lore_write</code></td>
+<td>create a topic, or replace or append one section</td>
+</tr>
+<tr>
+<td><code>lore_decide</code></td>
+<td>append a dated decision and its rationale to the decision log</td>
+</tr>
+<tr>
+<td><code>spec_new</code>, <code>spec_list</code>, <code>spec_show</code>, <code>spec_set</code></td>
+<td>specs; present when <code>vault.specs</code> is set. <code>spec_set</code> changes <code>status</code>, <code>superseded_by</code> (with <code>superseded_by_set</code>), <code>title</code>, <code>summary</code>, or one section</td>
+</tr>
+<tr>
+<td><code>ticket_new</code>, <code>ticket_list</code>, <code>ticket_show</code>, <code>ticket_set</code>, <code>ticket_close</code></td>
+<td>tickets; present when <code>vault.tickets</code> is set. <code>ticket_list</code> defaults to open tickets only (<code>include_closed</code> or an explicit <code>status</code> reaches a closed one); with <code>frontier</code> it is the work that can start now; <code>ticket_set</code> with <code>claim</code> takes it. <code>ticket_new</code> with a <code>tickets</code> list creates a linked set in one commit, with <code>{key}</code> references and a key-to-id map back (a top-level <code>spec</code> is the default for entries naming none). <code>ticket_set</code> also changes <code>status</code>, <code>spec</code> (<code>spec_set</code> with an empty <code>spec</code> clears it; an id that is not a spec in the namespace is refused), <code>title</code>, <code>summary</code>, and <code>blocked_by</code> in one commit</td>
+</tr>
+<tr>
+<td><code>secret_get</code>, <code>secret_set</code>, <code>secret_generate</code>, <code>secret_list</code></td>
+<td>dev secrets by <code>&#x3C;namespace>/&#x3C;NAME></code>; always present. <code>secret_generate</code> stores a made passphrase and never returns it or a hash of it. <code>secret_list</code> never returns a value. See <a href="/vault/secrets">Dev secrets</a></td>
+</tr>
+</tbody>
+</table>
+<p>Resources: <code>skram://vault</code> (the root index), <code>skram://lore</code> and
+<code>skram://lore/&#x3C;ns></code> (topic indexes), <code>skram://lore/&#x3C;ns>/&#x3C;topic></code>,
+<code>skram://vault/&#x3C;ns>/specs</code>, <code>skram://vault/&#x3C;ns>/tickets</code>.</p>
+<h2 id="tell-agents-the-vault-exists-agent-install-rules">Tell agents the vault exists: <code>agent install-rules</code></h2>
+<p>The server describes itself to a client that connects to it. The agent files
+cover the rest: an agent reading the checkout’s instructions learns there is
+a vault, which namespaces apply, and that specs and tickets live there rather
+than in GitHub Issues.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> agent</span><span style="color:#9ECBFF"> install-rules</span><span style="color:#6A737D">          # every checkout a repos: entry binds to a namespace</span></span>
+<span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> agent</span><span style="color:#9ECBFF"> install-rules</span><span style="color:#79B8FF"> --here</span><span style="color:#6A737D">   # only the checkout you are in</span></span>
+<span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> agent</span><span style="color:#9ECBFF"> install-rules</span><span style="color:#79B8FF"> --check</span><span style="color:#6A737D">  # write nothing; exit 1 if anything is missing, stale, or edited</span></span></code></pre></div>
+<p>When there is nothing of the vault’s to write, it prints a <code>SKIP</code> line with
+the reason and exits 0, with and without <code>--check</code>, so a script that refreshes
+every checkout can trust the exit status:</p>
+<ul>
+<li>a config with no <code>vault:</code> block (the other commands still refuse that
+config), or no <code>repos:</code> entry naming a vault namespace;</li>
+<li>no checkout of a covered entry on this machine (its <code>paths:</code> are missing or
+mistyped);</li>
+<li><code>--repos</code> naming only repos no namespace covers, or with no checkout here;</li>
+<li><code>--here</code> in a git checkout no namespace covers, or one that is not a checkout
+of a repo <code>--repos</code> names.</li>
+</ul>
+<p>A directory a <code>repos:</code> entry names that is not there gets a <code>SKIP</code> line of its
+own. With <code>--check --json</code> a skip is the usual one report, with <code>"ok": true</code>,
+<code>"checked": 0</code>, and each skip in <code>skipped</code> as <code>{reason}</code>; a skip about one
+checkout or directory also carries its <code>root</code> (<code>SKIP  &#x3C;root>: &#x3C;reason></code>).</p>
+<p>It exits non-zero on a <code>--repos</code> name that is not configured, <code>--here</code> outside
+any git checkout, a config file that cannot be read or parsed (or is not
+there), an invalid <code>vault:</code> block, and any file it cannot write or remove; the
+other files are still written.</p>
+<p>It writes machine-local files only:</p>
+<ul>
+<li>a <code>## Knowledge vault (skram-vault)</code> section in <code>AGENTS.local.md</code>;</li>
+<li>a one-line <code>CLAUDE.local.md</code> importing it (Claude Code does not read
+<code>AGENTS.local.md</code> by itself);</li>
+<li><code>docs/agents/issue-tracker.md</code> and <code>docs/agents/triage-labels.md</code>, when the
+checkout has a namespace of its own and specs or tickets are on;</li>
+<li>those paths in <code>.git/info/exclude</code>, so <code>git status</code> stays clean and nothing
+reaches the repo’s history. <code>.gitignore</code> is never touched.</li>
+</ul>
+<p>A checkout’s linked worktrees (<code>git worktree add</code>, or a task-lane checkout
+opened beside it) are covered the same way as the checkout itself, so a fresh
+worktree gets the section too; a worktree whose directory has since been
+removed is skipped without a note.</p>
+<p><strong>If the checkout relies on <code>AGENTS.md</code> and has no <code>CLAUDE.md</code>:</strong> Claude Code’s
+documentation says a <code>CLAUDE.local.md</code> makes it stop reading <code>AGENTS.md</code>
+there. Set Claude Code’s <em>Project instructions</em> setting to
+<code>claude-md-and-agents-md</code> to keep both.</p>
+<h2 id="from-claude-codes-memory">From Claude Code’s memory</h2>
+<p>Claude Code keeps its own per-machine memory per checkout. Some of it is
+durable — a rule, a gotcha, a pointer — and belongs in lore; some of it is a
+handoff note for the next session and does not. Which is which is an
+editorial call, made one memory at a time: the <code>metadata.type</code> label a
+memory carries was picked by whichever agent wrote it, so it is a hint,
+never a gate. <code>agent promote-memory</code> lists what is there and promotes
+exactly the memories you name:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> agent</span><span style="color:#9ECBFF"> promote-memory</span><span style="color:#6A737D">                              # list every covered checkout's memories; never writes</span></span>
+<span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> agent</span><span style="color:#9ECBFF"> promote-memory</span><span style="color:#79B8FF"> --here</span><span style="color:#6A737D">                       # list the checkout you are in</span></span>
+<span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> agent</span><span style="color:#9ECBFF"> promote-memory</span><span style="color:#79B8FF"> --here</span><span style="color:#79B8FF"> --json</span><span style="color:#6A737D">                # the same listing as one JSON document</span></span>
+<span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> agent</span><span style="color:#9ECBFF"> promote-memory</span><span style="color:#79B8FF"> --here</span><span style="color:#9ECBFF"> some-trap</span><span style="color:#9ECBFF"> some-rule</span><span style="color:#6A737D">   # dry run: what those two would promote</span></span>
+<span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> agent</span><span style="color:#9ECBFF"> promote-memory</span><span style="color:#79B8FF"> --here</span><span style="color:#79B8FF"> --yes</span><span style="color:#9ECBFF"> some-trap</span><span style="color:#6A737D">       # promote it without asking</span></span>
+<span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> agent</span><span style="color:#9ECBFF"> promote-memory</span><span style="color:#79B8FF"> --here</span><span style="color:#79B8FF"> --yes</span><span style="color:#79B8FF"> --prune</span><span style="color:#9ECBFF"> some-trap</span><span style="color:#6A737D">   # …and delete the memory file</span></span></code></pre></div>
+<p><strong>Listing.</strong> Without names the command only reports, never writes, and
+never prompts. Each checkout shows its target namespace, its memory
+directory, and one row per memory file (every file but <code>MEMORY.md</code>, the
+memory’s own index): the name, the type label, <code>IN LORE</code> — the
+<code>&#x3C;namespace>/&#x3C;id></code> of a lore topic with exactly that id in any namespace,
+or <code>-</code> — and the summary. Frontmatter parsing is tolerant: when strict YAML
+fails (as it does on a memory whose unquoted <code>description:</code> contains
+<code>": "</code>, which is how Claude Code sometimes writes one), a line-based
+fallback still recovers the name, description and type. A file whose name
+still cannot be recovered gets a row marked unreadable, with its error.
+<code>--json</code> emits
+<code>{checkouts:[{root, repo, namespace, memory_dir, memories:[{name, file, type, summary, in_lore, similar, error}]}]}</code>, with <code>in_lore</code> and <code>error</code>
+<code>null</code> when there is nothing to say, and <code>similar</code> omitted when there is
+nothing similar.</p>
+<p>A memory whose id is not an exact lore topic but is close to one is hinted
+as similar: both ids are split on <code>-</code>, stop tokens (<code>the</code>, <code>a</code>, <code>an</code>,
+<code>and</code>, <code>of</code>, <code>to</code>, <code>in</code>) are dropped, and they are similar when they share
+at least 2 tokens and the shared tokens are at least half of the shorter
+id’s tokens. <code>IN LORE</code> then shows the best match as
+<code>&#x3C;namespace>/&#x3C;id>?   (similar id)</code>; <code>--json</code> carries every match, best
+first and up to 3, as <code>similar: ["&#x3C;namespace>/&#x3C;id>", ...]</code>. It is
+informational only — naming a memory with a similar id still promotes it.</p>
+<p>Selection matches <code>install-rules</code>, worktrees included: a linked worktree
+resolves to its main checkout’s memory, so the two are one visit.
+<code>--namespace</code> overrides the target namespace (the first non-<code>shared</code> one the
+checkout’s <code>repos:</code> entry lists); <code>--memory-dir</code> overrides the memory lookup
+for one checkout, so it needs <code>--here</code>.</p>
+<p><strong>Promoting.</strong> Names need <code>--here</code>: a name means something only inside one
+memory directory. A name matches a memory’s <code>name:</code> field or its file’s
+basename. A name that matches nothing, matches more than one file, or
+matches a file that cannot be read, and two names that would promote to the
+same topic id, fail the run before anything is written. <code>--yes</code> or
+<code>--prune</code> without names fails too:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Error: name the memories to promote; run without --yes to list them</span></span></code></pre></div>
+<p>A named memory whose id is already a topic in any namespace is refused as
+<code>already in lore as &#x3C;namespace>/&#x3C;id></code>, never overwritten or copied; a name
+that is not a valid flat topic id is refused as <code>invalid id</code>. Refusals do not
+stop the other names, and the run exits non-zero only when every name was
+refused.</p>
+<p>A named run is a dry run unless <code>--yes</code> is given. Standing at a terminal
+with no <code>--yes</code>, it asks; an empty answer or “y”/“yes” writes, anything else
+does not. Piped stdin writes nothing, and a run that cannot write does not
+sync the vault’s remote either. What is promoted lands in one attributed
+vault commit, as a Skeleton topic whose summary is the memory’s description
+and whose body is the memory’s body plus a line naming the file it came
+from. With <code>--json</code> the report carries <code>promoted</code>, <code>refused</code> (as
+<code>{name, reason, existing}</code>), and the commit once written.</p>
+<p>Memory files are left in place unless <code>--prune</code> is also passed: opt-in and
+only meaningful with a write, it deletes — once the commit succeeds — every
+memory file that commit promoted and that file’s line in <code>MEMORY.md</code>,
+leaving every other memory file and index line untouched. Without a write
+(a dry run, or a declined or piped prompt), <code>--prune</code> deletes nothing and
+the report lists what it would remove; a failed commit prunes nothing
+either.</p>
+<p><code>agent import-memory</code>, the command’s name in 0.6.0, still runs for one
+release: it prints <code>import-memory is now promote-memory</code> and then behaves
+exactly as <code>promote-memory</code>.</p>
+<p><code>skram-vault doctor</code> prints no memory line: whether anything is worth
+promoting is an editorial call, and <code>promote-memory --here</code> is how you make
+it, not something doctor nags about.</p>
+<h2 id="with-matt-pococks-skills">With Matt Pocock’s skills</h2>
+<p><a href="https://github.com/mattpocock/skills">mattpocock/skills</a> read
+<code>docs/agents/issue-tracker.md</code> to learn where “the issue tracker” is, and
+<code>install-rules</code> writes that file. With it in place <code>/to-spec</code> publishes a spec
+to the vault, <code>/to-tickets</code> publishes tickets with their blockers, and
+<code>/implement</code> takes one from the frontier, claims it, and closes it with a
+resolution. Nothing is added to the skills and nothing is committed to the
+repo. If <code>/setup-matt-pocock-skills</code> asks which issue tracker you use, the
+vault is a custom one: <code>install-rules</code> supplies the document that setup would
+otherwise write, so run <code>install-rules</code> after it.</p></div>  </article> </div> <div hidden data-skram-copy-defaults data-copied="Copied" data-failed="Copy failed"></div> <script type="module">async function s(e){try{return await navigator.clipboard.writeText(e),!0}catch{return!1}}document.addEventListener("click",async e=>{const t=e.target?.closest("button[data-skram-copy]");if(!t)return;const o=t.closest(".skram-code"),c=o?.querySelector("pre"),a=o?.querySelector(".skram-copy-status");if(!c||!a)return;const r=await s(c.innerText.replace(/\n$/,"")),n=document.querySelector("[data-skram-copy-defaults]");a.textContent=r?t.dataset.copied??n?.dataset.copied??"Copied":t.dataset.failed??n?.dataset.failed??"Copy failed",window.setTimeout(()=>{a.textContent=""},2e3)});</script>   </main> <footer>Skram Studios</footer> </body></html>

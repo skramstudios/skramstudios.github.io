@@ -1,0 +1,290 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-rxt23v6u> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Skram Studios makes skram and its companions."><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20width%3D%22100%22%20height%3D%22100%22%20role%3D%22img%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20fill%3D%22%23334155%22%20d%3D%22M50%2012%20L86%2042%20a5%205%200%200%201%202%204%20V80%20a8%208%200%200%201-8%208%20H20%20a8%208%200%200%201-8-8%20V46%20a5%205%200%200%201%202-4%20Z%20M50%2048%20C44%2040%2032%2042%2032%2052%20C32%2061%2042%2066%2050%2074%20C58%2066%2068%2061%2068%2052%20C68%2042%2056%2040%2050%2048%20Z%22%2F%3E%3C%2Fsvg%3E"><meta name="build-sha" content="dev"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;family=JetBrains%20Mono:wght@400;700&amp;display=swap" rel="stylesheet"><title>Vault shape · skram-vault | Skram Studios</title><style>
+:root {
+  --color-primary: #334155;
+  --color-secondary: #64748B;
+  --color-accent: #475569;
+  --color-background: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-border: #E2E8F0;
+  --color-text: #0F172A;
+  --color-muted: #64748B;
+  --color-success: #16A34A;
+  --color-warning: #F59E0B;
+  --color-error: #DC2626;
+  --color-checked-text: #ffffff;
+  
+  --color-success-bg: color-mix(in srgb, #16A34A 12%, #F8FAFC);
+  --color-success-border: color-mix(in srgb, #16A34A 30%, #F8FAFC);
+  --color-warning-bg: color-mix(in srgb, #F59E0B 14%, #F8FAFC);
+  --color-warning-border: color-mix(in srgb, #F59E0B 30%, #F8FAFC);
+  --color-error-bg: color-mix(in srgb, #DC2626 12%, #F8FAFC);
+  --color-error-border: color-mix(in srgb, #DC2626 30%, #F8FAFC);
+  
+  --color-surface-raised: color-mix(in srgb, #FFFFFF 96%, #0F172A);
+  
+  --color-card-background: #FFFFFF;
+  --color-info: #64748B;
+  --color-info-bg: color-mix(in srgb, #64748B 12%, #F8FAFC);
+  --color-info-border: color-mix(in srgb, #64748B 30%, #F8FAFC);
+  --color-muted-bg: color-mix(in srgb, #64748B 12%, #F8FAFC);
+  --color-muted-border: color-mix(in srgb, #64748B 30%, #F8FAFC);
+  --color-accent-muted: color-mix(in srgb, #475569 60%, #F8FAFC);
+  --color-accent-bright: color-mix(in srgb, #475569 85%, white);
+  --color-warm: color-mix(in srgb, #475569 70%, #E7A03C);
+  --color-cool: color-mix(in srgb, #475569 70%, #3C7CE7);
+  --font-numeric: 'Manrope', system-ui, sans-serif;
+  --border-radius: 16px;
+  --card-radius: 20px;
+  --button-radius: 8px;
+  --max-width: 1280px;
+  --color-bg-tint: color-mix(in srgb, #334155 4%, #F8FAFC);
+  --color-bg-deep: #0B0B1F;
+  --color-primary-soft: color-mix(in srgb, #334155 8%, #F8FAFC);
+  --color-line: #E2E8F0;
+  --color-line-soft: color-mix(in srgb, #E2E8F0 50%, transparent);
+  --shadow: 0 1px 3px color-mix(in srgb, #334155 14%, transparent),
+            0 1px 2px color-mix(in srgb, #334155 10%, transparent);
+  --shadow-lg: 0 8px 24px color-mix(in srgb, #334155 18%, transparent);
+}
+html {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-weight: 600;
+}
+code, pre {
+  font-family: 'JetBrains Mono', monospace;
+}
+</style><link rel="stylesheet" href="/_astro/BaseLayout.CQUqlof3.css"><link rel="stylesheet" href="/_astro/DocsPage.PZrv6dPE.css"></head> <body data-astro-cid-rxt23v6u> <header> <a href="/">Skram Studios</a>  · <a href="/skram">skram</a> · <a href="/vault">skram-vault</a> · <a href="/tunnel">skram-tunnel</a> · <a href="/chat">skram-chat</a>
+· <a href="/changelog">Changelog</a> </header> <main data-astro-cid-rxt23v6u>  <div class="skram-sidebar-layout" data-astro-cid-u676xv4f> <aside class="skram-sidebar-layout-nav" aria-label="skram-vault navigation" data-astro-cid-u676xv4f>  <a class="docs-nav-home" href="/vault">skram-vault</a> <div class="skram-search"> <pagefind-config instance="docs-vault" bundle-path="/pagefind/"></pagefind-config> <script type="module" src="/_astro/PagefindConfig.astro_astro_type_script_index_0_lang.CaARqD8S.js"></script> <pagefind-searchbox placeholder="Search skram-vault…" instance="docs-vault" class="skram-search-box"></pagefind-searchbox> </div> <ul class="skram-sidebar-list" data-astro-cid-cl3i2tig> <li data-astro-cid-cl3i2tig> <a href="/vault" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Overview </a>  </li><li data-astro-cid-cl3i2tig> <a href="/vault/agent-setup" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Agent setup </a>  </li><li data-astro-cid-cl3i2tig> <a href="/vault/mcp" class="skram-sidebar-link" data-astro-cid-cl3i2tig> MCP </a>  </li><li data-astro-cid-cl3i2tig> <a href="/vault/secrets" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Secrets </a>  </li><li data-astro-cid-cl3i2tig> <a href="/vault/troubleshooting" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Troubleshooting </a>  </li><li data-astro-cid-cl3i2tig> <a href="/vault/vault-shape" class="skram-sidebar-link current" aria-current="page" data-astro-cid-cl3i2tig> Vault shape </a>  </li> </ul>  </aside> <article class="skram-sidebar-layout-main" data-pagefind-body data-astro-cid-u676xv4f>    <nav class="skram-breadcrumb" aria-label="Breadcrumb" data-astro-cid-7urytebm> <ol data-astro-cid-7urytebm> <li data-astro-cid-7urytebm><a href="/vault" data-astro-cid-7urytebm>skram-vault</a></li> <li data-astro-cid-7urytebm> <span aria-current="page" data-astro-cid-7urytebm>Vault shape</span> </li> </ol> </nav> <div class="docs-body"><h1 id="the-shape-of-a-vault">The shape of a vault</h1>
+<p>A vault is an ordinary git repository of markdown files. <code>skram-vault</code> is the
+only thing that should write to it: every write goes through one commit, keeps
+the generated indexes current, and is attributed to whoever made it (you, or
+the agent that was driving). Reading it needs nothing: it is files.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>my-vault/                          a git repo (give it a private remote to share it between machines)</span></span>
+<span class="line"><span>  vault.md                         generated: every namespace, with topic/spec/ticket counts</span></span>
+<span class="line"><span>  lore.md                          generated: every lore topic in every namespace</span></span>
+<span class="line"><span>  shared/                          a namespace every checkout can read</span></span>
+<span class="line"><span>    lore.md                        generated: this namespace's topics</span></span>
+<span class="line"><span>    some-topic.md                  a lore topic</span></span>
+<span class="line"><span>  my-app/                          one namespace per project, product, or area</span></span>
+<span class="line"><span>    lore.md</span></span>
+<span class="line"><span>    .vault-ids.json                the next S-&#x3C;n> and T-&#x3C;n> here; committed with the write that used it, so two machines never hand out the same id</span></span>
+<span class="line"><span>    decisions.md                   the decision log (`lore decide` appends to it)</span></span>
+<span class="line"><span>    webhook-retries.md             a lore topic</span></span>
+<span class="line"><span>    specs/</span></span>
+<span class="line"><span>      specs.md                     generated index</span></span>
+<span class="line"><span>      S-0001-checkout-rewrite.md</span></span>
+<span class="line"><span>    tickets/</span></span>
+<span class="line"><span>      tickets.md                   generated index</span></span>
+<span class="line"><span>      T-0001-move-cart-totals-server-side.md</span></span></code></pre></div>
+<p>Files whose first line is <code>&#x3C;!-- generated by skram … --></code> are rewritten by every
+write. Edit frontmatter and bodies, never an index. A markdown file at the
+vault root that is not one of the generated indexes is a lint problem
+(<code>stray-file</code>), so a README for the vault’s own GitHub page goes in
+<code>.github/README.md</code>.</p>
+<h2 id="namespaces">Namespaces</h2>
+<p>A namespace is a directory. It holds what is true of one project or area,
+whichever repos that spans: a backend and a frontend repo can share one
+namespace, and so one backlog. <code>shared</code> is always in scope everywhere.</p>
+<p>Which namespaces apply inside which checkout is not stored in the vault. It is
+the <code>repos:</code> block of <code>~/.config/skram/config.yaml</code> on each machine
+(README §3), matched by the checkout’s git remote, so the same vault serves
+different machines with different directory layouts.</p>
+<p>A namespace can read from others:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">vault</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  path</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/vault</span></span>
+<span class="line"><span style="color:#85E89D">  namespaces</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    my-app</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">      uses</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">platform</span><span style="color:#E1E4E8">]     </span><span style="color:#6A737D"># reads, search, and indexes in my-app also cover platform; writes never do</span></span></code></pre></div>
+<h2 id="the-vault-block">The <code>vault:</code> block</h2>
+<p>Everything <code>skram-vault</code> reads for itself is under <code>vault:</code> in
+<code>~/.config/skram/config.yaml</code>, beside the <code>repos:</code> block that says which
+namespaces apply in which checkout (README §3). Only <code>path</code> is required.
+Where a key has a default it is the value shown, so omitting the key behaves
+the same way; the keys that have no default say what happens when they are
+left out.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">vault</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  path</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/vault</span><span style="color:#6A737D">                  # required; the vault's git repo (~ expanded, then must be absolute)</span></span>
+<span class="line"><span style="color:#85E89D">  namespaces</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    my-app</span><span style="color:#E1E4E8">:                      </span><span style="color:#6A737D"># one entry per namespace you want to configure</span></span>
+<span class="line"><span style="color:#85E89D">      uses</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">platform</span><span style="color:#E1E4E8">]           </span><span style="color:#6A737D"># namespaces this one also reads from</span></span>
+<span class="line"><span style="color:#85E89D">  lore</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    statuses</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">Confirmed</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">Explored</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">In-progress</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">Skeleton</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">Parked</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#85E89D">    template</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/vault/topic.md.tmpl</span><span style="color:#6A737D">   # unset: the built-in new-topic template</span></span>
+<span class="line"><span style="color:#85E89D">    decisions</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">decisions</span><span style="color:#6A737D">         # the topic id `lore decide` appends to</span></span>
+<span class="line"><span style="color:#85E89D">    index_name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">lore.md</span><span style="color:#6A737D">          # the generated per-namespace index (vault.md is reserved)</span></span>
+<span class="line"><span style="color:#85E89D">  specs</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    statuses</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">draft</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">ready</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">implemented</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">superseded</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#85E89D">  tickets</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    statuses</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">needs-triage</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">needs-info</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">ready-for-agent</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">ready-for-human</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">in-progress</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">done</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">wontfix</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#85E89D">  sync</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    remote</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">origin</span><span style="color:#6A737D">               # the vault's git remote</span></span>
+<span class="line"><span style="color:#85E89D">    branch</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">main</span><span style="color:#6A737D">                 # unset: whatever branch the vault is on</span></span>
+<span class="line"><span style="color:#85E89D">    read_window</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">60s</span><span style="color:#6A737D">             # a read pulls first when the last pull is older (0: every read; default 60s)</span></span></code></pre></div>
+<p><code>specs:</code> and <code>tickets:</code> turn those kinds on by being present at all: <code>specs: {}</code> is enough, and without the key there are no <code>spec</code> verbs, no <code>spec_*</code>
+tools, and no spec resources. <code>lore</code> is always on.</p>
+<h2 id="lore-topics">Lore topics</h2>
+<p>What you learned the hard way and the code does not say: why the retry count
+is three, what breaks when the proxy header is missing, which of two fixes
+was tried and abandoned.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#E1E4E8">---</span></span>
+<span class="line"><span style="color:#85E89D">title</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Webhook retries</span></span>
+<span class="line"><span style="color:#85E89D">summary</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">The gateway retries three times, then drops silently.</span></span>
+<span class="line"><span style="color:#85E89D">status</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Confirmed</span></span>
+<span class="line"><span style="color:#85E89D">related</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">gateway-timeouts</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#85E89D">updated</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">2026-01-01</span></span>
+<span class="line"><span style="color:#E1E4E8">---</span></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">## Overview</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">## Findings</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">## Open Questions</span></span></code></pre></div>
+<ul>
+<li>The file name is the topic id (<code>webhook-retries</code>). <code>related</code> holds other
+topic ids.</li>
+<li><code>status</code> is one of <code>Confirmed</code>, <code>Explored</code>, <code>In-progress</code>, <code>Skeleton</code>,
+<code>Parked</code> (override with <code>vault.lore.statuses</code>).</li>
+<li><code>summary</code> is what search results and the indexes show; an agent decides
+whether to open the topic from it, so write it as the finding, not the
+subject.</li>
+<li>Keys the vault does not know pass through untouched.</li>
+<li><code>skram-vault lore write my-app webhook-retries --section "Findings" &#x3C; body.md</code>
+replaces one section and leaves the rest; without <code>--section</code> it writes the
+whole body. A topic that does not exist is created from the template above.</li>
+<li><code>skram-vault lore decide my-app "Use server-side totals"</code> appends a dated
+entry with its rationale to <code>my-app/decisions.md</code>.</li>
+</ul>
+<h2 id="specs">Specs</h2>
+<p>What you decided to build. Ids are <code>S-&#x3C;n></code>, allocated per namespace; the file
+is <code>specs/S-0001-&#x3C;slug>.md</code>.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#E1E4E8">---</span></span>
+<span class="line"><span style="color:#85E89D">id</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">S-1</span></span>
+<span class="line"><span style="color:#85E89D">title</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Checkout rewrite</span></span>
+<span class="line"><span style="color:#85E89D">summary</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Move cart totals server-side so the three clients stop disagreeing.</span></span>
+<span class="line"><span style="color:#85E89D">status</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">draft</span><span style="color:#6A737D">            # draft | ready | implemented | superseded</span></span>
+<span class="line"><span style="color:#85E89D">superseded_by</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">updated</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">2026-01-01</span></span>
+<span class="line"><span style="color:#E1E4E8">---</span></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">## Problem statement</span></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">## Solution</span></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">## User stories</span></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">## Implementation decisions</span></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">## Testing decisions</span></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">## Out of scope</span></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">## Further notes</span></span></code></pre></div>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> spec</span><span style="color:#9ECBFF"> new</span><span style="color:#9ECBFF"> my-app</span><span style="color:#9ECBFF"> "Checkout rewrite"</span><span style="color:#6A737D">      # create one; prints the id it allocated</span></span>
+<span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> spec</span><span style="color:#9ECBFF"> list</span><span style="color:#9ECBFF"> my-app</span><span style="color:#6A737D">                        # every spec here, with its status</span></span>
+<span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> spec</span><span style="color:#9ECBFF"> show</span><span style="color:#9ECBFF"> my-app</span><span style="color:#9ECBFF"> S-1</span><span style="color:#6A737D">                    # the file, plus its recent history</span></span>
+<span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> spec</span><span style="color:#9ECBFF"> set</span><span style="color:#9ECBFF"> my-app</span><span style="color:#9ECBFF"> S-1</span><span style="color:#79B8FF"> --status</span><span style="color:#9ECBFF"> ready</span><span style="color:#6A737D">      # move it along the statuses above</span></span>
+<span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> spec</span><span style="color:#9ECBFF"> set</span><span style="color:#9ECBFF"> my-app</span><span style="color:#9ECBFF"> S-1</span><span style="color:#79B8FF"> --title</span><span style="color:#9ECBFF"> "Checkout v2"</span><span style="color:#79B8FF"> --summary</span><span style="color:#9ECBFF"> "one line"</span></span></code></pre></div>
+<p>Retitling a spec or a ticket changes its frontmatter and index line, never its
+file name: the id is the reference.</p>
+<h2 id="tickets">Tickets</h2>
+<p>What is left to do. Ids are <code>T-&#x3C;n></code> per namespace; the file is
+<code>tickets/T-0001-&#x3C;slug>.md</code>. Refer to another namespace’s ticket as
+<code>platform/T-4</code>.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#E1E4E8">---</span></span>
+<span class="line"><span style="color:#85E89D">id</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">T-1</span></span>
+<span class="line"><span style="color:#85E89D">title</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Move cart totals server-side</span></span>
+<span class="line"><span style="color:#85E89D">summary</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">""</span></span>
+<span class="line"><span style="color:#85E89D">status</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">ready-for-agent</span></span>
+<span class="line"><span style="color:#85E89D">category</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">enhancement</span><span style="color:#6A737D">    # bug | enhancement</span></span>
+<span class="line"><span style="color:#85E89D">spec</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">S-1</span></span>
+<span class="line"><span style="color:#85E89D">blocked_by</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">T-3</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#85E89D">assignee</span><span style="color:#E1E4E8">:                </span><span style="color:#6A737D"># set by --claim to whoever claimed it</span></span>
+<span class="line"><span style="color:#85E89D">resolution</span><span style="color:#E1E4E8">:              </span><span style="color:#6A737D"># one line, set by close</span></span>
+<span class="line"><span style="color:#85E89D">closed</span><span style="color:#E1E4E8">:                  </span><span style="color:#6A737D"># set iff status is done or wontfix</span></span>
+<span class="line"><span style="color:#85E89D">updated</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">2026-01-01</span></span>
+<span class="line"><span style="color:#E1E4E8">---</span></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">## What to build</span></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">## Acceptance criteria</span></span>
+<span class="line"><span style="color:#FFAB70">-</span><span style="color:#E1E4E8"> [ ]</span></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">## Notes</span></span></code></pre></div>
+<p>Statuses, in order: <code>needs-triage</code>, <code>needs-info</code>, <code>ready-for-agent</code>,
+<code>ready-for-human</code>, <code>in-progress</code>, <code>done</code>, <code>wontfix</code>. A ticket is open unless
+it is <code>done</code> or <code>wontfix</code>.</p>
+<p><code>ticket list &#x3C;namespace></code> defaults to open tickets only; <code>--closed</code> widens
+that to every status, and an explicit <code>--status done</code> reaches a closed one on
+its own. <code>ticket_list</code>’s MCP equivalent is <code>include_closed</code>.</p>
+<p><strong>The frontier</strong> is the list of tickets that can be started now: open,
+unclaimed, and every blocker closed. It is the one query an agent needs at the
+start of a session:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> ticket</span><span style="color:#9ECBFF"> list</span><span style="color:#9ECBFF"> my-app</span><span style="color:#79B8FF"> --frontier</span><span style="color:#6A737D">            # this namespace</span></span>
+<span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> ticket</span><span style="color:#9ECBFF"> list</span><span style="color:#9ECBFF"> my-app</span><span style="color:#79B8FF"> --frontier</span><span style="color:#79B8FF"> --spec</span><span style="color:#9ECBFF"> S-3</span><span style="color:#6A737D"> # one spec's own frontier</span></span>
+<span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> ticket</span><span style="color:#9ECBFF"> list</span><span style="color:#79B8FF"> --all</span><span style="color:#79B8FF"> --frontier</span><span style="color:#6A737D">             # every namespace</span></span>
+<span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> ticket</span><span style="color:#9ECBFF"> list</span><span style="color:#9ECBFF"> my-app</span><span style="color:#79B8FF"> --closed</span><span style="color:#6A737D">              # every status, not just open</span></span>
+<span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> ticket</span><span style="color:#9ECBFF"> show</span><span style="color:#9ECBFF"> my-app</span><span style="color:#9ECBFF"> T-1</span><span style="color:#6A737D">                   # the file, plus its recent history</span></span>
+<span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> ticket</span><span style="color:#9ECBFF"> set</span><span style="color:#9ECBFF"> my-app</span><span style="color:#9ECBFF"> T-1</span><span style="color:#79B8FF"> --claim</span><span style="color:#6A737D">            # first write of the session</span></span>
+<span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> ticket</span><span style="color:#9ECBFF"> set</span><span style="color:#9ECBFF"> my-app</span><span style="color:#9ECBFF"> T-1</span><span style="color:#79B8FF"> --spec</span><span style="color:#9ECBFF"> S-2</span><span style="color:#6A737D">         # the spec it serves; --spec "" clears it</span></span>
+<span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> ticket</span><span style="color:#9ECBFF"> set</span><span style="color:#9ECBFF"> my-app</span><span style="color:#9ECBFF"> T-1</span><span style="color:#79B8FF"> --title</span><span style="color:#9ECBFF"> "Server-side totals"</span><span style="color:#79B8FF"> --summary</span><span style="color:#9ECBFF"> "one line"</span></span>
+<span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> ticket</span><span style="color:#9ECBFF"> close</span><span style="color:#9ECBFF"> my-app</span><span style="color:#9ECBFF"> T-1</span><span style="color:#79B8FF"> --resolution</span><span style="color:#9ECBFF"> "totals computed in /cart, clients read them"</span></span></code></pre></div>
+<p><strong>A linked set</strong> is created in one commit with <code>ticket new --batch</code>, from a
+YAML manifest (a file, or <code>-</code> for stdin; JSON is valid YAML). Each entry has a
+<code>key</code> and <code>title</code> and may add <code>status</code>, <code>category</code>, <code>spec</code>, <code>summary</code>,
+<code>blocked_by</code>, and a <code>body</code> or a <code>body_file</code> (relative to the manifest). A
+top-level <code>spec:</code> is the default for entries without one. <code>{key}</code> in a title,
+summary, body, or <code>blocked_by</code> becomes that ticket’s id, and a bare key in
+<code>blocked_by</code> links to it; other <code>{...}</code> text is left alone. Quote <code>"{key}"</code> in
+YAML. Any error (an unknown key, a <code>blocked_by</code> naming a ticket that does not
+exist, a cycle, a bad field) writes
+nothing and names the entry.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">spec</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">S-3</span></span>
+<span class="line"><span style="color:#85E89D">tickets</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">  - </span><span style="color:#85E89D">key</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">api</span></span>
+<span class="line"><span style="color:#85E89D">    title</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Cart totals endpoint</span></span>
+<span class="line"><span style="color:#E1E4E8">  - </span><span style="color:#85E89D">key</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">ui</span></span>
+<span class="line"><span style="color:#85E89D">    title</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Show server totals</span></span>
+<span class="line"><span style="color:#85E89D">    blocked_by</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">api</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#85E89D">    body</span><span style="color:#E1E4E8">: </span><span style="color:#F97583">|</span></span>
+<span class="line"><span style="color:#9ECBFF">      Reads the totals from {api}.</span></span></code></pre></div>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> ticket</span><span style="color:#9ECBFF"> new</span><span style="color:#9ECBFF"> my-app</span><span style="color:#79B8FF"> --batch</span><span style="color:#9ECBFF"> plan.yaml</span><span style="color:#6A737D">   # prints: api → T-5, ui → T-6</span></span>
+<span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> ticket</span><span style="color:#9ECBFF"> new</span><span style="color:#9ECBFF"> my-app</span><span style="color:#79B8FF"> --batch</span><span style="color:#9ECBFF"> -</span><span style="color:#79B8FF"> --json</span><span style="color:#F97583"> &#x3C;</span><span style="color:#9ECBFF"> plan.yaml</span></span></code></pre></div>
+<p>The MCP <code>ticket_new</code> takes the same entries as a <code>tickets</code> list (inline <code>body</code>
+only) and returns the same key-to-id map.</p>
+<h2 id="history-sync-and-sharing">History, sync, and sharing</h2>
+<ul>
+<li>Every write is one commit whose author is the detected actor, so <code>git log</code>
+in the vault is the audit trail and <code>git revert</code> is the undo. The actor is
+<code>$SKRAM_ACTOR</code> when you set it, otherwise <code>claude-code</code> or <code>cursor</code> when the
+write came from one of those, otherwise <code>$USER</code> — so a commit says which
+agent, or which person, made it.</li>
+<li>A write (of lore, a spec, or a ticket) syncs the remote around itself: it
+pulls the remote current before it allocates an id or commits, and pushes the
+commit after — so two machines writing to one shared vault never hand out the
+same <code>T-&#x3C;n></code> or <code>S-&#x3C;n></code>. The sync is best-effort: if the remote is unreachable
+it warns and still commits locally (an offline write beats no write), and the
+next write or <code>skram-vault sync</code> reconciles it. Pass <code>--no-sync</code> (or set
+<code>SKRAM_VAULT_SYNC=0</code>) to turn it off for the offline or airgapped case.</li>
+<li>A read (<code>lore index</code>, <code>lore search</code>, <code>lore read</code>, <code>spec list</code>, <code>spec show</code>,
+<code>ticket list</code>, <code>ticket show</code>, <code>index</code>, <code>search</code>, and the matching MCP tools and
+resources) pulls first too, but only when the last successful pull is older
+than <code>vault.sync.read_window</code> (a Go duration, default <code>60s</code>; <code>0</code> pulls on every
+read), so a ticket another machine pushed shows up without a manual <code>sync</code>
+and a burst of reads costs one pull. The pull gives up after 10 seconds. If
+the remote is unreachable, or the tree has uncommitted hand edits, the read
+still answers from the local copy and prints one line on stderr naming how old
+that copy is (<code>skram-vault: read from local copy, last pulled 3h12m ago (pull failed: …)</code>). A failed pull is not retried inside the window: later reads
+there skip the network and print the same warning with the age of the last
+successful pull. A <code>show</code> or <code>read</code> that does not find the id or topic asked
+for pulls once, whatever the window, and looks again before it says unknown.
+<code>--no-sync</code> and <code>SKRAM_VAULT_SYNC=0</code> turn read syncing off too, and a read
+then never touches the network.</li>
+<li><code>skram-vault sync</code> is <code>git pull --rebase</code> then <code>git push</code>, the explicit form
+of what a write does around itself. It commits stale generated indexes itself
+and stops if a topic, spec, or ticket has uncommitted hand edits. A
+<code>.vault-ids.json</code> conflict — two machines that each allocated an id before
+syncing — it resolves to the higher counter rather than asking for a hand
+merge, and <code>skram-vault lint</code> reports a <code>duplicate-id</code> if two files ever share
+one id.</li>
+<li>To share a vault between your machines, give it a private remote and clone
+it on each; point each machine’s <code>vault.path</code> at its clone. To share one
+with a team, do the same with a repo the team can push to.</li>
+<li><code>skram-vault lint</code> checks every topic, spec, ticket, and index;
+<code>skram-vault regen</code> rewrites the indexes after hand edits.
+<code>skram-vault lore lint</code> and <code>skram-vault lore regen</code> do the same for lore
+alone, and <code>skram-vault lore index</code> and <code>skram-vault lore sync</code> are the
+same commands as <code>skram-vault index</code> and <code>skram-vault sync</code>.</li>
+</ul></div>  </article> </div> <div hidden data-skram-copy-defaults data-copied="Copied" data-failed="Copy failed"></div> <script type="module">async function s(e){try{return await navigator.clipboard.writeText(e),!0}catch{return!1}}document.addEventListener("click",async e=>{const t=e.target?.closest("button[data-skram-copy]");if(!t)return;const o=t.closest(".skram-code"),c=o?.querySelector("pre"),a=o?.querySelector(".skram-copy-status");if(!c||!a)return;const r=await s(c.innerText.replace(/\n$/,"")),n=document.querySelector("[data-skram-copy-defaults]");a.textContent=r?t.dataset.copied??n?.dataset.copied??"Copied":t.dataset.failed??n?.dataset.failed??"Copy failed",window.setTimeout(()=>{a.textContent=""},2e3)});</script>   </main> <footer>Skram Studios</footer> </body></html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-rxt23v6u> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Skram Studios makes skram and its companions."><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20width%3D%22100%22%20height%3D%22100%22%20role%3D%22img%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20fill%3D%22%23334155%22%20d%3D%22M50%2012%20L86%2042%20a5%205%200%200%201%202%204%20V80%20a8%208%200%200%201-8%208%20H20%20a8%208%200%200%201-8-8%20V46%20a5%205%200%200%201%202-4%20Z%20M50%2048%20C44%2040%2032%2042%2032%2052%20C32%2061%2042%2066%2050%2074%20C58%2066%2068%2061%2068%2052%20C68%2042%2056%2040%2050%2048%20Z%22%2F%3E%3C%2Fsvg%3E"><meta name="build-sha" content="dev"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;family=JetBrains%20Mono:wght@400;700&amp;display=swap" rel="stylesheet"><title>Agent setup · skram-vault | Skram Studios</title><style>
+:root {
+  --color-primary: #334155;
+  --color-secondary: #64748B;
+  --color-accent: #475569;
+  --color-background: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-border: #E2E8F0;
+  --color-text: #0F172A;
+  --color-muted: #64748B;
+  --color-success: #16A34A;
+  --color-warning: #F59E0B;
+  --color-error: #DC2626;
+  --color-checked-text: #ffffff;
+  
+  --color-success-bg: color-mix(in srgb, #16A34A 12%, #F8FAFC);
+  --color-success-border: color-mix(in srgb, #16A34A 30%, #F8FAFC);
+  --color-warning-bg: color-mix(in srgb, #F59E0B 14%, #F8FAFC);
+  --color-warning-border: color-mix(in srgb, #F59E0B 30%, #F8FAFC);
+  --color-error-bg: color-mix(in srgb, #DC2626 12%, #F8FAFC);
+  --color-error-border: color-mix(in srgb, #DC2626 30%, #F8FAFC);
+  
+  --color-surface-raised: color-mix(in srgb, #FFFFFF 96%, #0F172A);
+  
+  --color-card-background: #FFFFFF;
+  --color-info: #64748B;
+  --color-info-bg: color-mix(in srgb, #64748B 12%, #F8FAFC);
+  --color-info-border: color-mix(in srgb, #64748B 30%, #F8FAFC);
+  --color-muted-bg: color-mix(in srgb, #64748B 12%, #F8FAFC);
+  --color-muted-border: color-mix(in srgb, #64748B 30%, #F8FAFC);
+  --color-accent-muted: color-mix(in srgb, #475569 60%, #F8FAFC);
+  --color-accent-bright: color-mix(in srgb, #475569 85%, white);
+  --color-warm: color-mix(in srgb, #475569 70%, #E7A03C);
+  --color-cool: color-mix(in srgb, #475569 70%, #3C7CE7);
+  --font-numeric: 'Manrope', system-ui, sans-serif;
+  --border-radius: 16px;
+  --card-radius: 20px;
+  --button-radius: 8px;
+  --max-width: 1280px;
+  --color-bg-tint: color-mix(in srgb, #334155 4%, #F8FAFC);
+  --color-bg-deep: #0B0B1F;
+  --color-primary-soft: color-mix(in srgb, #334155 8%, #F8FAFC);
+  --color-line: #E2E8F0;
+  --color-line-soft: color-mix(in srgb, #E2E8F0 50%, transparent);
+  --shadow: 0 1px 3px color-mix(in srgb, #334155 14%, transparent),
+            0 1px 2px color-mix(in srgb, #334155 10%, transparent);
+  --shadow-lg: 0 8px 24px color-mix(in srgb, #334155 18%, transparent);
+}
+html {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-weight: 600;
+}
+code, pre {
+  font-family: 'JetBrains Mono', monospace;
+}
+</style><link rel="stylesheet" href="/_astro/BaseLayout.CQUqlof3.css"><link rel="stylesheet" href="/_astro/DocsPage.PZrv6dPE.css"></head> <body data-astro-cid-rxt23v6u> <header> <a href="/">Skram Studios</a>  · <a href="/skram">skram</a> · <a href="/vault">skram-vault</a> · <a href="/tunnel">skram-tunnel</a> · <a href="/chat">skram-chat</a>
+· <a href="/changelog">Changelog</a> </header> <main data-astro-cid-rxt23v6u>  <div class="skram-sidebar-layout" data-astro-cid-u676xv4f> <aside class="skram-sidebar-layout-nav" aria-label="skram-vault navigation" data-astro-cid-u676xv4f>  <a class="docs-nav-home" href="/vault">skram-vault</a> <div class="skram-search"> <pagefind-config instance="docs-vault" bundle-path="/pagefind/"></pagefind-config> <script type="module" src="/_astro/PagefindConfig.astro_astro_type_script_index_0_lang.CaARqD8S.js"></script> <pagefind-searchbox placeholder="Search skram-vault…" instance="docs-vault" class="skram-search-box"></pagefind-searchbox> </div> <ul class="skram-sidebar-list" data-astro-cid-cl3i2tig> <li data-astro-cid-cl3i2tig> <a href="/vault" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Overview </a>  </li><li data-astro-cid-cl3i2tig> <a href="/vault/agent-setup" class="skram-sidebar-link current" aria-current="page" data-astro-cid-cl3i2tig> Agent setup </a>  </li><li data-astro-cid-cl3i2tig> <a href="/vault/mcp" class="skram-sidebar-link" data-astro-cid-cl3i2tig> MCP </a>  </li><li data-astro-cid-cl3i2tig> <a href="/vault/secrets" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Secrets </a>  </li><li data-astro-cid-cl3i2tig> <a href="/vault/troubleshooting" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Troubleshooting </a>  </li><li data-astro-cid-cl3i2tig> <a href="/vault/vault-shape" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Vault shape </a>  </li> </ul>  </aside> <article class="skram-sidebar-layout-main" data-pagefind-body data-astro-cid-u676xv4f>    <nav class="skram-breadcrumb" aria-label="Breadcrumb" data-astro-cid-7urytebm> <ol data-astro-cid-7urytebm> <li data-astro-cid-7urytebm><a href="/vault" data-astro-cid-7urytebm>skram-vault</a></li> <li data-astro-cid-7urytebm> <span aria-current="page" data-astro-cid-7urytebm>Agent setup</span> </li> </ol> </nav> <div class="docs-body"><h1 id="let-an-agent-set-it-up">Let an agent set it up</h1>
+<p>Paste the prompt below into Claude Code (or another coding agent with a shell)
+from inside the repository you want the vault to cover. It installs
+<code>skram-vault</code>, creates or adopts a vault, binds this checkout to a namespace,
+registers the MCP server, writes the machine-local agent files, and verifies
+the result. It asks before anything is written and commits nothing to your
+repository.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Set up skram-vault for this repository. Work through the steps in order, show</span></span>
+<span class="line"><span>me each command's output, and stop and ask me if a step fails or surprises you.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Reference: https://github.com/skramstudios/skram-vault (README.md, docs/mcp.md,</span></span>
+<span class="line"><span>docs/vault-shape.md). Read the README first.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>1. Ask me three things before doing anything:</span></span>
+<span class="line"><span>   a. Where the vault should live (default ~/vault), and whether that is an</span></span>
+<span class="line"><span>      existing vault or git repo I want to adopt.</span></span>
+<span class="line"><span>   b. The namespace for this repository (default: the repository's name).</span></span>
+<span class="line"><span>   c. Whether the vault should sync to a private git remote, and its URL if so.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>2. Install: if `skram-vault version` fails, run</span></span>
+<span class="line"><span>   curl -fsSL https://raw.githubusercontent.com/skramstudios/skram-vault/main/install.sh | sh</span></span>
+<span class="line"><span>   and confirm `skram-vault version` works. If ~/.local/bin is not on my PATH,</span></span>
+<span class="line"><span>   tell me the line to add to my shell profile; do not edit the profile yourself.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>3. Create or adopt the vault. Always dry-run first and show me the diff:</span></span>
+<span class="line"><span>   skram-vault init &#x3C;path> --namespace &#x3C;ns> --dry-run</span></span>
+<span class="line"><span>   Run it again with --yes only after I approve. Run it from this repository's</span></span>
+<span class="line"><span>   root so it can offer the repos: entry for this checkout. If it prints a</span></span>
+<span class="line"><span>   `namespaces:` line for me to add to an existing repos: entry, show me the</span></span>
+<span class="line"><span>   exact edit to ~/.config/skram/config.yaml and make it only with my approval.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>4. If I gave a remote: in the vault directory, add it as `origin` when there is</span></span>
+<span class="line"><span>   none, then run `skram-vault sync`. Never force-push. If the remote already</span></span>
+<span class="line"><span>   has history, stop and ask.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>5. Register the MCP server if `claude mcp list` does not show it:</span></span>
+<span class="line"><span>   claude mcp add --scope user skram-vault -- skram-vault mcp</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>6. Write the machine-local agent files for this checkout, then confirm my</span></span>
+<span class="line"><span>   repository is untouched:</span></span>
+<span class="line"><span>   skram-vault agent install-rules --here</span></span>
+<span class="line"><span>   git status --short        # must show none of the files it wrote</span></span>
+<span class="line"><span>   If this repository has an AGENTS.md and no CLAUDE.md, tell me about the</span></span>
+<span class="line"><span>   Claude Code "Project instructions" setting described in docs/mcp.md.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>7. Verify: `skram-vault doctor` must print no [!!] line, and</span></span>
+<span class="line"><span>   `skram-vault agent install-rules --check` must exit 0. Explain any [--] note.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>8. Prove the loop with one real entry, not a test: ask me for one thing about</span></span>
+<span class="line"><span>   this codebase that cost me time to learn and is not written down, record it</span></span>
+<span class="line"><span>   with `skram-vault lore write &#x3C;ns> &#x3C;topic-id>` (frontmatter summary = the</span></span>
+<span class="line"><span>   finding in one sentence), then show `skram-vault lore search` finding it and</span></span>
+<span class="line"><span>   the commit it made in the vault's `git log`.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>9. Finish with a five-line summary: vault path, namespace, config file,</span></span>
+<span class="line"><span>   whether sync is set up, and that I must restart the agent session for the</span></span>
+<span class="line"><span>   MCP server to appear.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Rules: never commit to or push this repository. Never write a secret, token,</span></span>
+<span class="line"><span>or customer data into the vault. Use --dry-run wherever a command offers it.</span></span></code></pre></div>
+<h2 id="a-shorter-prompt-for-day-to-day-work">A shorter prompt for day-to-day work</h2>
+<p>Once it is set up, agents find the vault through the MCP server and the agent
+files. If you want to be explicit at the start of a session:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Before you start: search the skram-vault lore for anything about this area</span></span>
+<span class="line"><span>(lore_search), and take work from the ticket frontier (ticket_list with</span></span>
+<span class="line"><span>frontier, then ticket_set with claim). When you finish, close the ticket with</span></span>
+<span class="line"><span>a one-line resolution, and if you learned something the code does not say,</span></span>
+<span class="line"><span>write it to lore.</span></span></code></pre></div></div>  </article> </div> <div hidden data-skram-copy-defaults data-copied="Copied" data-failed="Copy failed"></div> <script type="module">async function s(e){try{return await navigator.clipboard.writeText(e),!0}catch{return!1}}document.addEventListener("click",async e=>{const t=e.target?.closest("button[data-skram-copy]");if(!t)return;const o=t.closest(".skram-code"),c=o?.querySelector("pre"),a=o?.querySelector(".skram-copy-status");if(!c||!a)return;const r=await s(c.innerText.replace(/\n$/,"")),n=document.querySelector("[data-skram-copy-defaults]");a.textContent=r?t.dataset.copied??n?.dataset.copied??"Copied":t.dataset.failed??n?.dataset.failed??"Copy failed",window.setTimeout(()=>{a.textContent=""},2e3)});</script>   </main> <footer>Skram Studios</footer> </body></html>

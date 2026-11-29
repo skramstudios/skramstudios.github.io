@@ -1,0 +1,502 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-rxt23v6u> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Skram Studios makes skram and its companions."><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20width%3D%22100%22%20height%3D%22100%22%20role%3D%22img%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20fill%3D%22%23334155%22%20d%3D%22M50%2012%20L86%2042%20a5%205%200%200%201%202%204%20V80%20a8%208%200%200%201-8%208%20H20%20a8%208%200%200%201-8-8%20V46%20a5%205%200%200%201%202-4%20Z%20M50%2048%20C44%2040%2032%2042%2032%2052%20C32%2061%2042%2066%2050%2074%20C58%2066%2068%2061%2068%2052%20C68%2042%2056%2040%2050%2048%20Z%22%2F%3E%3C%2Fsvg%3E"><meta name="build-sha" content="dev"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;family=JetBrains%20Mono:wght@400;700&amp;display=swap" rel="stylesheet"><title>Agent setup · skram | Skram Studios</title><style>
+:root {
+  --color-primary: #334155;
+  --color-secondary: #64748B;
+  --color-accent: #475569;
+  --color-background: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-border: #E2E8F0;
+  --color-text: #0F172A;
+  --color-muted: #64748B;
+  --color-success: #16A34A;
+  --color-warning: #F59E0B;
+  --color-error: #DC2626;
+  --color-checked-text: #ffffff;
+  
+  --color-success-bg: color-mix(in srgb, #16A34A 12%, #F8FAFC);
+  --color-success-border: color-mix(in srgb, #16A34A 30%, #F8FAFC);
+  --color-warning-bg: color-mix(in srgb, #F59E0B 14%, #F8FAFC);
+  --color-warning-border: color-mix(in srgb, #F59E0B 30%, #F8FAFC);
+  --color-error-bg: color-mix(in srgb, #DC2626 12%, #F8FAFC);
+  --color-error-border: color-mix(in srgb, #DC2626 30%, #F8FAFC);
+  
+  --color-surface-raised: color-mix(in srgb, #FFFFFF 96%, #0F172A);
+  
+  --color-card-background: #FFFFFF;
+  --color-info: #64748B;
+  --color-info-bg: color-mix(in srgb, #64748B 12%, #F8FAFC);
+  --color-info-border: color-mix(in srgb, #64748B 30%, #F8FAFC);
+  --color-muted-bg: color-mix(in srgb, #64748B 12%, #F8FAFC);
+  --color-muted-border: color-mix(in srgb, #64748B 30%, #F8FAFC);
+  --color-accent-muted: color-mix(in srgb, #475569 60%, #F8FAFC);
+  --color-accent-bright: color-mix(in srgb, #475569 85%, white);
+  --color-warm: color-mix(in srgb, #475569 70%, #E7A03C);
+  --color-cool: color-mix(in srgb, #475569 70%, #3C7CE7);
+  --font-numeric: 'Manrope', system-ui, sans-serif;
+  --border-radius: 16px;
+  --card-radius: 20px;
+  --button-radius: 8px;
+  --max-width: 1280px;
+  --color-bg-tint: color-mix(in srgb, #334155 4%, #F8FAFC);
+  --color-bg-deep: #0B0B1F;
+  --color-primary-soft: color-mix(in srgb, #334155 8%, #F8FAFC);
+  --color-line: #E2E8F0;
+  --color-line-soft: color-mix(in srgb, #E2E8F0 50%, transparent);
+  --shadow: 0 1px 3px color-mix(in srgb, #334155 14%, transparent),
+            0 1px 2px color-mix(in srgb, #334155 10%, transparent);
+  --shadow-lg: 0 8px 24px color-mix(in srgb, #334155 18%, transparent);
+}
+html {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-weight: 600;
+}
+code, pre {
+  font-family: 'JetBrains Mono', monospace;
+}
+</style><link rel="stylesheet" href="/_astro/BaseLayout.CQUqlof3.css"><link rel="stylesheet" href="/_astro/DocsPage.PZrv6dPE.css"></head> <body data-astro-cid-rxt23v6u> <header> <a href="/">Skram Studios</a>  · <a href="/skram">skram</a> · <a href="/vault">skram-vault</a> · <a href="/tunnel">skram-tunnel</a> · <a href="/chat">skram-chat</a>
+· <a href="/changelog">Changelog</a> </header> <main data-astro-cid-rxt23v6u>  <div class="skram-sidebar-layout" data-astro-cid-u676xv4f> <aside class="skram-sidebar-layout-nav" aria-label="skram navigation" data-astro-cid-u676xv4f>  <a class="docs-nav-home" href="/skram">skram</a> <div class="skram-search"> <pagefind-config instance="docs-skram" bundle-path="/pagefind/"></pagefind-config> <script type="module" src="/_astro/PagefindConfig.astro_astro_type_script_index_0_lang.CaARqD8S.js"></script> <pagefind-searchbox placeholder="Search skram…" instance="docs-skram" class="skram-search-box"></pagefind-searchbox> </div> <ul class="skram-sidebar-list" data-astro-cid-cl3i2tig> <li data-astro-cid-cl3i2tig> <a href="/skram" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Overview </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/how-it-works" class="skram-sidebar-link" data-astro-cid-cl3i2tig> How it works </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/agent-setup" class="skram-sidebar-link current" aria-current="page" data-astro-cid-cl3i2tig> Agent setup </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/mcp" class="skram-sidebar-link" data-astro-cid-cl3i2tig> MCP </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/config" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Configuration </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/runners" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Runners </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/herdr" class="skram-sidebar-link" data-astro-cid-cl3i2tig> herdr </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/notifications" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Notifications </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/troubleshooting" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Troubleshooting </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/faq" class="skram-sidebar-link" data-astro-cid-cl3i2tig> FAQ </a>  </li> </ul>  </aside> <article class="skram-sidebar-layout-main" data-pagefind-body data-astro-cid-u676xv4f>    <nav class="skram-breadcrumb" aria-label="Breadcrumb" data-astro-cid-7urytebm> <ol data-astro-cid-7urytebm> <li data-astro-cid-7urytebm><a href="/skram" data-astro-cid-7urytebm>skram</a></li> <li data-astro-cid-7urytebm> <span aria-current="page" data-astro-cid-7urytebm>Agent setup</span> </li> </ol> </nav> <div class="docs-body"><h1 id="setting-up-the-agent-surface">Setting up the agent surface</h1>
+<p>Skram’s agent surface is four things, and each is installed once by hand:</p>
+<ol>
+<li>the <strong>MCP server</strong>, registered at your editor’s user scope, so every
+project gets the tools without a file in any checkout;</li>
+<li>the <strong>machine-local agent files</strong> <code>skram agent install-rules</code> writes into
+each checkout, so an agent reading that checkout’s instructions learns the
+queue exists and what its targets are;</li>
+<li>the <strong>guard</strong>, a pre-tool shell hook that stops a command which would
+bypass the queue and replies with the <code>skram run</code> line to use instead;</li>
+<li>the <strong>actor</strong>, which needs no setup on Claude Code or Cursor and one
+environment variable everywhere else.</li>
+</ol>
+<p>There is no one-command plugin that installs all of this yet. Everything below
+is a command or a snippet you can paste.</p>
+<p><code>skram doctor</code> reports on all four and is the way to check your work:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> doctor</span></span></code></pre></div>
+<h2 id="1-register-the-mcp-server">1. Register the MCP server</h2>
+<p>For Claude Code, once per machine:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">claude</span><span style="color:#9ECBFF"> mcp</span><span style="color:#9ECBFF"> add</span><span style="color:#79B8FF"> --scope</span><span style="color:#9ECBFF"> user</span><span style="color:#9ECBFF"> skram</span><span style="color:#79B8FF"> --</span><span style="color:#9ECBFF"> skram</span><span style="color:#9ECBFF"> mcp</span></span>
+<span class="line"><span style="color:#B392F0">claude</span><span style="color:#9ECBFF"> mcp</span><span style="color:#9ECBFF"> list</span><span style="color:#6A737D">          # skram should be listed</span></span></code></pre></div>
+<p>Any other client that launches stdio servers from a JSON file takes the same
+definition. For Claude Code that file is <code>~/.claude.json</code>; other clients use
+their own:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "mcpServers"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    "skram"</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">"command"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"skram"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"args"</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"mcp"</span><span style="color:#E1E4E8">] }</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></div>
+<p>The client must be able to find <code>skram</code> on its <code>PATH</code>; give the absolute path
+(<code>/home/you/.local/bin/skram</code>) if it cannot. To point the server at a config
+file other than <code>~/.config/skram/config.yaml</code>, put <code>--config &#x3C;file></code> before
+<code>mcp</code> in the arguments.</p>
+<p><code>skram doctor</code> reads <code>~/.claude.json</code> and reports the registration as missing:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>[--] mcp: skram is not registered at user scope (run: claude mcp add --scope user skram -- skram mcp)</span></span></code></pre></div>
+<p>It checks that a server named <code>skram</code> is registered, not what that server
+runs, so a registration pointing somewhere else still reads as present.</p>
+<p>Restart the editor session after registering: a client reads its server list
+at startup.</p>
+<p>What the server then offers — six tools, two resources, the instructions it
+sends at connect time — is <a href="/skram/mcp">the MCP page</a>.</p>
+<h2 id="2-write-the-agent-files-into-a-checkout">2. Write the agent files into a checkout</h2>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> agent</span><span style="color:#9ECBFF"> install-rules</span><span style="color:#6A737D">              # every checkout the config knows about</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> agent</span><span style="color:#9ECBFF"> install-rules</span><span style="color:#79B8FF"> --here</span><span style="color:#6A737D">       # only the checkout you are in</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> agent</span><span style="color:#9ECBFF"> install-rules</span><span style="color:#79B8FF"> --check</span><span style="color:#6A737D">      # write nothing; exit 1 if anything is missing or edited</span></span></code></pre></div>
+<p><code>--projects a,b</code> narrows to the checkouts where those projects apply, and
+<code>--repos x,y</code> to the checkouts of those <code>repos:</code> entries. (The other tools the
+same command runs, <a href="#one-command-for-skram-skram-vault-skram-tunnel-and-skram-chat">below</a>,
+take <code>--repos</code> too, but never <code>--projects</code>.) Every checkout
+carries its linked worktrees along automatically — a <code>git worktree add</code>
+sibling, one nested inside the checkout, or any other linked worktree gets
+the same two files, with no extra config; narrowing applies to them the same
+way. A worktree whose directory has been removed but not pruned from git is
+skipped without a line.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>== skram ==</span></span>
+<span class="line"><span>  /home/you/dev/apps</span></span>
+<span class="line"><span>    OK   AGENTS.local.md</span></span>
+<span class="line"><span>    OK   CLAUDE.local.md</span></span>
+<span class="line"><span>    OK   .git/info/exclude</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Installed 3 artifact(s) (engine v0.13.0).</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>skram-vault: not on PATH, skipped</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>skram-tunnel: not on PATH, skipped</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>skram-chat: not on PATH, skipped</span></span></code></pre></div>
+<p>A checkout where no project applies gets no Skram section: it is listed with a
+<code>SKIP</code> line, and that is not a failure. A file that cannot be written or removed
+gets an <code>ERROR</code> line and the command exits 1, however many others succeeded.</p>
+<p>Three files, and <strong>none of them is committed</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AGENTS.local.md</code></td>
+<td>a <code>## Shared-resource jobs (skram)</code> section: the queue rules, then a <code>### Targets</code> table for each project that applies in this checkout</td>
+</tr>
+<tr>
+<td><code>CLAUDE.local.md</code></td>
+<td>one line, <code>@AGENTS.local.md</code> — Claude Code loads <code>CLAUDE.local.md</code> by itself</td>
+</tr>
+<tr>
+<td><code>.git/info/exclude</code></td>
+<td>the two filenames above, under a <code># skram machine-local agent files</code> comment</td>
+</tr>
+</tbody>
+</table>
+<p><code>.git/info/exclude</code> is the checkout’s own private ignore file: it is not
+tracked and never reaches a commit. <code>.gitignore</code> is never touched. So this
+works in a repo you have no right to change, and <code>git status</code> stays clean. A
+linked worktree gets its own <code>AGENTS.local.md</code>/<code>CLAUDE.local.md</code>, and its
+lines land once in the exclude file it shares with the main checkout, not
+once per worktree.</p>
+<p>The section is a function of your config alone — no timings, nothing
+machine-specific — so <code>--check</code> compares bytes and gives the same answer on
+every machine:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>== skram ==</span></span>
+<span class="line"><span>Agent rules current (engine v0.13.0): 3 artifact(s) checked.</span></span></code></pre></div>
+<p>An edited or out-of-date file makes it print the difference and exit 1, and
+<code>skram doctor</code> reports the same thing as one line per checkout. Re-run
+<code>install-rules</code> to fix it.</p>
+<h3 id="one-command-for-skram-skram-vault-skram-tunnel-and-skram-chat">One command for Skram, Skram Vault, Skram Tunnel, and Skram Chat</h3>
+<p><a href="https://github.com/skramstudios/skram-vault">Skram Vault</a>,
+<a href="https://github.com/skramstudios/skram-tunnel">Skram Tunnel</a>, and
+<a href="https://github.com/skramstudios/skram-chat">Skram Chat</a> keep their own sections in the same files. After writing or checking its own,
+<code>skram agent install-rules</code> runs <code>skram-vault agent install-rules</code>, then
+<code>skram-tunnel agent install-rules</code>, then <code>skram-chat agent install-rules</code>, so
+one command after any upgrade refreshes all four.
+Each tool still writes and checks only its own section and lines.</p>
+<ul>
+<li>A tool is found on Skram’s own <code>PATH</code>. One that is not there gets a one-line
+note and counts as success.</li>
+<li>It runs in your current directory with your environment, and what it prints
+appears under a <code>== skram-vault ==</code>, <code>== skram-tunnel ==</code>, or <code>== skram-chat ==</code>
+heading.</li>
+<li>It gets <code>--repos</code>, <code>--here</code>, and <code>--check</code> as you gave them, and <code>--config</code>
+(made absolute) when you gave Skram one. <code>--projects</code> narrows Skram only: the
+other tools run without it.</li>
+<li>The command exits non-zero when any of the four does; under <code>--check</code>, that
+is a difference reported by any of them. One tool failing does not stop the
+others.</li>
+<li>When Skram cannot make sense of what you asked for, nothing runs and nothing
+is written: a config it cannot read, an unknown project or repo name,
+<code>--here</code> outside git or in a checkout Skram does not know, or a selection
+that matches no checkout.</li>
+</ul>
+<p>A tool’s exit code alone decides whether it passed or failed, so each tool has
+to exit 0 where it has nothing of its own to write. With a release of any
+of them that exits non-zero there instead, this command fails too; upgrade that
+tool. With <code>--check --json</code>, Skram also puts what each tool printed into its
+document.</p>
+<p>With <code>--check --json</code>, standard output is one document: Skram’s report, in
+which <code>ok</code> covers all four tools, and a <code>siblings</code> list. Standard error is
+passed through. Here Skram Vault reports a difference and Skram Tunnel and
+<code>skram-chat</code> are not installed:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "ok"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "engine"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"v0.13.0"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "checked"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">3</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "differences"</span><span style="color:#E1E4E8">: [],</span></span>
+<span class="line"><span style="color:#79B8FF">  "siblings"</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#79B8FF">      "tool"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"skram-vault"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "found"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "exit_code"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "report"</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">"ok"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#E1E4E8">    },</span></span>
+<span class="line"><span style="color:#E1E4E8">    { </span><span style="color:#79B8FF">"tool"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"skram-tunnel"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"found"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"exit_code"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8"> },</span></span>
+<span class="line"><span style="color:#E1E4E8">    { </span><span style="color:#79B8FF">"tool"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"skram-chat"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"found"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"exit_code"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#E1E4E8">  ]</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key in <code>siblings</code></th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tool</code></td>
+<td><code>skram-vault</code>, <code>skram-tunnel</code>, or <code>skram-chat</code></td>
+</tr>
+<tr>
+<td><code>found</code></td>
+<td>whether it is on Skram’s <code>PATH</code></td>
+</tr>
+<tr>
+<td><code>exit_code</code></td>
+<td>its exit code; <code>-1</code> when it could not start or a signal ended it</td>
+</tr>
+<tr>
+<td><code>report</code></td>
+<td>the JSON object it printed, as it printed it (the one above is cut short)</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>without a report, what it said instead; absent when it succeeded and said nothing</td>
+</tr>
+</tbody>
+</table>
+<p><code>--json</code> without <code>--check</code> changes nothing: a write prints the same text.</p>
+<p><strong>If the checkout has an <code>AGENTS.md</code> and no <code>CLAUDE.md</code>:</strong> Claude Code’s
+documentation says a <code>CLAUDE.local.md</code> makes it stop reading <code>AGENTS.md</code>
+there. Set Claude Code’s <em>Project instructions</em> setting to
+<code>claude-md-and-agents-md</code> to keep both.</p>
+<h2 id="3-install-the-guard">3. Install the guard</h2>
+<p>The guard is <code>skram agent guard</code>: it reads a hook payload on stdin, decides
+whether the command bypasses the queue, and answers in the hook protocol of
+whichever client sent it.</p>
+<h3 id="claude-code">Claude Code</h3>
+<p>Add it as a global <code>PreToolUse</code> hook on <code>Bash</code> in <code>~/.claude/settings.json</code>.
+This is the whole of what <code>skram doctor</code> looks for:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "hooks"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    "PreToolUse"</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#E1E4E8">      {</span></span>
+<span class="line"><span style="color:#79B8FF">        "matcher"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Bash"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">        "hooks"</span><span style="color:#E1E4E8">: [{ </span><span style="color:#79B8FF">"type"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"command"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"command"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"skram agent guard"</span><span style="color:#E1E4E8"> }]</span></span>
+<span class="line"><span style="color:#E1E4E8">      }</span></span>
+<span class="line"><span style="color:#E1E4E8">    ]</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></div>
+<p>If the file already exists, add the entry to the existing <code>PreToolUse</code> list
+rather than replacing the file. Until it is there, <code>doctor</code> says:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>[--] guard: no PreToolUse Bash hook running "skram agent guard" in ~/.claude/settings.json</span></span></code></pre></div>
+<p>The line may carry a trailing note about where that hook usually comes from.
+The snippet above is all the check wants.</p>
+<p>A blocked command exits 2 with the reason on stderr, which is how Claude Code
+learns the tool call was refused and why.</p>
+<h3 id="cursor">Cursor</h3>
+<p>Cursor sends <code>beforeShellExecution</code> with the command at the top level of the
+payload, and expects a verdict on stdout. The guard detects that shape and
+answers it, with no configuration of its own:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{ </span><span style="color:#79B8FF">"permission"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"deny"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"user_message"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"skram: …"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"agent_message"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"skram: …"</span><span style="color:#E1E4E8"> }</span></span></code></pre></div>
+<p>or <code>{"permission":"allow"}</code>. Register <code>skram agent guard</code> as Cursor’s
+<code>beforeShellExecution</code> hook command. <code>skram doctor</code> does not check Cursor’s
+files.</p>
+<h3 id="what-it-blocks">What it blocks</h3>
+<p>Given a project whose script is <code>ops.sh</code> with a read-only <code>status</code> target:</p>
+<table>
+<thead>
+<tr>
+<th>The command</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>./ops.sh build</code></td>
+<td>blocked — a configured project’s script, run outside the queue</td>
+</tr>
+<tr>
+<td><code>./ops.sh status</code></td>
+<td>allowed — <code>status</code> is in the project’s <code>ephemeral:</code> list</td>
+</tr>
+<tr>
+<td><code>make build</code>, <code>task build</code>, <code>just build</code></td>
+<td>blocked when a project in this checkout uses that tool <em>and</em> defines that target</td>
+</tr>
+<tr>
+<td><code>kubectl apply -f deploy.yaml</code></td>
+<td>blocked — a cluster mutation, anywhere</td>
+</tr>
+<tr>
+<td><code>kubectl get pods</code></td>
+<td>allowed — reads are not mutations</td>
+</tr>
+<tr>
+<td><code>docker build -t app .</code></td>
+<td>blocked — an image build, anywhere</td>
+</tr>
+<tr>
+<td><code>docker compose up</code>, <code>docker compose down</code></td>
+<td>blocked</td>
+</tr>
+</tbody>
+</table>
+<p>The reason it prints is the command to run instead:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>skram: /home/you/dev/apps/ops.sh runs outside the queue. Use: skram run apps build --json,</span></span>
+<span class="line"><span>then skram wait &#x3C;item_id>. Ephemeral (read-only) targets are exempt; see skram discover.</span></span></code></pre></div>
+<p>The guard parses the command as a shell would and judges every command in
+it: each part of a <code>;</code>, <code>&#x26;&#x26;</code>, <code>||</code>, or <code>|</code> list, and what runs inside
+<code>( … )</code>, <code>$( … )</code>, and backticks. Wrappers (<code>sudo</code>, <code>env</code>, <code>bash</code>, <code>time</code>,
+…) and leading <code>NAME=value</code> assignments are stripped first, so
+<code>sudo docker build .</code> is still a <code>docker build</code>.</p>
+<ul>
+<li><strong>Quoted text and heredocs are data.</strong> <code>echo "make deploy"</code>, a commit
+message, or <code>cat &#x3C;&#x3C;EOF</code> naming a script is not judged. Text a shell runs
+is: the string after <code>bash -c</code>/<code>sh -c</code>/<code>zsh -c</code> and <code>eval</code>, and a heredoc
+fed to a shell given no script (<code>bash &#x3C;&#x3C;EOF</code>).</li>
+<li><strong>A syntax check runs nothing.</strong> <code>bash -n</code>, <code>sh -n</code>, and <code>zsh -n</code> (also
+bundled, as in <code>-nx</code>) are allowed.</li>
+<li><strong><code>cd</code> moves where the rest is judged.</strong> <code>cd ../apps &#x26;&#x26; ./ops.sh build</code> is
+judged in <code>../apps</code>. After a <code>cd</code> the guard cannot follow (<code>cd $DIR</code>,
+<code>cd -</code>, a directory that does not exist), only full paths are matched.</li>
+<li><strong>A script’s full or relative path is guarded from any directory; a bare
+name only inside its own checkout</strong> (or a worktree of it). Another repo’s
+own <code>scripts/ops.sh</code> is not yours. A word holding an expansion (<code>$OPS</code>) is
+skipped, and globs are not expanded.</li>
+<li>A command the guard cannot parse is allowed, with one line on stderr.</li>
+</ul>
+<p>The <code>make</code>/<code>task</code>/<code>just</code> rule and the allow list only apply to the projects
+that belong where the command runs — the checkout’s own, worked out from the
+<code>repos:</code> block and the project paths. The <code>kubectl</code> and <code>docker</code> rules apply
+from any directory.</p>
+<h3 id="letting-something-through">Letting something through</h3>
+<p>A target that is genuinely not shared-resource work goes in the project’s
+<a href="/skram/config"><code>guard.allow</code></a>, a list of
+<a href="https://github.com/google/re2/wiki/Syntax">RE2</a> patterns matched against the
+command:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">projects</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  apps</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    guard</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">      allow</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">        - </span><span style="color:#9ECBFF">'^kubectl delete pod debug-'</span></span></code></pre></div>
+<p>A pattern matches if it matches either the one part of the command being
+judged or the whole line. Allow lists are read from the projects that belong
+where the command runs.</p>
+<p>To turn the guard off for one command, one shell, or one session, set
+<code>SKRAM_GUARD</code> to <code>0</code>, <code>false</code>, or <code>off</code>:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#E1E4E8">SKRAM_GUARD</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">0</span><span style="color:#B392F0"> ./ops.sh</span><span style="color:#9ECBFF"> build</span></span></code></pre></div>
+<p><strong>The guard fails open.</strong> Unreadable stdin, a payload it cannot parse, a
+config it cannot load — each is reported on stderr and the command is allowed.
+It is a guard rail, not a permission system: it exists to stop an agent from
+walking past the queue by accident, and it never stops you working.</p>
+<h3 id="checking-it-without-an-editor">Checking it without an editor</h3>
+<p><code>skram agent guard</code> is an ordinary command that reads a payload on stdin, so
+you can try it from a plain shell. The command under test sits inside a
+quoted payload, so the guard treats it as data even from inside a guarded
+agent session:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#79B8FF">echo</span><span style="color:#9ECBFF"> '{"tool_input":{"command":"docker build -t app ."},"cwd":"'"</span><span style="color:#E1E4E8">$PWD</span><span style="color:#9ECBFF">"'"}'</span><span style="color:#79B8FF"> \</span></span>
+<span class="line"><span style="color:#F97583">  |</span><span style="color:#B392F0"> skram</span><span style="color:#9ECBFF"> agent</span><span style="color:#9ECBFF"> guard</span><span style="color:#E1E4E8">; </span><span style="color:#79B8FF">echo</span><span style="color:#9ECBFF"> "exit </span><span style="color:#79B8FF">$?</span><span style="color:#9ECBFF">"</span></span></code></pre></div>
+<p>Exit 2 with a reason on stderr is a block; exit 0 and silence is an allow.</p>
+<h2 id="4-the-actor">4. The actor</h2>
+<p>Every queue item and every job’s <code>status.json</code> records who enqueued it, so
+<code>skram status</code> can say who is waiting and <code>skram explain</code> can say who held the
+queue. It is detected from the environment, first match winning:</p>
+<table>
+<thead>
+<tr>
+<th>Checked</th>
+<th>Actor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SKRAM_ACTOR</code></td>
+<td>its value</td>
+</tr>
+<tr>
+<td><code>CLAUDECODE</code> or <code>CLAUDE_CODE</code> set</td>
+<td><code>claude-code</code></td>
+</tr>
+<tr>
+<td><code>CURSOR_TRACE_ID</code> or <code>CURSOR_AGENT</code> set</td>
+<td><code>cursor</code></td>
+</tr>
+<tr>
+<td><code>USER</code></td>
+<td>its value</td>
+</tr>
+<tr>
+<td>none of the above</td>
+<td><code>unknown</code></td>
+</tr>
+</tbody>
+</table>
+<p>So Claude Code and Cursor name themselves with no setup. For any other agent,
+set <code>SKRAM_ACTOR</code> in the environment you launch it in:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#E1E4E8">SKRAM_ACTOR</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">review-bot</span><span style="color:#B392F0"> skram</span><span style="color:#9ECBFF"> run</span><span style="color:#9ECBFF"> apps</span><span style="color:#9ECBFF"> test</span><span style="color:#79B8FF"> --json</span></span></code></pre></div>
+<p>It flows through everything: the item, the job’s <code>status.json</code>, <code>by_actor</code> in
+<code>skram status</code>, <code>cancelled_by</code> on a cancelled item, and the <code>actor</code> on a hold.
+The queue’s processor exports the enqueuing actor into each job, so a job’s
+own status names whoever asked for it, not the processor.</p>
+<h2 id="the-rules-an-agent-reads-on-demand">The rules an agent reads on demand</h2>
+<p>The rules <code>install-rules</code> writes are short, at most 60 lines: the loop, the
+guard, what <code>held</code>, <code>still_running</code>, <code>skipped</code> and <code>in_flight</code> mean, and what to
+do after a failure. The rest is read only when it is needed, one topic at a
+time: <code>ledger</code>, <code>reasons</code>, <code>runners</code>, <code>files</code>, and <code>config</code>.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> rules</span><span style="color:#6A737D">              # the topics, one line each</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> rules</span><span style="color:#9ECBFF"> reasons</span><span style="color:#6A737D">      # one topic, as markdown</span></span></code></pre></div>
+<p>An unknown topic exits 1 and names the topics. The MCP server serves the same
+text as <code>skram://rules/&#x3C;topic></code>. When a job fails because the machine was unfit
+(<code>disk_full</code>, <code>docker_down</code>, <code>missing_tool</code>, <code>missing_secret</code>, <code>setup_failed</code>,
+<code>start_failed</code>), <code>explain</code>’s <code>next</code> tells the agent not to enqueue it again and
+to report the machine and <code>reason_detail</code> to you.</p>
+<h2 id="picking-up-where-the-last-session-stopped">Picking up where the last session stopped</h2>
+<p>A new session needs no hand-off if the queue’s record is read first. Two calls
+answer “what is deployed?” and “how did the last green run?”:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> status</span><span style="color:#79B8FF"> --json</span><span style="color:#6A737D">            # most_recent: the last job, with each checkout's and input's head</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> explain</span><span style="color:#9ECBFF"> q_6aa510b2</span><span style="color:#79B8FF"> --json</span><span style="color:#6A737D">   # any past item: env, checkouts, rerun</span></span></code></pre></div>
+<p><code>most_recent.inputs.&#x3C;VAR>.head</code> is the commit that input was on at enqueue
+(<code>head_at_start</code> when the job began), and <code>checkout</code> names the project’s own
+when it ran outside its configured path. Compare it with where the repo is now
+(<code>git diff --stat &#x3C;head> HEAD</code>); when nothing that the target reads has
+changed, skip the rebuild.</p>
+<p><code>explain</code> works on a green job as well as a red one. Its <code>env</code> lists the
+variables the job was given with <code>--env</code>, <code>checkout</code> and <code>inputs</code> the directory
+each repo resolved to (with its head), and <code>rerun</code> is the whole line, <code>--env</code>
+and <code>-C</code> flags included, so sending it again reproduces the job instead of
+approximating it. Run that line, then
+<code>skram wait &#x3C;item> --json --timeout auto</code>. The estimate that comes back from
+<code>run --json</code> says what it rests on, for example “~11m38s (from 3 runs ·
+exact)”: the number of runs, and whether the history matched the exact line, only
+its target, or only the project.</p>
+<h2 id="exit-codes">Exit codes</h2>
+<p><code>skram wait</code> and <code>skram run -f</code> both block and then exit with the outcome, so
+an agent can branch on the code without parsing anything:</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>the job completed</td>
+</tr>
+<tr>
+<td>the target’s own</td>
+<td>it ran and failed; the code is the target’s</td>
+</tr>
+<tr>
+<td>124</td>
+<td>the timeout elapsed — the job is still running</td>
+</tr>
+<tr>
+<td>125</td>
+<td>the item was cancelled before it ran; <code>cancelled_by</code> says by whom</td>
+</tr>
+<tr>
+<td>137</td>
+<td>the job was killed</td>
+</tr>
+</tbody>
+</table>
+<p>124 is not a failure. Call <code>wait</code> again, or pass a longer <code>--timeout</code>.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> wait</span><span style="color:#9ECBFF"> q_6a2071c8</span><span style="color:#79B8FF"> --json</span><span style="color:#79B8FF"> --timeout</span><span style="color:#9ECBFF"> 30m</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> wait</span><span style="color:#79B8FF"> --last</span><span style="color:#79B8FF"> --timeout</span><span style="color:#9ECBFF"> auto</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> wait</span><span style="color:#79B8FF"> --queue</span></span></code></pre></div>
+<p><code>--timeout auto</code> is twice the estimate for whatever is being waited on, never
+less than ten minutes; the deadline it chose goes to stderr and, under
+<code>--json</code>, into <code>timeout_seconds</code>. <a href="/skram/how-it-works">How it works</a> has the same
+table with its one caveat, and <a href="/skram/troubleshooting">troubleshooting</a> covers an
+item that never starts.</p>
+<p>The guard’s own exit codes are different and belong to the hook protocol, not
+to a job: 2 means blocked, 0 means allowed.</p>
+<h2 id="when-it-is-all-in-place">When it is all in place</h2>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> doctor</span><span style="color:#6A737D">                            # no [!!] lines</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> agent</span><span style="color:#9ECBFF"> install-rules</span><span style="color:#79B8FF"> --check</span><span style="color:#6A737D">       # exits 0</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> discover</span><span style="color:#79B8FF"> --json</span><span style="color:#6A737D">                   # the projects an agent will see</span></span></code></pre></div>
+<p>Then start a session and ask the agent to run something. It should reach for
+the <code>run</code> tool, report an item id, and call <code>wait</code>.</p></div>  </article> </div> <div hidden data-skram-copy-defaults data-copied="Copied" data-failed="Copy failed"></div> <script type="module">async function s(e){try{return await navigator.clipboard.writeText(e),!0}catch{return!1}}document.addEventListener("click",async e=>{const t=e.target?.closest("button[data-skram-copy]");if(!t)return;const o=t.closest(".skram-code"),c=o?.querySelector("pre"),a=o?.querySelector(".skram-copy-status");if(!c||!a)return;const r=await s(c.innerText.replace(/\n$/,"")),n=document.querySelector("[data-skram-copy-defaults]");a.textContent=r?t.dataset.copied??n?.dataset.copied??"Copied":t.dataset.failed??n?.dataset.failed??"Copy failed",window.setTimeout(()=>{a.textContent=""},2e3)});</script>   </main> <footer>Skram Studios</footer> </body></html>
