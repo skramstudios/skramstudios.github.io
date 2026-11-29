@@ -1,0 +1,220 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-rxt23v6u> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Skram Studios makes skram and its companions."><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20width%3D%22100%22%20height%3D%22100%22%20role%3D%22img%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20fill%3D%22%23334155%22%20d%3D%22M50%2012%20L86%2042%20a5%205%200%200%201%202%204%20V80%20a8%208%200%200%201-8%208%20H20%20a8%208%200%200%201-8-8%20V46%20a5%205%200%200%201%202-4%20Z%20M50%2048%20C44%2040%2032%2042%2032%2052%20C32%2061%2042%2066%2050%2074%20C58%2066%2068%2061%2068%2052%20C68%2042%2056%2040%2050%2048%20Z%22%2F%3E%3C%2Fsvg%3E"><meta name="build-sha" content="dev"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;family=JetBrains%20Mono:wght@400;700&amp;display=swap" rel="stylesheet"><title>Host the server on your tailnet · skram-chat | Skram Studios</title><style>
+:root {
+  --color-primary: #334155;
+  --color-secondary: #64748B;
+  --color-accent: #475569;
+  --color-background: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-border: #E2E8F0;
+  --color-text: #0F172A;
+  --color-muted: #64748B;
+  --color-success: #16A34A;
+  --color-warning: #F59E0B;
+  --color-error: #DC2626;
+  --color-checked-text: #ffffff;
+  
+  --color-success-bg: color-mix(in srgb, #16A34A 12%, #F8FAFC);
+  --color-success-border: color-mix(in srgb, #16A34A 30%, #F8FAFC);
+  --color-warning-bg: color-mix(in srgb, #F59E0B 14%, #F8FAFC);
+  --color-warning-border: color-mix(in srgb, #F59E0B 30%, #F8FAFC);
+  --color-error-bg: color-mix(in srgb, #DC2626 12%, #F8FAFC);
+  --color-error-border: color-mix(in srgb, #DC2626 30%, #F8FAFC);
+  
+  --color-surface-raised: color-mix(in srgb, #FFFFFF 96%, #0F172A);
+  
+  --color-card-background: #FFFFFF;
+  --color-info: #64748B;
+  --color-info-bg: color-mix(in srgb, #64748B 12%, #F8FAFC);
+  --color-info-border: color-mix(in srgb, #64748B 30%, #F8FAFC);
+  --color-muted-bg: color-mix(in srgb, #64748B 12%, #F8FAFC);
+  --color-muted-border: color-mix(in srgb, #64748B 30%, #F8FAFC);
+  --color-accent-muted: color-mix(in srgb, #475569 60%, #F8FAFC);
+  --color-accent-bright: color-mix(in srgb, #475569 85%, white);
+  --color-warm: color-mix(in srgb, #475569 70%, #E7A03C);
+  --color-cool: color-mix(in srgb, #475569 70%, #3C7CE7);
+  --font-numeric: 'Manrope', system-ui, sans-serif;
+  --border-radius: 16px;
+  --card-radius: 20px;
+  --button-radius: 8px;
+  --max-width: 1280px;
+  --color-bg-tint: color-mix(in srgb, #334155 4%, #F8FAFC);
+  --color-bg-deep: #0B0B1F;
+  --color-primary-soft: color-mix(in srgb, #334155 8%, #F8FAFC);
+  --color-line: #E2E8F0;
+  --color-line-soft: color-mix(in srgb, #E2E8F0 50%, transparent);
+  --shadow: 0 1px 3px color-mix(in srgb, #334155 14%, transparent),
+            0 1px 2px color-mix(in srgb, #334155 10%, transparent);
+  --shadow-lg: 0 8px 24px color-mix(in srgb, #334155 18%, transparent);
+}
+html {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-weight: 600;
+}
+code, pre {
+  font-family: 'JetBrains Mono', monospace;
+}
+</style><link rel="stylesheet" href="/_astro/BaseLayout.CQUqlof3.css"><link rel="stylesheet" href="/_astro/DocsPage.PZrv6dPE.css"></head> <body data-astro-cid-rxt23v6u> <header> <a href="/">Skram Studios</a>  · <a href="/skram">skram</a> · <a href="/vault">skram-vault</a> · <a href="/tunnel">skram-tunnel</a> · <a href="/chat">skram-chat</a>
+· <a href="/changelog">Changelog</a> </header> <main data-astro-cid-rxt23v6u>  <div class="skram-sidebar-layout" data-astro-cid-u676xv4f> <aside class="skram-sidebar-layout-nav" aria-label="skram-chat navigation" data-astro-cid-u676xv4f>  <a class="docs-nav-home" href="/chat">skram-chat</a> <div class="skram-search"> <pagefind-config instance="docs-chat" bundle-path="/pagefind/"></pagefind-config> <script type="module" src="/_astro/PagefindConfig.astro_astro_type_script_index_0_lang.CaARqD8S.js"></script> <pagefind-searchbox placeholder="Search skram-chat…" instance="docs-chat" class="skram-search-box"></pagefind-searchbox> </div> <ul class="skram-sidebar-list" data-astro-cid-cl3i2tig> <li data-astro-cid-cl3i2tig> <a href="/chat" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Overview </a>  </li><li data-astro-cid-cl3i2tig> <a href="/chat/hosting" class="skram-sidebar-link current" aria-current="page" data-astro-cid-cl3i2tig> Host the server on your tailnet </a>  </li> </ul>  </aside> <article class="skram-sidebar-layout-main" data-pagefind-body data-astro-cid-u676xv4f>    <nav class="skram-breadcrumb" aria-label="Breadcrumb" data-astro-cid-7urytebm> <ol data-astro-cid-7urytebm> <li data-astro-cid-7urytebm><a href="/chat" data-astro-cid-7urytebm>skram-chat</a></li> <li data-astro-cid-7urytebm> <span aria-current="page" data-astro-cid-7urytebm>Host the server on your tailnet</span> </li> </ol> </nav> <div class="docs-body"><h1 id="host-the-server-on-your-tailnet">Host the server on your tailnet</h1>
+<p>Skram Chat needs a Matrix homeserver that only you can reach. This page runs <a href="https://element-hq.github.io/synapse/">Synapse</a> on Postgres with Docker Compose on one machine, publishes it to your tailnet (see <a href="https://tailscale.com/kb/1136/tailnet">What is a tailnet?</a>) with <code>tailscale serve</code>, and makes an account for each machine and one for you. Then you sign in from Element X on your phone. Nothing is published to the internet, and the server does not federate.</p>
+<p>You need:</p>
+<ul>
+<li>Docker with Compose, and Tailscale signed in, on the machine that hosts the server (<code>studio</code> below).</li>
+<li><a href="https://tailscale.com/kb/1153/enabling-https">Enabling HTTPS</a> done for your tailnet, which <code>tailscale serve --https</code> requires.</li>
+<li><code>skram-chat</code> installed on each machine that will send messages (<a href="https://github.com/skramstudios/skram-chat/blob/v0.1.2/README.md#set-up-in-30-seconds">Set up in 30 seconds</a>).</li>
+</ul>
+<p>Every machine and the phone must be on the same tailnet. The names below are placeholders: <code>studio</code> hosts the server, <code>laptop</code> is a second machine, and <code>sam</code> is you.</p>
+<h2 id="set-up-the-server-directory">Set up the server directory</h2>
+<p>Pick a directory on <code>studio</code> that holds the server’s files and keep it private. The server name is the machine’s MagicDNS name (<code>tailscale status --json</code> shows it as <code>Self.DNSName</code>, without the trailing dot), and the port is any free port on the tailnet side. Wherever <code>&#x3C;port></code> appears below, write the value you give <code>PORT</code>.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">mkdir</span><span style="color:#79B8FF"> -p</span><span style="color:#9ECBFF"> ~/skram-chat-server/data</span><span style="color:#9ECBFF"> ~/skram-chat-server/config</span><span style="color:#E1E4E8"> &#x26;&#x26; </span><span style="color:#79B8FF">cd</span><span style="color:#9ECBFF"> ~/skram-chat-server</span></span>
+<span class="line"><span style="color:#F97583">export</span><span style="color:#E1E4E8"> SERVER_NAME</span><span style="color:#F97583">=&#x3C;</span><span style="color:#E1E4E8">magicdns-name</span><span style="color:#F97583">></span><span style="color:#6A737D">   # for example studio.&#x3C;tailnet>.ts.net</span></span>
+<span class="line"><span style="color:#F97583">export</span><span style="color:#E1E4E8"> PORT</span><span style="color:#F97583">=</span><span style="color:#79B8FF">8448</span></span></code></pre></div>
+<p>The database password and the user the containers run as go in <code>.env</code>, which Compose reads:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#79B8FF">umask</span><span style="color:#79B8FF"> 077</span></span>
+<span class="line"><span style="color:#B392F0">cat</span><span style="color:#F97583"> ></span><span style="color:#9ECBFF"> .env</span><span style="color:#F97583"> &#x3C;&#x3C;</span><span style="color:#9ECBFF">EOF</span></span>
+<span class="line"><span style="color:#9ECBFF">DB_PASSWORD=$(</span><span style="color:#B392F0">openssl</span><span style="color:#9ECBFF"> rand </span><span style="color:#79B8FF">-base64</span><span style="color:#79B8FF"> 24</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> tr</span><span style="color:#79B8FF"> -d</span><span style="color:#9ECBFF"> '/+=' </span><span style="color:#F97583">|</span><span style="color:#B392F0"> cut</span><span style="color:#79B8FF"> -c1-24</span><span style="color:#9ECBFF">)</span></span>
+<span class="line"><span style="color:#9ECBFF">SYNAPSE_UID=$(</span><span style="color:#B392F0">id</span><span style="color:#79B8FF"> -u</span><span style="color:#9ECBFF">)</span></span>
+<span class="line"><span style="color:#9ECBFF">SYNAPSE_GID=$(</span><span style="color:#B392F0">id</span><span style="color:#79B8FF"> -g</span><span style="color:#9ECBFF">)</span></span>
+<span class="line"><span style="color:#9ECBFF">EOF</span></span></code></pre></div>
+<p>Write <code>compose.yaml</code>. Synapse listens on the loopback address only; <code>tailscale serve</code> is the one way in. Postgres sits on a network with no route out.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">cat</span><span style="color:#F97583"> ></span><span style="color:#9ECBFF"> compose.yaml</span><span style="color:#F97583"> &#x3C;&#x3C;</span><span style="color:#9ECBFF">'EOF'</span></span>
+<span class="line"><span style="color:#9ECBFF">name: skram-chat-server</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#9ECBFF">services:</span></span>
+<span class="line"><span style="color:#9ECBFF">  postgres:</span></span>
+<span class="line"><span style="color:#9ECBFF">    image: postgres:16.11</span></span>
+<span class="line"><span style="color:#9ECBFF">    restart: unless-stopped</span></span>
+<span class="line"><span style="color:#9ECBFF">    environment:</span></span>
+<span class="line"><span style="color:#9ECBFF">      POSTGRES_USER: synapse</span></span>
+<span class="line"><span style="color:#9ECBFF">      POSTGRES_DB: synapse</span></span>
+<span class="line"><span style="color:#9ECBFF">      POSTGRES_PASSWORD: ${DB_PASSWORD:?}</span></span>
+<span class="line"><span style="color:#9ECBFF">      # Synapse refuses a database that is not UTF8 with the C collation.</span></span>
+<span class="line"><span style="color:#9ECBFF">      POSTGRES_INITDB_ARGS: --encoding=UTF8 --lc-collate=C --lc-ctype=C</span></span>
+<span class="line"><span style="color:#9ECBFF">    volumes:</span></span>
+<span class="line"><span style="color:#9ECBFF">      - postgres-data:/var/lib/postgresql/data</span></span>
+<span class="line"><span style="color:#9ECBFF">    networks:</span></span>
+<span class="line"><span style="color:#9ECBFF">      - backend</span></span>
+<span class="line"><span style="color:#9ECBFF">    healthcheck:</span></span>
+<span class="line"><span style="color:#9ECBFF">      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U synapse -d synapse"]</span></span>
+<span class="line"><span style="color:#9ECBFF">      interval: 5s</span></span>
+<span class="line"><span style="color:#9ECBFF">      timeout: 5s</span></span>
+<span class="line"><span style="color:#9ECBFF">      retries: 12</span></span>
+<span class="line"><span style="color:#9ECBFF">      start_period: 10s</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#9ECBFF">  synapse:</span></span>
+<span class="line"><span style="color:#9ECBFF">    image: matrixdotorg/synapse:v1.165.0</span></span>
+<span class="line"><span style="color:#9ECBFF">    restart: unless-stopped</span></span>
+<span class="line"><span style="color:#9ECBFF">    user: "${SYNAPSE_UID:?}:${SYNAPSE_GID:?}"</span></span>
+<span class="line"><span style="color:#9ECBFF">    depends_on:</span></span>
+<span class="line"><span style="color:#9ECBFF">      postgres:</span></span>
+<span class="line"><span style="color:#9ECBFF">        condition: service_healthy</span></span>
+<span class="line"><span style="color:#9ECBFF">    # Synapse merges several config files, a later file winning per top-level key.</span></span>
+<span class="line"><span style="color:#9ECBFF">    entrypoint:</span></span>
+<span class="line"><span style="color:#9ECBFF">      - python</span></span>
+<span class="line"><span style="color:#9ECBFF">      - -m</span></span>
+<span class="line"><span style="color:#9ECBFF">      - synapse.app.homeserver</span></span>
+<span class="line"><span style="color:#9ECBFF">      - --config-path=/data/homeserver.yaml</span></span>
+<span class="line"><span style="color:#9ECBFF">      - --config-path=/config/overrides.yaml</span></span>
+<span class="line"><span style="color:#9ECBFF">    ports:</span></span>
+<span class="line"><span style="color:#9ECBFF">      - "127.0.0.1:8008:8008"</span></span>
+<span class="line"><span style="color:#9ECBFF">    volumes:</span></span>
+<span class="line"><span style="color:#9ECBFF">      - ./data:/data</span></span>
+<span class="line"><span style="color:#9ECBFF">      - ./config:/config:ro</span></span>
+<span class="line"><span style="color:#9ECBFF">    networks:</span></span>
+<span class="line"><span style="color:#9ECBFF">      - default</span></span>
+<span class="line"><span style="color:#9ECBFF">      - backend</span></span>
+<span class="line"><span style="color:#9ECBFF">    healthcheck:</span></span>
+<span class="line"><span style="color:#9ECBFF">      test: ["CMD", "curl", "-fsS", "http://localhost:8008/health"]</span></span>
+<span class="line"><span style="color:#9ECBFF">      interval: 10s</span></span>
+<span class="line"><span style="color:#9ECBFF">      timeout: 5s</span></span>
+<span class="line"><span style="color:#9ECBFF">      retries: 6</span></span>
+<span class="line"><span style="color:#9ECBFF">      start_period: 20s</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#9ECBFF">networks:</span></span>
+<span class="line"><span style="color:#9ECBFF">  backend:</span></span>
+<span class="line"><span style="color:#9ECBFF">    internal: true</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#9ECBFF">volumes:</span></span>
+<span class="line"><span style="color:#9ECBFF">  postgres-data:</span></span>
+<span class="line"><span style="color:#9ECBFF">EOF</span></span></code></pre></div>
+<h2 id="configure-synapse">Configure Synapse</h2>
+<p>Have Synapse write its own <code>homeserver.yaml</code> and signing key into <code>data/</code>, then write the settings that make it a private chat server in <code>config/overrides.yaml</code>:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> run</span><span style="color:#79B8FF"> --rm</span><span style="color:#79B8FF"> --no-deps</span><span style="color:#79B8FF"> --entrypoint</span><span style="color:#9ECBFF"> /start.py</span><span style="color:#79B8FF"> \</span></span>
+<span class="line"><span style="color:#79B8FF">  -e</span><span style="color:#9ECBFF"> SYNAPSE_SERVER_NAME="</span><span style="color:#E1E4E8">$SERVER_NAME</span><span style="color:#9ECBFF">"</span><span style="color:#79B8FF"> -e</span><span style="color:#9ECBFF"> SYNAPSE_REPORT_STATS=no</span><span style="color:#9ECBFF"> synapse</span><span style="color:#9ECBFF"> generate</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79B8FF">set</span><span style="color:#79B8FF"> -a</span><span style="color:#E1E4E8">; </span><span style="color:#79B8FF">.</span><span style="color:#9ECBFF"> ./.env</span><span style="color:#E1E4E8">; </span><span style="color:#79B8FF">set</span><span style="color:#9ECBFF"> +a</span></span>
+<span class="line"><span style="color:#B392F0">cat</span><span style="color:#F97583"> ></span><span style="color:#9ECBFF"> config/overrides.yaml</span><span style="color:#F97583"> &#x3C;&#x3C;</span><span style="color:#9ECBFF">EOF</span></span>
+<span class="line"><span style="color:#9ECBFF">public_baseurl: "https://</span><span style="color:#E1E4E8">$SERVER_NAME</span><span style="color:#9ECBFF">:</span><span style="color:#E1E4E8">$PORT</span><span style="color:#9ECBFF">/"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#9ECBFF"># Accounts are made below by you, never by sign-up, and there is no federation.</span></span>
+<span class="line"><span style="color:#9ECBFF">enable_registration: false</span></span>
+<span class="line"><span style="color:#9ECBFF">federation_domain_whitelist: []</span></span>
+<span class="line"><span style="color:#9ECBFF">report_stats: false</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#9ECBFF">database:</span></span>
+<span class="line"><span style="color:#9ECBFF">  name: psycopg2</span></span>
+<span class="line"><span style="color:#9ECBFF">  args:</span></span>
+<span class="line"><span style="color:#9ECBFF">    user: synapse</span></span>
+<span class="line"><span style="color:#9ECBFF">    password: "</span><span style="color:#E1E4E8">$DB_PASSWORD</span><span style="color:#9ECBFF">"</span></span>
+<span class="line"><span style="color:#9ECBFF">    database: synapse</span></span>
+<span class="line"><span style="color:#9ECBFF">    host: postgres</span></span>
+<span class="line"><span style="color:#9ECBFF">    cp_min: 5</span></span>
+<span class="line"><span style="color:#9ECBFF">    cp_max: 10</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#9ECBFF"># Replaces the generated listener: clients only, behind tailscale serve.</span></span>
+<span class="line"><span style="color:#9ECBFF">listeners:</span></span>
+<span class="line"><span style="color:#9ECBFF">  - port: 8008</span></span>
+<span class="line"><span style="color:#9ECBFF">    tls: false</span></span>
+<span class="line"><span style="color:#9ECBFF">    type: http</span></span>
+<span class="line"><span style="color:#9ECBFF">    x_forwarded: true</span></span>
+<span class="line"><span style="color:#9ECBFF">    bind_addresses: ['::']</span></span>
+<span class="line"><span style="color:#9ECBFF">    resources:</span></span>
+<span class="line"><span style="color:#9ECBFF">      - names: [client]</span></span>
+<span class="line"><span style="color:#9ECBFF">        compress: false</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#9ECBFF"># Machine rooms must be in the room directory, and since Synapse 1.126 a room</span></span>
+<span class="line"><span style="color:#9ECBFF"># made by an ordinary account stays unlisted unless a rule allows it.</span></span>
+<span class="line"><span style="color:#9ECBFF">room_list_publication_rules:</span></span>
+<span class="line"><span style="color:#9ECBFF">  - action: allow</span></span>
+<span class="line"><span style="color:#9ECBFF">EOF</span></span></code></pre></div>
+<p><code>room_list_publication_rules</code> is what lets <code>skram-chat login</code> list a machine’s room. Without it <code>login</code> says it could not.</p>
+<h2 id="start-it-and-publish-it-to-the-tailnet">Start it and publish it to the tailnet</h2>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> up</span><span style="color:#79B8FF"> -d</span><span style="color:#79B8FF"> --wait</span><span style="color:#6A737D">                     # returns once both containers are healthy</span></span>
+<span class="line"><span style="color:#B392F0">curl</span><span style="color:#79B8FF"> -fsS</span><span style="color:#9ECBFF"> http://127.0.0.1:8008/health</span><span style="color:#6A737D">          # OK once Synapse is up</span></span>
+<span class="line"><span style="color:#B392F0">tailscale</span><span style="color:#9ECBFF"> serve</span><span style="color:#79B8FF"> --bg</span><span style="color:#79B8FF"> --https=</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8">$PORT</span><span style="color:#9ECBFF">"</span><span style="color:#9ECBFF"> http://127.0.0.1:8008</span></span>
+<span class="line"><span style="color:#B392F0">curl</span><span style="color:#79B8FF"> -fsS</span><span style="color:#9ECBFF"> "https://</span><span style="color:#E1E4E8">$SERVER_NAME</span><span style="color:#9ECBFF">:</span><span style="color:#E1E4E8">$PORT</span><span style="color:#9ECBFF">/_matrix/client/versions"</span></span></code></pre></div>
+<p>The last request, run from any machine on the tailnet, should list the server’s Matrix versions. To take the server off the tailnet, run <code>tailscale serve --https="$PORT" off</code>; <code>docker compose down</code> stops the containers and keeps the accounts and rooms in <code>data/</code> and the <code>postgres-data</code> volume.</p>
+<h2 id="make-the-accounts">Make the accounts</h2>
+<p>Make one account for each machine that sends messages, and one for you. Each command reads the password from the terminal and passes it on stdin, so it is on no command line. Use the same passwords when you log in below.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">for</span><span style="color:#E1E4E8"> name </span><span style="color:#F97583">in</span><span style="color:#9ECBFF"> studio</span><span style="color:#9ECBFF"> laptop</span><span style="color:#E1E4E8">; </span><span style="color:#F97583">do</span></span>
+<span class="line"><span style="color:#79B8FF">  read</span><span style="color:#79B8FF"> -rs</span><span style="color:#79B8FF"> -p</span><span style="color:#9ECBFF"> "password for </span><span style="color:#E1E4E8">$name</span><span style="color:#9ECBFF">: "</span><span style="color:#9ECBFF"> PW</span><span style="color:#E1E4E8">; </span><span style="color:#79B8FF">echo</span></span>
+<span class="line"><span style="color:#79B8FF">  printf</span><span style="color:#9ECBFF"> '%s'</span><span style="color:#9ECBFF"> "</span><span style="color:#E1E4E8">$PW</span><span style="color:#9ECBFF">"</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> exec</span><span style="color:#79B8FF"> -T</span><span style="color:#9ECBFF"> synapse</span><span style="color:#9ECBFF"> register_new_matrix_user</span><span style="color:#79B8FF"> \</span></span>
+<span class="line"><span style="color:#79B8FF">    -c</span><span style="color:#9ECBFF"> /data/homeserver.yaml</span><span style="color:#79B8FF"> -u</span><span style="color:#9ECBFF"> "</span><span style="color:#E1E4E8">$name</span><span style="color:#9ECBFF">"</span><span style="color:#79B8FF"> --password-file</span><span style="color:#9ECBFF"> /dev/stdin</span><span style="color:#79B8FF"> --no-admin</span><span style="color:#9ECBFF"> http://localhost:8008</span></span>
+<span class="line"><span style="color:#F97583">done</span></span>
+<span class="line"><span style="color:#79B8FF">read</span><span style="color:#79B8FF"> -rs</span><span style="color:#79B8FF"> -p</span><span style="color:#9ECBFF"> "password for sam: "</span><span style="color:#9ECBFF"> PW</span><span style="color:#E1E4E8">; </span><span style="color:#79B8FF">echo</span></span>
+<span class="line"><span style="color:#79B8FF">printf</span><span style="color:#9ECBFF"> '%s'</span><span style="color:#9ECBFF"> "</span><span style="color:#E1E4E8">$PW</span><span style="color:#9ECBFF">"</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> exec</span><span style="color:#79B8FF"> -T</span><span style="color:#9ECBFF"> synapse</span><span style="color:#9ECBFF"> register_new_matrix_user</span><span style="color:#79B8FF"> \</span></span>
+<span class="line"><span style="color:#79B8FF">  -c</span><span style="color:#9ECBFF"> /data/homeserver.yaml</span><span style="color:#79B8FF"> -u</span><span style="color:#9ECBFF"> sam</span><span style="color:#79B8FF"> --password-file</span><span style="color:#9ECBFF"> /dev/stdin</span><span style="color:#79B8FF"> --no-admin</span><span style="color:#9ECBFF"> http://localhost:8008</span></span></code></pre></div>
+<p>An account is <code>@name:&#x3C;magicdns-name></code>. The machine accounts are what agents on <code>studio</code> and <code>laptop</code> send as; <code>sam</code> is you, in Element X.</p>
+<h2 id="point-each-machine-at-it">Point each machine at it</h2>
+<p>On each machine, add a <code>chat:</code> block to <code>~/.config/skram/config.yaml</code>, with that machine’s own account name. This is <code>laptop</code>:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">chat</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  server</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">https://&#x3C;magicdns-name>:&#x3C;port></span></span>
+<span class="line"><span style="color:#85E89D">  account</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">laptop</span></span>
+<span class="line"><span style="color:#85E89D">  people</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">sam</span><span style="color:#E1E4E8">]</span></span></code></pre></div>
+<p><code>people</code> lists the accounts that are a person: each is invited to the room the machine makes. Log in, then install the listener and the agent wiring and check the result:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#79B8FF">read</span><span style="color:#79B8FF"> -rs</span><span style="color:#9ECBFF"> PW</span><span style="color:#E1E4E8"> &#x26;&#x26; </span><span style="color:#79B8FF">printf</span><span style="color:#9ECBFF"> '%s'</span><span style="color:#9ECBFF"> "</span><span style="color:#E1E4E8">$PW</span><span style="color:#9ECBFF">"</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> skram-chat</span><span style="color:#9ECBFF"> login</span></span>
+<span class="line"><span style="color:#B392F0">skram-chat</span><span style="color:#9ECBFF"> status</span></span>
+<span class="line"><span style="color:#B392F0">skram-chat</span><span style="color:#9ECBFF"> listener</span><span style="color:#9ECBFF"> install</span><span style="color:#6A737D">      # macOS; on another OS run `skram-chat listen` in a terminal that stays open</span></span>
+<span class="line"><span style="color:#B392F0">skram-chat</span><span style="color:#9ECBFF"> agent</span><span style="color:#9ECBFF"> install-rules</span></span>
+<span class="line"><span style="color:#B392F0">skram-chat</span><span style="color:#9ECBFF"> doctor</span></span></code></pre></div>
+<p><code>doctor</code> exits 0 when the server answers, the token is good, the listener is running and the journal is fresh, and the hooks and the MCP server are installed; each failing check names its fix. The listener check passes while <code>skram-chat listen</code> is running. <code>agent install-rules</code> needs Claude Code installed. Repeat on <code>studio</code> with <code>account: studio</code>.</p>
+<h2 id="sign-in-from-element-x">Sign in from Element X</h2>
+<ol>
+<li>Install the Tailscale app on the phone and sign in to the same tailnet. The phone reaches the server only while Tailscale is on.</li>
+<li>Install Element X, choose to sign in with another server, and enter <code>https://&#x3C;magicdns-name>:&#x3C;port></code>.</li>
+<li>Sign in as <code>sam</code> with the password you chose.</li>
+</ol>
+<p>Element X needs no other setup: Synapse answers sliding sync natively. The machine rooms (<code>laptop</code>, <code>studio</code>) are in the room directory, and <code>sam</code> was invited to each one <code>login</code> made. An Ask to you arrives in your direct room with the machine; type under it, in its thread or as a reply, and your message is the Reply. Push notifications work with the server on the tailnet only, because the phone fetches each message from the server itself; the message text shows only while Tailscale is on.</p></div>  </article> </div> <div hidden data-skram-copy-defaults data-copied="Copied" data-failed="Copy failed"></div> <script type="module">async function s(e){try{return await navigator.clipboard.writeText(e),!0}catch{return!1}}document.addEventListener("click",async e=>{const t=e.target?.closest("button[data-skram-copy]");if(!t)return;const o=t.closest(".skram-code"),c=o?.querySelector("pre"),a=o?.querySelector(".skram-copy-status");if(!c||!a)return;const r=await s(c.innerText.replace(/\n$/,"")),n=document.querySelector("[data-skram-copy-defaults]");a.textContent=r?t.dataset.copied??n?.dataset.copied??"Copied":t.dataset.failed??n?.dataset.failed??"Copy failed",window.setTimeout(()=>{a.textContent=""},2e3)});</script>   </main> <footer>Skram Studios</footer> </body></html>

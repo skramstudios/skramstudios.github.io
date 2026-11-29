@@ -1,9 +1,9 @@
 {
-  "site": "f692aada5665c89871b18103edfc0524e95a1801",
+  "site": "e32ce4cd65ca3156cc10df6b315bd5ea3c967dc7",
   "products": {
-    "skram": "v0.24.0",
-    "vault": "v0.10.1",
-    "tunnel": "v0.5.1",
-    "chat": "v0.1.1"
+    "skram": "v0.24.1",
+    "vault": "v0.10.2",
+    "tunnel": "v0.5.2",
+    "chat": "v0.1.2"
   }
 }

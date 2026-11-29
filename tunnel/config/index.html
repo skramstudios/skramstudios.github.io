@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-rxt23v6u> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Skram Studios makes skram and its companions."><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20width%3D%22100%22%20height%3D%22100%22%20role%3D%22img%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20fill%3D%22%23334155%22%20d%3D%22M50%2012%20L86%2042%20a5%205%200%200%201%202%204%20V80%20a8%208%200%200%201-8%208%20H20%20a8%208%200%200%201-8-8%20V46%20a5%205%200%200%201%202-4%20Z%20M50%2048%20C44%2040%2032%2042%2032%2052%20C32%2061%2042%2066%2050%2074%20C58%2066%2068%2061%2068%2052%20C68%2042%2056%2040%2050%2048%20Z%22%2F%3E%3C%2Fsvg%3E"><meta name="build-sha" content="dev"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;family=JetBrains%20Mono:wght@400;700&amp;display=swap" rel="stylesheet"><title>Configuration · skram-tunnel | Skram Studios</title><style>
+:root {
+  --color-primary: #334155;
+  --color-secondary: #64748B;
+  --color-accent: #475569;
+  --color-background: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-border: #E2E8F0;
+  --color-text: #0F172A;
+  --color-muted: #64748B;
+  --color-success: #16A34A;
+  --color-warning: #F59E0B;
+  --color-error: #DC2626;
+  --color-checked-text: #ffffff;
+  
+  --color-success-bg: color-mix(in srgb, #16A34A 12%, #F8FAFC);
+  --color-success-border: color-mix(in srgb, #16A34A 30%, #F8FAFC);
+  --color-warning-bg: color-mix(in srgb, #F59E0B 14%, #F8FAFC);
+  --color-warning-border: color-mix(in srgb, #F59E0B 30%, #F8FAFC);
+  --color-error-bg: color-mix(in srgb, #DC2626 12%, #F8FAFC);
+  --color-error-border: color-mix(in srgb, #DC2626 30%, #F8FAFC);
+  
+  --color-surface-raised: color-mix(in srgb, #FFFFFF 96%, #0F172A);
+  
+  --color-card-background: #FFFFFF;
+  --color-info: #64748B;
+  --color-info-bg: color-mix(in srgb, #64748B 12%, #F8FAFC);
+  --color-info-border: color-mix(in srgb, #64748B 30%, #F8FAFC);
+  --color-muted-bg: color-mix(in srgb, #64748B 12%, #F8FAFC);
+  --color-muted-border: color-mix(in srgb, #64748B 30%, #F8FAFC);
+  --color-accent-muted: color-mix(in srgb, #475569 60%, #F8FAFC);
+  --color-accent-bright: color-mix(in srgb, #475569 85%, white);
+  --color-warm: color-mix(in srgb, #475569 70%, #E7A03C);
+  --color-cool: color-mix(in srgb, #475569 70%, #3C7CE7);
+  --font-numeric: 'Manrope', system-ui, sans-serif;
+  --border-radius: 16px;
+  --card-radius: 20px;
+  --button-radius: 8px;
+  --max-width: 1280px;
+  --color-bg-tint: color-mix(in srgb, #334155 4%, #F8FAFC);
+  --color-bg-deep: #0B0B1F;
+  --color-primary-soft: color-mix(in srgb, #334155 8%, #F8FAFC);
+  --color-line: #E2E8F0;
+  --color-line-soft: color-mix(in srgb, #E2E8F0 50%, transparent);
+  --shadow: 0 1px 3px color-mix(in srgb, #334155 14%, transparent),
+            0 1px 2px color-mix(in srgb, #334155 10%, transparent);
+  --shadow-lg: 0 8px 24px color-mix(in srgb, #334155 18%, transparent);
+}
+html {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-weight: 600;
+}
+code, pre {
+  font-family: 'JetBrains Mono', monospace;
+}
+</style><link rel="stylesheet" href="/_astro/BaseLayout.CQUqlof3.css"><link rel="stylesheet" href="/_astro/DocsPage.PZrv6dPE.css"></head> <body data-astro-cid-rxt23v6u> <header> <a href="/">Skram Studios</a>  · <a href="/skram">skram</a> · <a href="/vault">skram-vault</a> · <a href="/tunnel">skram-tunnel</a> · <a href="/chat">skram-chat</a>
+· <a href="/changelog">Changelog</a> </header> <main data-astro-cid-rxt23v6u>  <div class="skram-sidebar-layout" data-astro-cid-u676xv4f> <aside class="skram-sidebar-layout-nav" aria-label="skram-tunnel navigation" data-astro-cid-u676xv4f>  <a class="docs-nav-home" href="/tunnel">skram-tunnel</a> <div class="skram-search"> <pagefind-config instance="docs-tunnel" bundle-path="/pagefind/"></pagefind-config> <script type="module" src="/_astro/PagefindConfig.astro_astro_type_script_index_0_lang.CaARqD8S.js"></script> <pagefind-searchbox placeholder="Search skram-tunnel…" instance="docs-tunnel" class="skram-search-box"></pagefind-searchbox> </div> <ul class="skram-sidebar-list" data-astro-cid-cl3i2tig> <li data-astro-cid-cl3i2tig> <a href="/tunnel" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Overview </a>  </li><li data-astro-cid-cl3i2tig> <a href="/tunnel/providers" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Providers </a>  </li><li data-astro-cid-cl3i2tig> <a href="/tunnel/config" class="skram-sidebar-link current" aria-current="page" data-astro-cid-cl3i2tig> Configuration </a>  </li><li data-astro-cid-cl3i2tig> <a href="/tunnel/multi-host-login" class="skram-sidebar-link" data-astro-cid-cl3i2tig> A login that spans several hosts </a>  </li><li data-astro-cid-cl3i2tig> <a href="/tunnel/agents" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Agents </a>  </li> </ul>  </aside> <article class="skram-sidebar-layout-main" data-pagefind-body data-astro-cid-u676xv4f>    <nav class="skram-breadcrumb" aria-label="Breadcrumb" data-astro-cid-7urytebm> <ol data-astro-cid-7urytebm> <li data-astro-cid-7urytebm><a href="/tunnel" data-astro-cid-7urytebm>skram-tunnel</a></li> <li data-astro-cid-7urytebm> <span aria-current="page" data-astro-cid-7urytebm>Configuration</span> </li> </ol> </nav> <div class="docs-body"><h1 id="configuration">Configuration</h1>
+<p><code>skram-tunnel</code> reads <code>~/.config/skram/config.yaml</code> (or the file named by <code>--config</code>), the same file skram and skram-vault read, and decodes only its top-level <code>tunnel:</code> key. Every other key, known or not, is ignored.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">tunnel</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  provider</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">cloudflared</span><span style="color:#6A737D">            # default for every target; ngrok if unset</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#85E89D">  cloudflared</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    token_file</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/.config/skram/cloudflared.token</span><span style="color:#6A737D">   # named tunnels only</span></span>
+<span class="line"><span style="color:#85E89D">  tailscale</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    https_port</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">8443</span><span style="color:#6A737D">               # 443 by default; Funnel allows 443, 8443, 10000</span></span>
+<span class="line"><span style="color:#85E89D">  ngrok</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    api_port</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">4040</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#85E89D">  targets</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    myapp</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">      app</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">http://localhost:44324</span></span>
+<span class="line"><span style="color:#85E89D">      idp</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">http://localhost:48080</span></span>
+<span class="line"><span style="color:#85E89D">      oidc</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">zitadel</span></span>
+<span class="line"><span style="color:#85E89D">      upstreams</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">        data</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">http://localhost:43134</span><span style="color:#6A737D">    # a bare URL is mounted at /__data</span></span>
+<span class="line"><span style="color:#85E89D">        login</span><span style="color:#E1E4E8">:                          </span><span style="color:#6A737D"># an object may own paths instead</span></span>
+<span class="line"><span style="color:#85E89D">          url</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">http://localhost:43135</span></span>
+<span class="line"><span style="color:#85E89D">          paths</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">/oauth</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#85E89D">    staging</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">      app</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"3000"</span></span>
+<span class="line"><span style="color:#85E89D">      provider</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">tailscale:serve</span><span style="color:#6A737D">    # overrides tunnel.provider</span></span>
+<span class="line"><span style="color:#85E89D">    pinned</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">      app</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"3000"</span></span>
+<span class="line"><span style="color:#85E89D">      provider</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">ngrok</span></span>
+<span class="line"><span style="color:#85E89D">      domain</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">my-name.ngrok-free.dev</span></span>
+<span class="line"><span style="color:#85E89D">    vpn</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">      app</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"3000"</span></span>
+<span class="line"><span style="color:#85E89D">      public_url</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">https://preview.internal.example.com</span></span></code></pre></div>
+<p>Flags win over the target, and the target over <code>tunnel.provider</code>. A transport chosen on the command line replaces the target’s whole choice, so <code>skram-tunnel vpn --provider cloudflared</code> drops the configured <code>public_url</code>.</p>
+<p>A target is shared by name: <code>skram-tunnel myapp</code>. Its <code>repos:</code> list names entries in the top-level <code>repos:</code> block, which decides whose agent rules mention it (<a href="/tunnel/agents#agent-rules-for-a-checkout">Agents</a>).</p>
+<p>Secrets stay out of this file: tokens come from the environment, from the provider’s own config, or from a <code>token_file</code>.</p>
+<p><code>SKRAM_TUNNEL_PROJECT</code> overrides the compose project name (default <code>skram-tunnel</code>) and every container name with it (<code>&#x3C;project>-traefik</code>, <code>&#x3C;project>-ngrok</code>, <code>&#x3C;project>-cloudflared</code>), so a second, isolated tunnel stack can run beside the default one without colliding on containers or networks.</p></div>  </article> </div> <div hidden data-skram-copy-defaults data-copied="Copied" data-failed="Copy failed"></div> <script type="module">async function s(e){try{return await navigator.clipboard.writeText(e),!0}catch{return!1}}document.addEventListener("click",async e=>{const t=e.target?.closest("button[data-skram-copy]");if(!t)return;const o=t.closest(".skram-code"),c=o?.querySelector("pre"),a=o?.querySelector(".skram-copy-status");if(!c||!a)return;const r=await s(c.innerText.replace(/\n$/,"")),n=document.querySelector("[data-skram-copy-defaults]");a.textContent=r?t.dataset.copied??n?.dataset.copied??"Copied":t.dataset.failed??n?.dataset.failed??"Copy failed",window.setTimeout(()=>{a.textContent=""},2e3)});</script>   </main> <footer>Skram Studios</footer> </body></html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-rxt23v6u> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Skram Studios makes skram and its companions."><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20width%3D%22100%22%20height%3D%22100%22%20role%3D%22img%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20fill%3D%22%23334155%22%20d%3D%22M50%2012%20L86%2042%20a5%205%200%200%201%202%204%20V80%20a8%208%200%200%201-8%208%20H20%20a8%208%200%200%201-8-8%20V46%20a5%205%200%200%201%202-4%20Z%20M50%2048%20C44%2040%2032%2042%2032%2052%20C32%2061%2042%2066%2050%2074%20C58%2066%2068%2061%2068%2052%20C68%2042%2056%2040%2050%2048%20Z%22%2F%3E%3C%2Fsvg%3E"><meta name="build-sha" content="dev"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;family=JetBrains%20Mono:wght@400;700&amp;display=swap" rel="stylesheet"><title>Set up a vault · skram-vault | Skram Studios</title><style>
+:root {
+  --color-primary: #334155;
+  --color-secondary: #64748B;
+  --color-accent: #475569;
+  --color-background: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-border: #E2E8F0;
+  --color-text: #0F172A;
+  --color-muted: #64748B;
+  --color-success: #16A34A;
+  --color-warning: #F59E0B;
+  --color-error: #DC2626;
+  --color-checked-text: #ffffff;
+  
+  --color-success-bg: color-mix(in srgb, #16A34A 12%, #F8FAFC);
+  --color-success-border: color-mix(in srgb, #16A34A 30%, #F8FAFC);
+  --color-warning-bg: color-mix(in srgb, #F59E0B 14%, #F8FAFC);
+  --color-warning-border: color-mix(in srgb, #F59E0B 30%, #F8FAFC);
+  --color-error-bg: color-mix(in srgb, #DC2626 12%, #F8FAFC);
+  --color-error-border: color-mix(in srgb, #DC2626 30%, #F8FAFC);
+  
+  --color-surface-raised: color-mix(in srgb, #FFFFFF 96%, #0F172A);
+  
+  --color-card-background: #FFFFFF;
+  --color-info: #64748B;
+  --color-info-bg: color-mix(in srgb, #64748B 12%, #F8FAFC);
+  --color-info-border: color-mix(in srgb, #64748B 30%, #F8FAFC);
+  --color-muted-bg: color-mix(in srgb, #64748B 12%, #F8FAFC);
+  --color-muted-border: color-mix(in srgb, #64748B 30%, #F8FAFC);
+  --color-accent-muted: color-mix(in srgb, #475569 60%, #F8FAFC);
+  --color-accent-bright: color-mix(in srgb, #475569 85%, white);
+  --color-warm: color-mix(in srgb, #475569 70%, #E7A03C);
+  --color-cool: color-mix(in srgb, #475569 70%, #3C7CE7);
+  --font-numeric: 'Manrope', system-ui, sans-serif;
+  --border-radius: 16px;
+  --card-radius: 20px;
+  --button-radius: 8px;
+  --max-width: 1280px;
+  --color-bg-tint: color-mix(in srgb, #334155 4%, #F8FAFC);
+  --color-bg-deep: #0B0B1F;
+  --color-primary-soft: color-mix(in srgb, #334155 8%, #F8FAFC);
+  --color-line: #E2E8F0;
+  --color-line-soft: color-mix(in srgb, #E2E8F0 50%, transparent);
+  --shadow: 0 1px 3px color-mix(in srgb, #334155 14%, transparent),
+            0 1px 2px color-mix(in srgb, #334155 10%, transparent);
+  --shadow-lg: 0 8px 24px color-mix(in srgb, #334155 18%, transparent);
+}
+html {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-weight: 600;
+}
+code, pre {
+  font-family: 'JetBrains Mono', monospace;
+}
+</style><link rel="stylesheet" href="/_astro/BaseLayout.CQUqlof3.css"><link rel="stylesheet" href="/_astro/DocsPage.PZrv6dPE.css"></head> <body data-astro-cid-rxt23v6u> <header> <a href="/">Skram Studios</a>  · <a href="/skram">skram</a> · <a href="/vault">skram-vault</a> · <a href="/tunnel">skram-tunnel</a> · <a href="/chat">skram-chat</a>
+· <a href="/changelog">Changelog</a> </header> <main data-astro-cid-rxt23v6u>  <div class="skram-sidebar-layout" data-astro-cid-u676xv4f> <aside class="skram-sidebar-layout-nav" aria-label="skram-vault navigation" data-astro-cid-u676xv4f>  <a class="docs-nav-home" href="/vault">skram-vault</a> <div class="skram-search"> <pagefind-config instance="docs-vault" bundle-path="/pagefind/"></pagefind-config> <script type="module" src="/_astro/PagefindConfig.astro_astro_type_script_index_0_lang.CaARqD8S.js"></script> <pagefind-searchbox placeholder="Search skram-vault…" instance="docs-vault" class="skram-search-box"></pagefind-searchbox> </div> <ul class="skram-sidebar-list" data-astro-cid-cl3i2tig> <li data-astro-cid-cl3i2tig> <a href="/vault" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Overview </a>  </li><li data-astro-cid-cl3i2tig> <a href="/vault/setup" class="skram-sidebar-link current" aria-current="page" data-astro-cid-cl3i2tig> Set up a vault </a>  </li><li data-astro-cid-cl3i2tig> <a href="/vault/agent-setup" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Agent setup </a>  </li><li data-astro-cid-cl3i2tig> <a href="/vault/mcp" class="skram-sidebar-link" data-astro-cid-cl3i2tig> MCP </a>  </li><li data-astro-cid-cl3i2tig> <a href="/vault/secrets" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Secrets </a>  </li><li data-astro-cid-cl3i2tig> <a href="/vault/troubleshooting" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Troubleshooting </a>  </li><li data-astro-cid-cl3i2tig> <a href="/vault/vault-shape" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Vault shape </a>  </li><li data-astro-cid-cl3i2tig> <a href="/vault/commands" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Commands </a>  </li> </ul>  </aside> <article class="skram-sidebar-layout-main" data-pagefind-body data-astro-cid-u676xv4f>    <nav class="skram-breadcrumb" aria-label="Breadcrumb" data-astro-cid-7urytebm> <ol data-astro-cid-7urytebm> <li data-astro-cid-7urytebm><a href="/vault" data-astro-cid-7urytebm>skram-vault</a></li> <li data-astro-cid-7urytebm> <span aria-current="page" data-astro-cid-7urytebm>Set up a vault</span> </li> </ol> </nav> <div class="docs-body"><h1 id="set-up-a-vault">Set up a vault</h1>
+<p>The README’s three steps install the binary, create a vault and register the MCP server. This page covers what <code>init</code> does, the <code>repos:</code> block that covers checkouts with namespaces, checking the install, and adopting a vault you already have.</p>
+<h2 id="create-a-vault-skram-vault-init">Create a vault: <code>skram-vault init</code></h2>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> init</span><span style="color:#9ECBFF"> ~/vault</span><span style="color:#79B8FF"> --namespace</span><span style="color:#9ECBFF"> my-app</span><span style="color:#79B8FF"> --dry-run</span><span style="color:#6A737D">   # show exactly what would change</span></span>
+<span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> init</span><span style="color:#9ECBFF"> ~/vault</span><span style="color:#79B8FF"> --namespace</span><span style="color:#9ECBFF"> my-app</span><span style="color:#79B8FF"> --yes</span><span style="color:#6A737D">       # do it</span></span></code></pre></div>
+<p><code>init</code> creates the directory, runs <code>git init</code>, creates <code>shared/</code> and the <code>my-app/</code> namespace, commits the generated indexes, and writes a <code>vault:</code> block into <code>~/.config/skram/config.yaml</code> (creating the file if you have none) with specs and tickets turned on. Standing in a git checkout, it also offers a <code>repos:</code> entry for that checkout.</p>
+<p>It is additive only. It writes on <code>--yes</code> or when you answer <code>y</code> at a terminal, never from a pipe; <code>--dry-run</code> prints the YAML diff and writes nothing. Your comments and key order in an existing config survive, and the result is parsed before the file is replaced. Run it twice and the second run says there is nothing to do.</p>
+<p>Until a config has a <code>vault:</code> block, every command that touches the vault refuses to run, exits non-zero, and points you back here.</p>
+<h2 id="cover-your-checkouts-the-repos-block">Cover your checkouts: the <code>repos:</code> block</h2>
+<p>The <code>repos:</code> block says which namespaces apply inside which checkout. If you already have one to copy, paste it under the top level of <code>~/.config/skram/config.yaml</code>; otherwise write one:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">repos</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  my-app</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    remote</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">my-org/my-app</span><span style="color:#6A737D">            # owner/name or any git URL; every checkout with this origin matches</span></span>
+<span class="line"><span style="color:#85E89D">    paths</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">~/Dev/my-app</span><span style="color:#E1E4E8">]            </span><span style="color:#6A737D"># checkouts on this machine (~ and globs); the fallback when there is no origin</span></span>
+<span class="line"><span style="color:#85E89D">    namespaces</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">my-app</span><span style="color:#E1E4E8">]             </span><span style="color:#6A737D"># vault namespaces in scope here; `shared` is always in scope</span></span>
+<span class="line"><span style="color:#85E89D">vault</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  path</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/vault</span><span style="color:#6A737D">                      # the git repo from `init`</span></span>
+<span class="line"><span style="color:#85E89D">  specs</span><span style="color:#E1E4E8">: {}                          </span><span style="color:#6A737D"># turn on `skram-vault spec` and the spec_* tools</span></span>
+<span class="line"><span style="color:#85E89D">  tickets</span><span style="color:#E1E4E8">: {}                        </span><span style="color:#6A737D"># turn on `skram-vault ticket` and the ticket_* tools</span></span></code></pre></div>
+<p>Lore is always on. Specs and tickets are each on only when their key is present; <code>init</code> writes both, and a <code>vault:</code> block you wrote by hand needs them added.</p>
+<p>From inside <code>~/Dev/my-app</code>, <code>skram-vault index</code> and <code>skram-vault lore search</code> cover <code>my-app</code> and <code>shared</code>. Elsewhere they cover every namespace.</p>
+<p>The file is read for exactly three top-level keys, <code>repos:</code>, <code>vault:</code> and <code>secrets:</code> (see <a href="/vault/secrets">Dev secrets</a>). Every other key is ignored, so a config file shared with other tools, or one holding nothing but these blocks, both work. A malformed <code>repos:</code> or <code>vault:</code> block is a hard error rather than a silent skip.</p>
+<h2 id="check-the-install">Check the install</h2>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> doctor</span></span></code></pre></div>
+<p>Prints <code>[ok]</code> / <code>[--]</code> / <code>[!!]</code> lines. The vault line gives its path, namespaces, spec and ticket counts and every lint problem, the root index included. Each <code>repos:</code> entry that names namespaces gets a line. A namespace the vault does not have is an issue. A remote no checkout on this machine matches, or a path spelled in a different case than on disk, is a note. The MCP line says whether the server is registered at user scope, with the exact <code>claude mcp add</code> line when it is not, and flags a registration that launches something other than <code>skram-vault mcp</code>. Each covered checkout gets a line saying whether its agent files are current. <code>doctor</code> exits 1 when any <code>[!!]</code> line is printed. Missing agent files are a note and a stale one is an issue; both come from the same plan as <code>agent install-rules --check</code>.</p>
+<h2 id="adopt-a-vault-you-already-have">Adopt a vault you already have</h2>
+<p>Point the config at it. <code>init</code> on an existing path adopts it and never modifies what is inside:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> init</span><span style="color:#9ECBFF"> ~/existing-vault</span><span style="color:#79B8FF"> --dry-run</span></span></code></pre></div>
+<p>An existing <code>.git</code> and <code>shared/</code> are kept, an existing <code>vault:</code> block is printed and left alone, and a <code>repos:</code> entry you wrote is never edited; if it lacks the <code>namespaces:</code> line, <code>init</code> prints the line to add.</p>
+<p><strong>A vault built by hand.</strong> Each namespace directory has an <code>index.md</code> whose first line is the <code>&#x3C;!-- generated</code> marker, and there is no <code>lore.md</code>. Tell the vault to keep using that file name rather than starting a second index beside it:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">vault</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  path</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">~/existing-vault</span></span>
+<span class="line"><span style="color:#85E89D">  lore</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    index_name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">index.md</span></span></code></pre></div>
+<p><code>init</code> proposes this line when it finds that shape. It never regenerates anything for you. Before your first write, read the vault’s own report:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram-vault</span><span style="color:#9ECBFF"> lint</span><span style="color:#6A737D">          # missing summaries, bad statuses, broken links, stale indexes</span></span></code></pre></div>
+<p>then run <code>skram-vault regen</code> when you are happy with it and look at the <code>git diff</code> it leaves. (<code>index_name: vault.md</code> is rejected: that name belongs to the root index.)</p>
+<p>Topics are any <code>.md</code> file with a frontmatter block:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#E1E4E8">---</span></span>
+<span class="line"><span style="color:#85E89D">title</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Webhook retries</span></span>
+<span class="line"><span style="color:#85E89D">summary</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">The gateway retries three times, then drops silently.</span></span>
+<span class="line"><span style="color:#85E89D">status</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Confirmed</span></span>
+<span class="line"><span style="color:#85E89D">related</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">gateway-timeouts</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#85E89D">updated</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">2026-01-01</span></span>
+<span class="line"><span style="color:#E1E4E8">---</span></span>
+<span class="line"><span style="color:#E1E4E8">Body in plain markdown.</span></span></code></pre></div>
+<p><code>title</code>, <code>summary</code>, <code>status</code>, <code>related</code>, and <code>updated</code> are the ones the vault reads; any other keys you add pass through untouched.</p></div>  </article> </div> <div hidden data-skram-copy-defaults data-copied="Copied" data-failed="Copy failed"></div> <script type="module">async function s(e){try{return await navigator.clipboard.writeText(e),!0}catch{return!1}}document.addEventListener("click",async e=>{const t=e.target?.closest("button[data-skram-copy]");if(!t)return;const o=t.closest(".skram-code"),c=o?.querySelector("pre"),a=o?.querySelector(".skram-copy-status");if(!c||!a)return;const r=await s(c.innerText.replace(/\n$/,"")),n=document.querySelector("[data-skram-copy-defaults]");a.textContent=r?t.dataset.copied??n?.dataset.copied??"Copied":t.dataset.failed??n?.dataset.failed??"Copy failed",window.setTimeout(()=>{a.textContent=""},2e3)});</script>   </main> <footer>Skram Studios</footer> </body></html>

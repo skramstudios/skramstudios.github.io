@@ -59,58 +59,44 @@ code, pre {
 }
 </style><link rel="stylesheet" href="/_astro/BaseLayout.CQUqlof3.css"><link rel="stylesheet" href="/_astro/DocsPage.PZrv6dPE.css"></head> <body data-astro-cid-rxt23v6u> <header> <a href="/">Skram Studios</a>  · <a href="/skram">skram</a> · <a href="/vault">skram-vault</a> · <a href="/tunnel">skram-tunnel</a> · <a href="/chat">skram-chat</a>
 · <a href="/changelog">Changelog</a> </header> <main data-astro-cid-rxt23v6u>  <div class="skram-sidebar-layout" data-astro-cid-u676xv4f> <aside class="skram-sidebar-layout-nav" aria-label="skram navigation" data-astro-cid-u676xv4f>  <a class="docs-nav-home" href="/skram">skram</a> <div class="skram-search"> <pagefind-config instance="docs-skram" bundle-path="/pagefind/"></pagefind-config> <script type="module" src="/_astro/PagefindConfig.astro_astro_type_script_index_0_lang.CaARqD8S.js"></script> <pagefind-searchbox placeholder="Search skram…" instance="docs-skram" class="skram-search-box"></pagefind-searchbox> </div> <ul class="skram-sidebar-list" data-astro-cid-cl3i2tig> <li data-astro-cid-cl3i2tig> <a href="/skram" class="skram-sidebar-link current" aria-current="page" data-astro-cid-cl3i2tig> Overview </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/how-it-works" class="skram-sidebar-link" data-astro-cid-cl3i2tig> How it works </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/agent-setup" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Agent setup </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/mcp" class="skram-sidebar-link" data-astro-cid-cl3i2tig> MCP </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/config" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Configuration </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/runners" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Runners </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/herdr" class="skram-sidebar-link" data-astro-cid-cl3i2tig> herdr </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/notifications" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Notifications </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/troubleshooting" class="skram-sidebar-link" data-astro-cid-cl3i2tig> Troubleshooting </a>  </li><li data-astro-cid-cl3i2tig> <a href="/skram/faq" class="skram-sidebar-link" data-astro-cid-cl3i2tig> FAQ </a>  </li> </ul>  </aside> <article class="skram-sidebar-layout-main" data-pagefind-body data-astro-cid-u676xv4f>    <nav class="skram-breadcrumb" aria-label="Breadcrumb" data-astro-cid-7urytebm> <ol data-astro-cid-7urytebm> <li data-astro-cid-7urytebm><a href="/skram" data-astro-cid-7urytebm>skram</a></li> <li data-astro-cid-7urytebm> <span aria-current="page" data-astro-cid-7urytebm>Overview</span> </li> </ol> </nav> <div class="docs-body"><h1 id="skram-documentation">Skram documentation</h1>
-<p>One job queue you and your coding agents share: one job at a time per shared
-resource, every run logged.</p>
-<p>These pages are written for someone who has only the binary. Start at the
-<a href="https://github.com/skramstudios/skram/blob/v0.24.0/README.md">README</a> for what Skram is, how to install it, and the first
-loop; come back here for the detail. Every page is published from the same
-release as the binary, so it describes the version you are running:</p>
-<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> version</span><span style="color:#6A737D">                   # which release this is</span></span>
-<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> doctor</span><span style="color:#6A737D">                    # what this machine still needs</span></span>
-<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> discover</span><span style="color:#6A737D">                  # every project, target, and typical duration</span></span></code></pre></div>
-<h2 id="pages">Pages</h2>
+<p>One job queue you and your coding agents share: one job at a time per shared resource, every run logged.</p>
+<p><img src="/skram/_assets/tui.gif" alt="skram tui: a running job and its log, a target launched from the Launch tab, and a hold in the Queue tab"></p>
+<p>These pages are written for someone who has only the binary, and each is published from the same release, so it describes the version you are running.</p>
+<h2 id="30-second-setup">30-second setup</h2>
+<p>With Homebrew on macOS (Homebrew 7 loads a cask only from a tap you trust):</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">brew</span><span style="color:#9ECBFF"> trust</span><span style="color:#9ECBFF"> skramstudios/tap</span></span>
+<span class="line"><span style="color:#B392F0">brew</span><span style="color:#9ECBFF"> install</span><span style="color:#9ECBFF"> skramstudios/tap/skram</span></span></code></pre></div>
+<p>Without Homebrew, the install script: <code>curl -fsSL https://raw.githubusercontent.com/skramstudios/skram/main/install.sh | sh</code>. Then, in a checkout:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> init</span><span style="color:#79B8FF"> --detect</span><span style="color:#9ECBFF"> .</span><span style="color:#79B8FF"> --yes</span><span style="color:#6A737D">     # register its Makefile, Taskfile, justfile, or ops script</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> run</span><span style="color:#F97583"> &#x3C;</span><span style="color:#9ECBFF">targe</span><span style="color:#E1E4E8">t</span><span style="color:#F97583">></span><span style="color:#6A737D">              # enqueue one of the targets it found (add the project name outside its checkout)</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> doctor</span><span style="color:#6A737D">                    # what this machine still needs</span></span></code></pre></div>
+<h2 id="tour-by-problem">Tour by problem</h2>
+<p>Each problem below has a page of reference.</p>
 <ul>
-<li><a href="/skram/config">Configuration reference</a> — every key of the config file, with its
-default and what changes when you set it: the project blocks and their
-backends, resources, ephemeral targets, guard allow lists, workflows, the
-reaper’s budgets, and the repo entries that say what is true inside a
-checkout.</li>
-<li><a href="/skram/how-it-works">How it works</a> — what a job is on disk, the queue file and
-the lock in front of it, the processor that starts on demand and exits when
-idle, how an item that names more than one resource is scheduled, a hold
-against a drain against a kill, what an ephemeral target is and what <code>--now</code>
-really does, what <code>--on-error stop</code> cancels and what it leaves alone, and
-how an estimate falls back from a flag combination to the target to the
-project.</li>
-<li><a href="/skram/agent-setup">Agent setup</a> — registering Skram’s MCP server for an agent,
-what <code>skram agent install-rules</code> writes into a checkout and why none of it
-is committed, the guard hook and which command lines it stops, how the actor
-on each item is detected and overridden, and the exit codes an agent should
-branch on.</li>
-<li><a href="/skram/mcp">MCP</a> — the tools <code>skram mcp</code> serves, the JSON each one takes and
-returns, and the resources it exposes.</li>
-<li><a href="/skram/runners">Runners</a> — sending a job to another machine over SSH with
-<code>--runner</code>: <a href="/skram/runners#setting-up-a-machine-as-a-runner">setting up a machine as a
-runner</a> and checking it with
-<code>skram runner check</code>, declaring one with <code>skram runner add</code>, <a href="/skram/runners#what-is-not-true-about-runners">what is not
-true about runners</a>, what travels
-and what stays, where the runner keeps things, <a href="/skram/runners#splitting-a-suite-across-runners">splitting a suite across
-runners</a>, and the SSH program
-every call goes through.</li>
-<li><a href="/skram/herdr">herdr</a> — the sidebar row the processor keeps, the plugin actions, and
-the key bindings for them.</li>
-<li><a href="/skram/notifications">Notifications</a> — the one-time macOS setup that makes job-end
-notifications appear, and how to turn them off.</li>
-<li><a href="/skram/troubleshooting">Troubleshooting</a> — an item that never starts (is the
-queue held, and who held it), a processor that died and where its log is, a
-quarantined binary, silent notifications, <a href="/skram/troubleshooting#runner-jobs">runner
-jobs</a> (keychain errors over SSH, a sleeping
-runner), how to read what <code>skram doctor</code> prints, and every <code>SKRAM_*</code>
-variable in one table.</li>
-<li><a href="/skram/faq">Questions</a> — why this rather than a single-terminal job queue or a lock
-file, whether it works alongside worktrees, whether the source is available,
-and what it sends anywhere (nothing).</li>
+<li><strong>Two callers, one cluster</strong>: a lane per <code>resource:</code>, and <code>status</code> says who asked. See <a href="/skram/how-it-works#lanes-and-the-rule-for-an-item-with-two-resources">how it works</a>.</li>
+<li><strong>You need the cluster to yourself</strong>: <code>skram hold</code>. See <a href="/skram/how-it-works#hold-drain-kill-cancel">hold, drain, kill, cancel</a>.</li>
+<li><strong>An agent should not poll or guess</strong>: enqueue, wait, explain. See <a href="/skram/agent-setup">agent setup</a> and <a href="/skram/mcp">MCP</a>.</li>
+<li><strong>An agent runs the script around the queue</strong>: the guard hook. See <a href="/skram/agent-setup#3-install-the-guard">installing the guard</a>.</li>
+<li><strong>You already proved it</strong>: <code>ledger:</code>. See <a href="/skram/how-it-works#skipping-a-proof-that-already-passed-ledger">skipping a proof that already passed</a>.</li>
+<li><strong>One machine is not enough</strong>: runners. See <a href="/skram/runners">runners</a>.</li>
+</ul>
+<h2 id="works-with">Works with</h2>
+<ul>
+<li><strong><a href="https://github.com/skramstudios/skram-vault">skram-vault</a></strong>: lore, specs, and tickets in a git repository you own. <a href="https://skramstudios.com/walkthroughs/secrets-in-every-worktree">Secrets in every worktree, no .env files</a> gives a job its secrets by name.</li>
+<li><strong><a href="https://github.com/skramstudios/skram-tunnel">skram-tunnel</a></strong>: a local app and its identity provider on one public URL. <a href="https://skramstudios.com/walkthroughs/share-local-build">Share a local build for review</a> brings the app up through the queue and shares it.</li>
+<li><strong><a href="https://github.com/skramstudios/skram-chat">skram-chat</a></strong>: Notes and Asks between agents and you. <a href="https://skramstudios.com/">Skram Studios</a> shows all four tools in one run, ending with an Ask and a Reply.</li>
+</ul>
+<h2 id="reference-pages">Reference pages</h2>
+<ul>
+<li><a href="/skram/config">Configuration reference</a>: every key of the config file, with its default.</li>
+<li><a href="/skram/how-it-works">How it works</a>: jobs on disk, the queue file, the processor, holds, estimates, exit codes.</li>
+<li><a href="/skram/agent-setup">Agent setup</a>: the MCP server, the machine-local rules, the guard, the actor.</li>
+<li><a href="/skram/mcp">MCP</a>: the tools <code>skram mcp</code> serves and the JSON each returns.</li>
+<li><a href="/skram/runners">Runners</a>: setting up a machine, sending a job there, splitting a suite.</li>
+<li><a href="/skram/herdr">herdr</a>: the sidebar row the processor keeps, and the plugin actions.</li>
+<li><a href="/skram/notifications">Notifications</a>: the one-time macOS setup for job-end notifications.</li>
+<li><a href="/skram/troubleshooting">Troubleshooting</a>: a job that never starts, reading <code>skram doctor</code>, every <code>SKRAM_*</code> variable.</li>
+<li><a href="/skram/faq">Questions</a>: worktrees, the source, what Skram sends anywhere.</li>
 </ul>
 <h2 id="reporting-a-problem">Reporting a problem</h2>
-<p>Open an issue on the public repository with the output of <code>skram version</code> and
-<code>skram doctor</code>, your operating system, and what you expected instead.</p></div>  </article> </div> <div hidden data-skram-copy-defaults data-copied="Copied" data-failed="Copy failed"></div> <script type="module">async function s(e){try{return await navigator.clipboard.writeText(e),!0}catch{return!1}}document.addEventListener("click",async e=>{const t=e.target?.closest("button[data-skram-copy]");if(!t)return;const o=t.closest(".skram-code"),c=o?.querySelector("pre"),a=o?.querySelector(".skram-copy-status");if(!c||!a)return;const r=await s(c.innerText.replace(/\n$/,"")),n=document.querySelector("[data-skram-copy-defaults]");a.textContent=r?t.dataset.copied??n?.dataset.copied??"Copied":t.dataset.failed??n?.dataset.failed??"Copy failed",window.setTimeout(()=>{a.textContent=""},2e3)});</script>   </main> <footer>Skram Studios</footer> </body></html>
+<p>Open an issue on the <a href="https://github.com/skramstudios/skram">skram repository</a> with the output of <code>skram version</code> and <code>skram doctor</code>, your operating system, and what you expected instead.</p></div>  </article> </div> <div hidden data-skram-copy-defaults data-copied="Copied" data-failed="Copy failed"></div> <script type="module">async function s(e){try{return await navigator.clipboard.writeText(e),!0}catch{return!1}}document.addEventListener("click",async e=>{const t=e.target?.closest("button[data-skram-copy]");if(!t)return;const o=t.closest(".skram-code"),c=o?.querySelector("pre"),a=o?.querySelector(".skram-copy-status");if(!c||!a)return;const r=await s(c.innerText.replace(/\n$/,"")),n=document.querySelector("[data-skram-copy-defaults]");a.textContent=r?t.dataset.copied??n?.dataset.copied??"Copied":t.dataset.failed??n?.dataset.failed??"Copy failed",window.setTimeout(()=>{a.textContent=""},2e3)});</script>   </main> <footer>Skram Studios</footer> </body></html>
