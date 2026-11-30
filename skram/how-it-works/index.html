@@ -121,7 +121,9 @@ reads them (the artifacts archive is for you to unpack, <code>tar -xzf</code>):<
 <span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> explain</span><span style="color:#F97583"> &#x3C;</span><span style="color:#9ECBFF">item-or-jo</span><span style="color:#E1E4E8">b</span><span style="color:#F97583">></span><span style="color:#6A737D">            # status, reason, stderr tail, what to run next; env, checkouts and rerun on any job</span></span></code></pre></div>
 <p>Nothing cleans them up on its own. <code>skram prune</code> removes old job directories,
 artifacts archive included; a running job, a job the live queue still refers
-to, and a directory with no readable <code>status.json</code> are always kept.</p>
+to, and a directory with no readable <code>status.json</code> are always kept. Beyond the
+age cutoffs, <code>retention.max_size</code> caps the total: the oldest completed jobs go
+first, then the oldest failed ones.</p>
 <h2 id="the-queue-file">The queue file</h2>
 <p>The queue is one JSON file and a lock beside it:</p>
 <div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>~/.local/share/skram/queue/</span></span>
@@ -919,7 +921,7 @@ read are the same ones <code>skram status</code>, <code>skram logs</code>, and <
 already read straight off the disk.</p>
 <hr>
 <p>Elsewhere: the docs <a href="/skram">index</a> lists every page, and the
-<a href="https://github.com/skramstudios/skram/blob/v0.24.1/README.md">README</a> has the install steps and the first loop. Every
+<a href="https://github.com/skramstudios/skram/blob/v0.25.0/README.md">README</a> has the install steps and the first loop. Every
 configuration key — <code>resource:</code> and <code>ephemeral:</code> above, and the two
 directories — has its entry in the <a href="/skram/config">configuration reference</a>, and
 an item that never starts is the first subject of

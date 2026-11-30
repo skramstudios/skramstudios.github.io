@@ -320,6 +320,14 @@ files.</p>
 <td><code>docker compose up</code>, <code>docker compose down</code></td>
 <td>blocked</td>
 </tr>
+<tr>
+<td><code>docker system prune</code>, <code>docker image prune</code>, <code>docker builder prune</code>, <code>docker buildx prune</code>, <code>docker volume prune</code>, <code>docker container prune</code>, <code>docker rmi</code>, <code>docker image rm</code></td>
+<td>blocked — Docker clean-up, anywhere; the reason names <code>skram maintain</code></td>
+</tr>
+<tr>
+<td><code>docker ps</code>, <code>docker image ls</code>, <code>docker system df</code>, <code>docker info</code></td>
+<td>allowed — reads</td>
+</tr>
 </tbody>
 </table>
 <p>The reason it prints is the command to run instead:</p>

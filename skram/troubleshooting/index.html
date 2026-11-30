@@ -375,7 +375,9 @@ the only <code>[!!]</code> line and the run stops there, with exit 1:</p>
 <code>preflight.min_free_disk</code> (default 5GB) on the machine it would have run on,
 named in <code>reason_detail</code> with the space measured and the floor. Nothing was
 recorded in the ledger for it. Free space on that machine, then run it
-again; re-queueing it before then fails it the same way. When the
+again; re-queueing it before then fails it the same way. <code>skram maintain</code>
+is the queued clean-up (<code>skram maintain --runner &#x3C;name></code> for a runner;
+<code>--dry-run</code> previews); the guard blocks a raw <code>docker prune</code>. When the
 <a href="/skram/config#reaper"><code>reaper:</code></a> block is on, Skram has already reaped once
 there before failing the job, and <code>reason_detail</code> ends with <code>a reap was tried first</code> and what it freed: what is left is not the reaper’s to remove
 (other images, volumes, a cluster, old job directories). <code>skram doctor</code>
@@ -389,8 +391,8 @@ full while the host has room. Free space the same way, then run it again.</p>
 inside Docker Desktop or OrbStack that is short, against
 <code>preflight.docker_min_free</code> (default 10GB), whatever the host disk shows.
 Free space inside the engine: take down a local cluster that holds images
-and volumes (a <code>cluster-down</code> target, if the project has one), remove images
-and build cache (<code>skram reap --dry-run</code> shows what the reaper would remove),
+and volumes (a <code>cluster-down</code> target, if the project has one), run
+<code>skram maintain</code> (<code>skram maintain --dry-run</code> shows what it would remove),
 or raise the engine’s disk limit in its settings.</p>
 <h3 id="the-docker-engine-is-down">The Docker engine is down</h3>
 <p>A job that fails with reason <code>docker_down</code> never started: its project’s
@@ -407,28 +409,48 @@ again. Reaping cannot help: it needs the engine to answer.</p>
 that the engine stopped answering (<code>Cannot connect to the Docker daemon</code>,
 <code>Docker Desktop is unable to start</code>), and <code>reason_detail</code> is that line. The
 fix is the same. Neither reason says anything about the code.</p>
-<p>Two commands reclaim space, and neither is automatic on its own.</p>
+<p>Two commands reclaim space, and neither is automatic on its own;
+<code>skram maintain</code> queues both as one job.</p>
 <p><strong>Old jobs.</strong> Each job keeps three files forever until something removes
 them. <code>skram prune</code> removes job directories older than a cutoff — 30 days for
-completed jobs, 90 days for failed and killed ones by default. Running jobs
-and jobs still referenced by the queue are never removed, and neither is a
-directory with no <code>status.json</code>.</p>
+completed jobs, 90 days for failed and killed ones by default — and then, when
+all job directories together are still over a size budget (10GB by default),
+the oldest completed jobs and then the oldest failed ones until they fit; see
+<a href="/skram/config#retention"><code>retention:</code></a>. Running jobs and jobs still referenced by
+the queue are never removed, and neither is a directory with no <code>status.json</code>
+(it counts toward the size).</p>
 <div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> prune</span><span style="color:#79B8FF"> --dry-run</span></span>
-<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> prune</span><span style="color:#79B8FF"> --older-than</span><span style="color:#9ECBFF"> 720h</span><span style="color:#79B8FF"> --keep-failed</span><span style="color:#9ECBFF"> 2160h</span></span></code></pre></div>
-<p><strong>Docker images and build cache.</strong> <code>skram reap</code> removes timestamped image
-tags beyond a keep count and prunes build caches to a budget, on the host
-Docker daemon only: registries, cluster runtimes, and volumes are never
-touched. Named tags never match the pattern and are never removed.</p>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> prune</span><span style="color:#79B8FF"> --older-than</span><span style="color:#9ECBFF"> 720h</span><span style="color:#79B8FF"> --keep-failed</span><span style="color:#9ECBFF"> 2160h</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> prune</span><span style="color:#79B8FF"> --max-size</span><span style="color:#9ECBFF"> 5GB</span></span></code></pre></div>
+<p><strong>Docker images and build cache.</strong> <code>skram reap</code> removes every image no
+container uses that is older than <code>reaper.unused_after</code> (24h by default),
+whatever its tag, then prunes the build cache of every running builder by age and to a cap, on the host Docker
+engine only: cluster runtimes and volumes are never touched. Images matching
+<code>reaper.keep</code> stay.</p>
 <div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> reap</span><span style="color:#79B8FF"> --dry-run</span></span>
-<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> reap</span><span style="color:#79B8FF"> --cache-only</span><span style="color:#79B8FF"> --cache-budget</span><span style="color:#9ECBFF"> 20GB</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> reap</span><span style="color:#79B8FF"> --cache-budget</span><span style="color:#9ECBFF"> 20GB</span></span>
 <span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> reap</span><span style="color:#79B8FF"> --runner</span><span style="color:#9ECBFF"> mini</span><span style="color:#79B8FF"> --dry-run</span></span></code></pre></div>
-<p>It reads the <a href="/skram/config"><code>reaper:</code> section of the config</a> for which
-repositories are eligible and what the budgets are; the flags override it for
-one run. If <code>reaper.after_targets</code> is configured, a reap also runs inside a
+<p>It reads the <a href="/skram/config"><code>reaper:</code> section of the config</a> for the age, the
+keep list and the budgets; <code>--dry-run</code> and <code>--cache-budget</code>
+change one run. If <code>reaper.after_targets</code> is configured, a reap also runs inside a
 matching job after it succeeds; <code>SKRAM_REAP_DISABLE=1</code> skips that automatic
 pass and leaves <code>skram reap</code> alone. <code>--runner &#x3C;name></code> reaps a
-<a href="/skram/runners#reaping-a-runners-docker">runner</a> instead, with this machine’s
-<code>reaper:</code> section; a matching job sent to a runner reaps there.</p>
+<a href="/skram/runners#reaping-a-runners-docker">runner</a> instead, by the <code>reaper:</code>
+section of the runner’s own config; a matching job sent to a runner reaps
+there the same way.</p>
+<p><strong>Both, as one queued job.</strong> <code>skram maintain</code> queues a maintenance job that
+runs the reap, then the prune to the <code>retention:</code> budget. It waits for the
+jobs running in every lane of a project whose <code>tools:</code> names <code>docker</code>, holds
+those lanes and their resources until it ends, and leaves other lanes
+running, so a clean-up never lands between a build and the job that uses
+its image. It shows as <code>maintain</code> in <code>skram status</code>, <code>queue list</code>, <code>wait</code>,
+<code>explain</code>, <code>logs</code> and the TUI. While one is pending, <code>skram maintain</code>
+returns it (<code>"reused": true</code> under <code>--json</code>) rather than queueing another,
+so a nightly schedule never stacks them. <code>--dry-run</code> prints what both steps
+would remove now and queues nothing. <code>skram doctor</code> shows when it last ran
+on this machine and what it freed.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> maintain</span><span style="color:#79B8FF"> --dry-run</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> maintain</span><span style="color:#79B8FF"> --json</span></span></code></pre></div>
 <h2 id="environment-variables">Environment variables</h2>
 <p>These are the variables the released binary reads. Nothing here needs to be
 set for normal use.</p>

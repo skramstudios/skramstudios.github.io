@@ -62,7 +62,7 @@ code, pre {
 <p>Skram reads one YAML file. This page lists every key it accepts, the default
 it uses when the key is absent, and what changes when you set it.</p>
 <p>The file is shared with the rest of the family: Skram reads <code>projects:</code>,
-<code>workflows:</code>, <code>reaper:</code>, <code>preflight:</code>, <code>repos:</code>, <code>logs_dir:</code>, and
+<code>workflows:</code>, <code>reaper:</code>, <code>preflight:</code>, <code>retention:</code>, <code>repos:</code>, <code>logs_dir:</code>, and
 <code>queue_dir:</code>, and ignores every other top-level block except the removed ones
 at the end of this page. Only <code>projects:</code> is required.</p>
 <ul>
@@ -71,6 +71,7 @@ at the end of this page. Only <code>projects:</code> is required.</p>
 <li><a href="#workflows"><code>workflows:</code></a></li>
 <li><a href="#reaper"><code>reaper:</code></a></li>
 <li><a href="#preflight"><code>preflight:</code></a></li>
+<li><a href="#retention"><code>retention:</code></a></li>
 <li><a href="#repos"><code>repos:</code></a></li>
 <li><a href="#logs_dir-and-queue_dir"><code>logs_dir:</code> and <code>queue_dir:</code></a></li>
 <li><a href="#blocks-another-product-owns">Blocks another product owns</a></li>
@@ -592,7 +593,8 @@ nothing else changes.</p>
 blocks the ones that would bypass the queue: a project’s ops script anywhere
 (unless the target is ephemeral), a <code>make</code>, <code>task</code>, or <code>just</code> target of a
 project that applies where the command runs and is backed by that file, and
-<code>kubectl</code> mutations, <code>docker build</code>, and <code>compose up</code>/<code>down</code> anywhere. It
+<code>kubectl</code> mutations, <code>docker build</code>, <code>compose up</code>/<code>down</code>, and Docker
+clean-up (<code>prune</code>, <code>rmi</code>; use <code>skram maintain</code>) anywhere. It
 fails open: anything it cannot judge is allowed.</p>
 <div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">projects</span><span style="color:#E1E4E8">:</span></span>
 <span class="line"><span style="color:#85E89D">  my-app</span><span style="color:#E1E4E8">:</span></span>
@@ -746,26 +748,24 @@ one of the projects.</p>
 <code>status.json</code> names the workflow as <code>_workflow/&#x3C;name></code>, and its exit code is
 the first failing step’s.</p>
 <h2 id="reaper"><code>reaper:</code></h2>
-<p>Repeated image builds fill the Docker disk. The reaper removes old image tags
-(timestamp tags unless you say otherwise) and prunes build caches to a budget.
-It touches the Docker daemon on this machine only: no registry, no cluster
-runtime, no volume.</p>
+<p>Repeated image builds fill the Docker disk. The reaper cleans the machine’s
+whole Docker engine: it removes every image no container uses once it is old
+enough, whatever its tag, then prunes the build cache of every running builder by age and down to a cap. It touches the
+Docker engine on this machine only: no cluster runtime, no volume.</p>
 <div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">reaper</span><span style="color:#E1E4E8">:</span></span>
 <span class="line"><span style="color:#85E89D">  enabled</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span></span>
-<span class="line"><span style="color:#85E89D">  keep_tags</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">2</span></span>
-<span class="line"><span style="color:#85E89D">  tag_patterns</span><span style="color:#E1E4E8">:</span></span>
-<span class="line"><span style="color:#E1E4E8">    - </span><span style="color:#9ECBFF">'^\d{8}-\d{6}$'</span></span>
-<span class="line"><span style="color:#E1E4E8">    - </span><span style="color:#9ECBFF">'^(s\d+|sweep|local)-'</span></span>
+<span class="line"><span style="color:#85E89D">  unused_after</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">24h</span></span>
 <span class="line"><span style="color:#85E89D">  keep</span><span style="color:#E1E4E8">:</span></span>
 <span class="line"><span style="color:#E1E4E8">    - </span><span style="color:#9ECBFF">'localhost:6001/*:release-*'</span></span>
 <span class="line"><span style="color:#85E89D">  cache_budget</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">20GB</span></span>
-<span class="line"><span style="color:#85E89D">  image_repos</span><span style="color:#E1E4E8">:</span></span>
-<span class="line"><span style="color:#E1E4E8">    - </span><span style="color:#9ECBFF">'localhost:6001/*'</span></span>
-<span class="line"><span style="color:#85E89D">  builders</span><span style="color:#E1E4E8">:</span></span>
-<span class="line"><span style="color:#E1E4E8">    - </span><span style="color:#9ECBFF">multiarch</span></span>
+<span class="line"><span style="color:#85E89D">  volumes</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">anonymous</span></span>
+<span class="line"><span style="color:#85E89D">  kind</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">prune</span></span>
 <span class="line"><span style="color:#85E89D">  after_targets</span><span style="color:#E1E4E8">:</span></span>
 <span class="line"><span style="color:#E1E4E8">    - </span><span style="color:#9ECBFF">'my-app/build*'</span></span>
-<span class="line"><span style="color:#85E89D">  timeout</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">5m</span></span></code></pre></div>
+<span class="line"><span style="color:#85E89D">  timeout</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">5m</span></span>
+<span class="line"><span style="color:#85E89D">  registry</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    keep</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">3</span></span>
+<span class="line"><span style="color:#85E89D">    skip_while</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">Runner.Worker</span><span style="color:#E1E4E8">]</span></span></code></pre></div>
 <table>
 <thead>
 <tr>
@@ -781,72 +781,111 @@ runtime, no volume.</p>
 <td>turns on the automatic reaps: after a job matching <code>after_targets:</code>, and once before a job fails its <a href="#preflight">preflight</a> on disk. It does not gate the command: <code>skram reap</code> runs either way</td>
 </tr>
 <tr>
-<td><code>keep_tags:</code></td>
-<td><code>2</code></td>
-<td>how many tags to keep per tag pattern in each image repository, newest first by the image’s creation time (not the tag text)</td>
-</tr>
-<tr>
-<td><code>tag_patterns:</code></td>
-<td><code>['^\d{8}-\d{6}$']</code></td>
-<td>a list of regular expressions; a tag that matches one is eligible, and each pattern keeps its own newest <code>keep_tags:</code> (see below the table). The default matches timestamp tags such as <code>20260921-143005</code>, so <code>latest</code> and version tags are never removed</td>
-</tr>
-<tr>
-<td><code>tag_pattern:</code></td>
-<td>unset</td>
-<td>the older single-pattern key, read as a one-item <code>tag_patterns:</code>. Setting both keys is a config error</td>
+<td><code>unused_after:</code></td>
+<td><code>24h</code></td>
+<td>an image that no container uses, running or stopped, and that has been here longer than this, is removed, whatever its tag (a branch or lane tag, a timestamp, <code>latest</code>). A duration such as <code>12h</code> or <code>72h</code>, above zero. Age counts from when the image was built, pulled, or last tagged here, whichever is later, so a reproducible build stamped 1970 is as young as the day it arrived. An image exactly this old stays: it must be strictly older</td>
 </tr>
 <tr>
 <td><code>keep:</code></td>
 <td>empty</td>
-<td><code>repository:tag</code> glob patterns (for example <code>localhost:6001/*:release-*</code>) that are never removed, whatever group they fall in. A kept image does not use up a <code>keep_tags:</code> slot</td>
-</tr>
-<tr>
-<td><code>image_repos:</code></td>
-<td>empty</td>
-<td>glob patterns for the image repositories to look at, matched against the repository name as <code>docker image ls</code> prints it; <code>*</code> never crosses a <code>/</code>, so <code>localhost:6001/*</code> does not match a local-only <code>skram-e2e-app</code>, which needs its own <code>skram-e2e-*</code>. Nothing is reaped until this is set</td>
+<td><code>repository:tag</code> glob patterns (for example <code>localhost:6001/*:release-*</code>) that are never removed. <code>*</code> never crosses a <code>/</code>. An image with several tags is kept when any one of them matches</td>
 </tr>
 <tr>
 <td><code>cache_budget:</code></td>
 <td><code>20GB</code></td>
-<td>the build cache each builder is pruned down to</td>
+<td>the cap on each running builder’s build cache. Each builder is first pruned of cache unused for longer than <code>unused_after:</code>, then down to this size</td>
 </tr>
 <tr>
-<td><code>builders:</code></td>
-<td>empty</td>
-<td>extra buildx builders to prune besides the default one, which is always pruned. A builder that is not present is skipped</td>
+<td><code>volumes:</code></td>
+<td><code>anonymous</code></td>
+<td><code>anonymous</code> removes volumes that no container, running or stopped, uses and that Docker created without a name; named volumes are never removed. The step is skipped, with a log line, on a Docker older than 23.0 (or one whose version cannot be read), whose volume prune also removes named volumes. <code>off</code> skips the step. <code>--dry-run</code> lists the candidates</td>
+</tr>
+<tr>
+<td><code>kind:</code></td>
+<td><code>prune</code></td>
+<td><code>prune</code> runs <code>crictl rmi --prune</code> inside each running KinD node (a container of the <code>kindest/node</code> image), removing the images no pod there uses; a node whose prune fails is logged and the rest go on. <code>off</code> skips the step. <code>--dry-run</code> only counts each node’s images</td>
 </tr>
 <tr>
 <td><code>after_targets:</code></td>
 <td>empty</td>
-<td><code>project/target</code> glob patterns. After a job whose project and target match one, and only when it succeeded, a reap runs inside that job</td>
+<td><code>project/target</code> glob patterns. After a job whose project and target match one, and only when it succeeded, a reap runs inside that job. A project’s <a href="#disposable-images"><code>disposable_images:</code></a> are removed after a successful job whether or not it matches</td>
+</tr>
+<tr>
+<td><code>registry:</code></td>
+<td><code>keep: 3</code>, <code>skip_while: [Runner.Worker]</code></td>
+<td>retention for a registry container running on this machine, below</td>
 </tr>
 <tr>
 <td><code>timeout:</code></td>
 <td><code>5m</code></td>
-<td>the budget an automatic reap runs its whole pass under, and the per-call cap on every destructive docker call it makes (<code>rmi</code>, and the image/builder/buildx prunes — a big removal or a cache prune down to budget can legitimately take a while). A read-only call (<code>image ls</code>, <code>buildx inspect</code>, <code>system df</code>) is capped at a shorter, fixed 30s instead, so a wedged Docker daemon is killed rather than left to hang the job’s lane. A <code>system df</code> past its cap only skips the disk usage report. On any other expiry the reap logs which step timed out and stops there, and the job’s own exit code is unchanged</td>
+<td>the budget an automatic reap runs its whole pass under, and the per-call cap on every destructive docker call it makes (<code>rmi</code> and the builder/buildx prunes — a big removal or a cache prune down to budget can legitimately take a while). A read-only call (<code>image ls</code>, <code>ps</code>, <code>inspect</code>, <code>buildx inspect</code>, <code>system df</code>) is capped at a shorter, fixed 30s instead, so a wedged Docker daemon is killed rather than left to hang the job’s lane. A <code>system df</code> past its cap only skips the disk usage report. On any other expiry the reap logs which step timed out and stops there, and the job’s own exit code is unchanged</td>
 </tr>
 </tbody>
 </table>
-<p>Within a repository each tag pattern is its own group and keeps its own
-newest <code>keep_tags:</code>, so timestamp tags and a second scheme such as <code>s5-…</code> or
-<code>local-…</code> never push each other out. A tag matching several patterns belongs
-to the first.</p>
-<p>The older single-pattern form still works in place of <code>tag_patterns:</code>:</p>
-<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">reaper</span><span style="color:#E1E4E8">:</span></span>
-<span class="line"><span style="color:#85E89D">  tag_pattern</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">'^\d{8}-\d{6}$'</span></span></code></pre></div>
-<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> reap</span><span style="color:#79B8FF"> --dry-run</span><span style="color:#6A737D">            # list what would be removed</span></span></code></pre></div>
-<p>An automatic reap writes its output into the job’s log and never fails the
-job. Removing a tag that is in use is logged and skipped. A structural problem
-— an unparseable <code>tag_patterns:</code> entry, a Docker daemon that cannot be
-reached, or no <code>image_repos:</code> — fails the command, and is a log line when the
-reap runs after a job. One <code>SKRAM_*</code> variable skips automatic reaps without
-editing the file; <a href="/skram/troubleshooting">troubleshooting</a> lists it.</p>
-<p>When the Docker engine keeps images in the containerd image store, build cache
-is freed only by removing images, so a cache prune to budget can report 0B. The
-reap then logs one line saying so, and runs the prune anyway.</p>
-<p>The section also travels with every job sent to a <a href="/skram/runners">runner</a>, so a
-matching job reaps there, and <code>skram reap --runner &#x3C;name></code> reaps a runner now
-with this section and the command’s flags; see
+<p>The older keys <code>image_repos:</code>, <code>tag_pattern:</code>, <code>tag_patterns:</code> and
+<code>keep_tags:</code> are gone, and a config that still has one fails to load with a
+message naming <code>unused_after:</code> and <code>keep:</code>. Images are no longer chosen by
+repository or tag shape, because tags carry lanes and branches: age and use
+decide, and <code>keep:</code> protects what you want to stay. <code>builders:</code> is gone too:
+every running buildx builder, the default one included, is pruned, so a config
+that still lists <code>builders:</code> fails to load.</p>
+<p>A registry is local when a running container from a <code>registry</code> image
+(<code>registry:2</code>, <code>registry:3</code>) publishes a port on this machine. <code>skram maintain</code>
+asks each local registry for its repositories and tags over its HTTP API, keeps
+the newest <code>registry.keep:</code> digests per repository (a digest’s age is when its
+image was built; tags naming one digest share a slot), deletes the rest by
+digest, then runs the registry’s own <code>garbage-collect</code> inside the container. It
+never passes <code>--delete-untagged</code>, which would also drop the child manifests of
+multi-arch images. While a process named in <code>registry.skip_while:</code> (an exact
+process name, checked with <code>pgrep -x</code>) is running, the whole registry step is
+skipped with one log line, so a push in flight never loses layers; <code>[]</code> never
+skips. A registry that answers 405 to a delete runs without delete enabled: the
+reap logs <code>delete not enabled</code> once and skips it, and <a href="#reaper"><code>skram doctor</code></a>
+names it; set <code>REGISTRY_STORAGE_DELETE_ENABLED=true</code> on the container and
+recreate it. Any other registry (a cloud registry, or one on another machine)
+is remote: the reap never calls it, whatever host an image’s name carries, and
+only the local copies of its images are reaped as images. The reap that runs
+after a job does not touch registries, and neither does a manual <code>skram reap</code>
+(it runs outside the queue; its log says so): <code>skram maintain</code>, which holds
+every Docker lane, does.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> reap</span><span style="color:#79B8FF"> --dry-run</span><span style="color:#6A737D">            # list every image that would be removed, with its age</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> reap</span><span style="color:#79B8FF"> --image</span><span style="color:#9ECBFF"> 'e2e/*:*'</span><span style="color:#6A737D">    # also remove these now, whatever their age</span></span></code></pre></div>
+<h3 id="disposable-images">Disposable images</h3>
+<p>Some images are never worth keeping once a job is done, such as the ones an
+end-to-end run builds. List them under the project:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">projects</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  my-app</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    disposable_images</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">'e2e/*:*'</span><span style="color:#E1E4E8">]</span></span></code></pre></div>
+<p>Each entry is a <code>repository:tag</code> glob, the syntax of <code>keep:</code> above. When a job
+of that project succeeds, the matching images are removed on the machine that
+ran it, whatever their age, inside the job and before it ends. That happens
+even when no <code>after_targets:</code> entry names the target; then only these images
+go, and the rest of the engine is left to the usual reap. When one does name
+it, a single pass does both. A failed, killed or cancelled job removes nothing.
+An image a container uses stays, and so does one <code>keep:</code> matches. A job sent
+to a <a href="/skram/runners">runner</a> removes them there, and the runner’s own <code>keep:</code>
+wins. <code>enabled: false</code> here, or <code>SKRAM_REAP_DISABLE=1</code>, turns it off.
+<code>skram reap --image &#x3C;glob></code> (repeatable, also <code>--runner</code>) removes matching
+images the same way now, along with the usual reap; the log marks each image
+removed as <code>disposable</code>, <code>--image</code> or <code>aged</code>. <code>--dry-run</code> lists them.</p>
+<p>The reap logs which image store the engine uses (<code>image store: containerd</code> or
+<code>classic</code>), then each image it removes and, for the images step, how many
+images and tags went and how much disk that freed. An image a container uses
+cannot go; if a removal is refused anyway it is logged and skipped.
+An automatic reap writes the same lines into the job’s log and never fails
+the job. A structural problem — a Docker daemon that cannot be reached, or a
+list of images or containers that cannot be read — fails the command, and is a
+log line when the reap runs after a job. One <code>SKRAM_*</code> variable skips
+automatic reaps without editing the file; <a href="/skram/troubleshooting">troubleshooting</a>
+lists it.</p>
+<p>The cache step runs after the images step, and logs per builder what it pruned
+and the step’s total freed, read from <code>docker system df</code> once its figure stops
+falling. When the Docker engine keeps images in the containerd image store,
+build cache is held by the images built from it and is freed only once they are
+gone, so a prune that ran first would free nothing; the order is the fix.</p>
+<p>On a <a href="/skram/runners">runner</a>, this section decides only whether a sent job reaps
+afterwards (<code>enabled:</code> and <code>after_targets:</code>). How a runner reaps, for that
+reap, for <code>skram reap --runner &#x3C;name></code>, and for <code>skram maintain --runner &#x3C;name></code>, is the <code>reaper:</code> section in the runner’s own config; see
 <a href="/skram/runners#reaping-a-runners-docker">Reaping a runner’s Docker</a>.</p>
 <p>A docker call that hangs past its cap is killed either way — the 30s query
 cap or, for a removal or a prune, <code>timeout:</code>. Run by hand, <code>skram reap</code>
@@ -860,6 +899,8 @@ something that looks like a test failure.</p>
 <div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">preflight</span><span style="color:#E1E4E8">:</span></span>
 <span class="line"><span style="color:#85E89D">  min_free_disk</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">5GB</span></span>
 <span class="line"><span style="color:#85E89D">  docker_min_free</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">10GB</span></span>
+<span class="line"><span style="color:#85E89D">  reap_below</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">25GB</span></span>
+<span class="line"><span style="color:#85E89D">  docker_reap_below</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">30GB</span></span>
 <span class="line"><span style="color:#85E89D">  start_docker</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span></span>
 <span class="line"><span style="color:#85E89D">  docker_start_timeout</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">2m</span></span></code></pre></div>
 <table>
@@ -882,6 +923,16 @@ something that looks like a test failure.</p>
 <td>for a project whose <a href="#tools"><code>tools:</code></a> names <code>docker</code>: the least free space allowed inside the Docker engine’s own storage, written like <code>min_free_disk:</code>. <code>0</code> turns this floor off; the engine must still answer</td>
 </tr>
 <tr>
+<td><code>reap_below:</code></td>
+<td><code>25GB</code></td>
+<td>the soft floor above <code>min_free_disk:</code>: a job on this machine that finds less free space than this on that volume first waits for a maintenance job (see <a href="#a-soft-floor">A soft floor</a>). Written like <code>min_free_disk:</code>. <code>0</code> turns it off; a value below <code>min_free_disk:</code> is refused when the config loads</td>
+</tr>
+<tr>
+<td><code>docker_reap_below:</code></td>
+<td><code>30GB</code></td>
+<td>the same soft floor inside the Docker engine’s storage, for a project whose <code>tools:</code> names <code>docker</code>; must not be below <code>docker_min_free:</code>. <code>0</code> turns it off</td>
+</tr>
+<tr>
 <td><code>start_docker:</code></td>
 <td><code>true</code></td>
 <td>for a project whose <code>tools:</code> names <code>docker</code>: when the engine does not answer, start it once before failing the job (see <a href="#starting-a-stopped-engine">Starting a stopped engine</a>). <code>false</code> turns that off</td>
@@ -893,6 +944,23 @@ something that looks like a test failure.</p>
 </tr>
 </tbody>
 </table>
+<h3 id="a-soft-floor">A soft floor</h3>
+<p>Failing a job on a nearly full disk is a last resort, so there is a floor
+above it. When a job on this machine starts and the volume holding Skram’s
+data directory has less free than <code>reap_below:</code>, or the Docker engine’s
+storage has less than <code>docker_reap_below:</code>, Skram does not start the job. It
+queues one <a href="/skram/troubleshooting"><code>skram maintain</code></a> job ahead of it (the one
+already waiting, if there is one) and puts the job back at the head of its
+lanes right behind it. When maintenance has run, the job starts, and it is
+never sent back: if the disk is still low, it runs anyway, and below
+<code>min_free_disk:</code> it fails as <code>disk_full</code> as before.</p>
+<p>The job’s log carries one line, <code>waited for maintenance &#x3C;job> (&#x3C;time>)</code>, and
+<code>skram explain</code> names that job; while the job waits, <code>skram queue list</code> and
+<code>skram status --json</code> show <code>waited_for</code> on it. A job that shares no lane with a
+project that uses Docker has nothing to wait for and runs. A job sent to a
+<a href="/skram/runners#a-runners-soft-floor">runner</a> is judged the same way, against
+these floors, from what the runner’s first answer measured.
+<code>SKRAM_REAP_DISABLE=1</code> in the processor’s environment turns it off.</p>
 <p>The check is on with no <code>preflight:</code> block at all. It runs for every job
 except an <a href="#ephemeral">ephemeral target</a>, on the machine the job starts on:</p>
 <ul>
@@ -914,9 +982,9 @@ never waits for space to come back: free some (see
 again.</p>
 <h3 id="reaping-once-before-failing">Reaping once before failing</h3>
 <p>When a floor is short (the host’s <code>min_free_disk:</code> or the engine’s
-<code>docker_min_free:</code>) and the <a href="#reaper"><code>reaper:</code></a> block is on (<code>enabled: true</code>, with <code>image_repos:</code> set), Skram reaps once on the machine the job was
+<code>docker_min_free:</code>) and the <a href="#reaper"><code>reaper:</code></a> block is on (<code>enabled: true</code>), Skram reaps once on the machine the job was
 about to start on, then measures again. It is the same reap <code>skram reap</code>
-runs, with the block’s <code>keep_tags:</code>, <code>tag_patterns:</code>, <code>keep:</code> and
+runs, with the block’s <code>unused_after:</code>, <code>keep:</code> and
 <code>cache_budget:</code>, under its <code>timeout:</code>. On a runner it runs there, with this
 machine’s block, before anything is sent.</p>
 <p>The reap is part of the job’s own check: it is never a queued item, takes no
@@ -926,7 +994,7 @@ the job starts as usual and its log begins with that step. Still short, the
 job fails with <code>disk_full</code>, and <code>reason_detail</code> ends with what was tried,
 for example <code>…, below preflight.docker_min_free 10GB; a reap was tried first and freed 1.2GB</code>.</p>
 <p>A <code>docker_down</code> engine is never reaped: the job fails at once. With no
-<code>reaper:</code> block, <code>enabled: false</code>, no <code>image_repos:</code>, or
+<code>reaper:</code> block, <code>enabled: false</code>, or
 <code>SKRAM_REAP_DISABLE=1</code> on the machine that runs the queue, nothing is reaped
 and the job fails as soon as the floor is short.</p>
 <h3 id="the-docker-engine">The Docker engine</h3>
@@ -978,6 +1046,43 @@ with <code>docker_down</code>, and <code>reason_detail</code> ends with what was
 <code>start_docker:</code> and <code>docker_start_timeout:</code>, before anything is sent; a
 runner whose Skram cannot start an engine fails the job with <code>docker_down</code>
 and nothing pushed. <code>start_docker: false</code> turns the attempt off.</p>
+<h2 id="retention"><code>retention:</code></h2>
+<p>How much job history <a href="#logs_dir-and-queue_dir"><code>skram prune</code></a> keeps.</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">retention</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  max_size</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">10GB</span></span>
+<span class="line"><span style="color:#85E89D">  older_than</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">720h</span></span>
+<span class="line"><span style="color:#85E89D">  keep_failed</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">2160h</span></span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>max_size:</code></td>
+<td><code>10GB</code></td>
+<td>a budget for all job directories together, written like <code>min_free_disk:</code>. A job directory counts whole, its <code>artifacts.tar.gz</code> included; so does one with no readable <code>status.json</code>, though that one is never removed. After the age rules, if more than the budget is left, <code>skram prune</code> removes the oldest completed jobs first, then the oldest failed and killed ones, until the rest fit. <code>0</code> turns the budget off</td>
+</tr>
+<tr>
+<td><code>older_than:</code></td>
+<td><code>720h</code></td>
+<td>how long completed jobs are kept, a duration such as <code>168h</code></td>
+</tr>
+<tr>
+<td><code>keep_failed:</code></td>
+<td><code>2160h</code></td>
+<td>how long failed and killed jobs are kept</td>
+</tr>
+</tbody>
+</table>
+<p>A running job and a job the live queue still refers to are never removed, even
+over budget; if only those are left, the budget stays exceeded. The flags
+<code>--older-than</code>, <code>--keep-failed</code> and <code>--max-size</code> override the file for one run,
+and the file overrides the defaults. <code>skram prune --dry-run</code> reports what it
+would remove and how much space that frees.</p>
 <h2 id="repos"><code>repos:</code></h2>
 <p>A repo is one upstream, with the checkouts of it on this machine. The block
 says what is true inside those checkouts: which projects apply there, and
@@ -1052,7 +1157,8 @@ created yet, which is not an issue.</p>
 <code>raw.log</code> (everything the job printed), <code>events.jsonl</code> (one JSON object per
 line), and <code>status.json</code> (project, target, actor, exit code, timing). Job
 history, and so every estimate, is read from these directories, and
-<code>skram prune</code> removes the old ones.</p>
+<code>skram prune</code> removes the old ones, and keeps the rest under
+<a href="#retention"><code>retention:</code></a>’s size budget.</p>
 <p><code>queue_dir:</code> holds <code>queue.json</code> (the items, the hold, the drain flag), the
 lock file that guards it, <code>queue-history/</code> (archived queue files), and
 <code>queue-processor.log</code>.</p>
@@ -1142,4 +1248,4 @@ not exist, a backend file it cannot find, an <code>expose:</code> or <code>ephem
 that is not a target, a repo with no checkout here, an input with no default
 directory here, and a path whose casing differs from disk.</p>
 <p>Back to the <a href="/skram">documentation index</a>, or the
-<a href="https://github.com/skramstudios/skram/blob/v0.24.1/README.md">README</a> for installing Skram and the first loop.</p></div>  </article> </div> <div hidden data-skram-copy-defaults data-copied="Copied" data-failed="Copy failed"></div> <script type="module">async function s(e){try{return await navigator.clipboard.writeText(e),!0}catch{return!1}}document.addEventListener("click",async e=>{const t=e.target?.closest("button[data-skram-copy]");if(!t)return;const o=t.closest(".skram-code"),c=o?.querySelector("pre"),a=o?.querySelector(".skram-copy-status");if(!c||!a)return;const r=await s(c.innerText.replace(/\n$/,"")),n=document.querySelector("[data-skram-copy-defaults]");a.textContent=r?t.dataset.copied??n?.dataset.copied??"Copied":t.dataset.failed??n?.dataset.failed??"Copy failed",window.setTimeout(()=>{a.textContent=""},2e3)});</script>   </main> <footer>Skram Studios</footer> </body></html>
+<a href="https://github.com/skramstudios/skram/blob/v0.25.0/README.md">README</a> for installing Skram and the first loop.</p></div>  </article> </div> <div hidden data-skram-copy-defaults data-copied="Copied" data-failed="Copy failed"></div> <script type="module">async function s(e){try{return await navigator.clipboard.writeText(e),!0}catch{return!1}}document.addEventListener("click",async e=>{const t=e.target?.closest("button[data-skram-copy]");if(!t)return;const o=t.closest(".skram-code"),c=o?.querySelector("pre"),a=o?.querySelector(".skram-copy-status");if(!c||!a)return;const r=await s(c.innerText.replace(/\n$/,"")),n=document.querySelector("[data-skram-copy-defaults]");a.textContent=r?t.dataset.copied??n?.dataset.copied??"Copied":t.dataset.failed??n?.dataset.failed??"Copy failed",window.setTimeout(()=>{a.textContent=""},2e3)});</script>   </main> <footer>Skram Studios</footer> </body></html>

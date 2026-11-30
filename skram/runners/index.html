@@ -189,10 +189,10 @@ be reached yet is still declared and the command exits 1.</p>
 <span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> runner</span><span style="color:#9ECBFF"> list</span><span style="color:#79B8FF"> --json</span><span style="color:#6A737D">   # the same, keyed by runner name</span></span></code></pre></div>
 <p><code>skram runner list</code> reads the config and this machine’s record of each
 runner’s last answer, and contacts no runner:</p>
-<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>RUNNER     SSH                    TOOLS               DEFAULT FOR  LAST PROBE             FREE DISK  DOCKER</span></span>
-<span class="line"><span>build-box  build-box              -                   -            unreachable, 2h5m ago  -          -</span></span>
-<span class="line"><span>mini       mini                   -                   -            never                  -          -</span></span>
-<span class="line"><span>studio     me@studio.example.net  node, pnpm, docker  api          ok, 3m ago             120GB      OrbStack (context orbstack), up, 31GB free</span></span></code></pre></div>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>RUNNER     SSH                    TOOLS               DEFAULT FOR  LAST PROBE             FREE DISK  DOCKER                                      STORE</span></span>
+<span class="line"><span>build-box  build-box              -                   -            unreachable, 2h5m ago  -          -                                           -</span></span>
+<span class="line"><span>mini       mini                   -                   -            never                  -          -                                           -</span></span>
+<span class="line"><span>studio     me@studio.example.net  node, pnpm, docker  api          ok, 3m ago             120GB      OrbStack (context orbstack), up, 31GB free  containerd</span></span></code></pre></div>
 <p><code>LAST PROBE</code> is the outcome of the last hello (the first call Skram makes to a
 runner before a job, and in <code>runner check</code> and <code>doctor</code>) this machine made to
 the runner (<code>ok</code>, <code>unreachable</code>, <code>declined</code>, or <code>never</code> when there has been
@@ -201,7 +201,10 @@ none) and how long ago it was, so a machine that went offline shows as
 hello measured on the volume holding Skram’s data there. <code>DOCKER</code> is the
 Docker engine the runner’s <code>docker</code> context reached (<code>Docker Desktop</code>,
 <code>OrbStack</code> or <code>Docker Engine</code>), the context, <code>up</code> or <code>down</code>, and the free
-space inside its storage; Skram measures the engine only in a hello for a
+space inside its storage. <code>STORE</code> is the engine’s image store, <code>containerd</code> or
+<code>classic</code>; <code>runner check</code> and <code>doctor</code> show it as an <code>image store</code> row, and a
+classic store is information with the steps to switch (<code>docker system prune -a --volumes</code>, then turn on “Use containerd for pulling and storing images” in
+Docker Desktop’s settings; OrbStack already uses it), never a failure. Skram measures the engine only in a hello for a
 project whose <a href="/skram/config#tools"><code>tools:</code></a> names <code>docker</code>. A later hello that
 did not ask keeps what the last one found and adds how old it is (<code>as of 3h ago</code>). <code>-</code> is a value no hello has measured (an unreachable runner, an older
 Skram there, or Docker never asked for), never zero. To refresh the columns,
@@ -518,33 +521,75 @@ checkout itself does not travel. Each input in the <code>inputs</code> of the it
 <div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#9ECBFF">"inputs"</span><span style="color:#E1E4E8">: {</span><span style="color:#79B8FF">"LIB_DIR"</span><span style="color:#E1E4E8">: {</span><span style="color:#79B8FF">"repo"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"lib"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"dir"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"/src/lib--T-1"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"sent"</span><span style="color:#E1E4E8">: {</span><span style="color:#79B8FF">"head"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"…"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"commit"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"…"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"dirty"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">}}}</span></span></code></pre></div>
 <p>The config the runner receives holds the job’s project, with its path and
 every input’s pointing at the runner’s worktrees, and only the <code>repos:</code>
-entries the job reads, plus this machine’s <code>reaper:</code> section; no other project
-or repo leaves this machine. The target sees the same <code>env:</code> values, <code>--env</code>
+entries the job reads, plus whether the job reaps afterwards (<code>reaper:</code>’s
+<code>enabled:</code> and <code>after_targets:</code>); no other project or repo leaves this
+machine. The target sees the same <code>env:</code> values, <code>--env</code>
 values, <code>SKRAM_ACTOR</code>, and herdr workspace and session as it would here. An
 input checkout removed before the job starts fails it as <code>checkout_removed</code>,
 and the runner is never contacted.</p>
 <h2 id="reaping-a-runners-docker">Reaping a runner’s Docker</h2>
 <p>Image builds fill a runner’s Docker disk as they fill this machine’s. The
-<a href="/skram/config#reaper"><code>reaper:</code> section</a> of this machine’s config goes with every
-sent job, so a job whose project and target match <code>after_targets:</code> and that
-succeeds reaps on the runner afterwards, inside the job: the reap’s lines are
-in the job’s log before it ends, and it never fails the job.
-<code>SKRAM_REAP_DISABLE=1</code> here skips that reap there too.</p>
+machine that owns an engine decides how it is reaped: every reap on a runner
+reads the <a href="/skram/config#reaper"><code>reaper:</code> section</a> of the runner’s own Skram
+config (<code>~/.config/skram/config.yaml</code> there): <code>unused_after:</code>, <code>keep:</code>,
+<code>cache_budget:</code>, <code>volumes:</code>, <code>kind:</code>, <code>registry:</code> and <code>timeout:</code>. A runner
+with no config, or one whose <code>reaper:</code> section does not load, is reaped by the
+defaults, and the reap’s first line says which:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>reaper policy: this runner's own (/Users/you/.config/skram/config.yaml)</span></span>
+<span class="line"><span>reaper policy: defaults (no skram config at /Users/you/.config/skram/config.yaml)</span></span></code></pre></div>
+<p>This machine still decides whether a sent job reaps when it succeeds: its
+<code>reaper:</code> section’s <code>enabled:</code> and <code>after_targets:</code> go with the job, and a
+match reaps on the runner afterwards, inside the job: the reap’s lines are in
+the job’s log before it ends, and it never fails the job.
+<code>SKRAM_REAP_DISABLE=1</code> here skips that reap there too, and so does
+<code>enabled: false</code> in the runner’s own <code>reaper:</code> section.</p>
 <p>To reap a runner now, name it:</p>
 <div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> reap</span><span style="color:#79B8FF"> --runner</span><span style="color:#9ECBFF"> mini</span><span style="color:#79B8FF"> --dry-run</span><span style="color:#6A737D">    # what would be removed there</span></span>
 <span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> reap</span><span style="color:#79B8FF"> --runner</span><span style="color:#9ECBFF"> mini</span><span style="color:#6A737D">              # remove it</span></span></code></pre></div>
-<p>The reap runs on the runner with this machine’s <code>reaper:</code> section and the
-command’s own flags (<code>--dry-run</code>, <code>--keep</code>, <code>--cache-budget</code>, <code>--images-only</code>,
-<code>--cache-only</code>); its output streams back and the exit code is the reap’s. The
-runner needs no Skram config, and nothing is queued, so it can run while a job
-builds there: an image that job is using survives, because its removal fails
-and is skipped. A name not under <code>runners:</code> is refused with the declared ones;
-<code>--runner local</code> is the plain reap on this machine. A runner whose owner
+<p>The reap runs on the runner by its own policy, plus this command’s own flags
+(<code>--dry-run</code>, <code>--cache-budget</code>); its output streams back and the exit code is
+the reap’s. Nothing is queued, so it can run while a job builds there: an
+image that job is using survives, because its removal fails and is skipped. A
+name not under <code>runners:</code> is refused with the declared ones; <code>--runner local</code>
+is the plain reap on this machine. A runner whose owner
 <a href="#declining-runner-jobs">declines runner jobs</a> declines this too.</p>
-<p><code>image_repos:</code> globs match the repository name as <code>docker image ls</code> prints it
-on the machine being reaped, and <code>*</code> never crosses a <code>/</code>. Images a runner
-builds for itself (<code>skram-e2e-app</code>, say) have no registry prefix, so they need
-their own glob (<code>skram-e2e-*</code>) beside <code>localhost:6001/*</code>.</p>
+<p>Explicit removals from this machine never override the runner’s own <code>keep:</code>.
+<code>skram reap --runner mini --image 'e2e/*:*'</code> asks the runner to remove those
+images whatever their age, and a project’s
+<a href="/skram/config#disposable-images"><code>disposable_images:</code></a> does the same after a job
+that succeeded there; an image the runner’s <code>keep:</code> matches, or that a
+container there uses, stays either way.</p>
+<p>The reap covers the runner’s whole Docker engine: any image no container
+there uses and older than <code>unused_after:</code> goes, whatever its repository or
+tag, so there is no list of repositories to keep in step with what the runner
+builds. <code>keep:</code> globs match <code>repository:tag</code> as <code>docker image ls</code> prints it on
+the runner, and <code>*</code> never crosses a <code>/</code>.</p>
+<h3 id="maintenance-on-a-runner">Maintenance on a runner</h3>
+<p><code>skram maintain --runner &#x3C;name></code> queues a maintenance job for that runner
+instead of this machine:</p>
+<div class="skram-code"><button type="button" class="skram-copy" data-skram-copy="" aria-label="Copy code">Copy</button><span class="skram-copy-status" role="status" aria-live="polite"></span><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> maintain</span><span style="color:#79B8FF"> --runner</span><span style="color:#9ECBFF"> mini</span><span style="color:#79B8FF"> --dry-run</span><span style="color:#6A737D">   # what the runner's own pass would remove</span></span>
+<span class="line"><span style="color:#B392F0">skram</span><span style="color:#9ECBFF"> maintain</span><span style="color:#79B8FF"> --runner</span><span style="color:#9ECBFF"> mini</span><span style="color:#6A737D">             # queue it</span></span></code></pre></div>
+<p>It holds the same resources as <code>skram maintain</code> here (every resource of a
+project whose <code>tools:</code> names <code>docker</code>), but on the runner’s lanes,
+<code>&#x3C;resource>@mini</code>, and it takes those resources’ leases on the runner, so it
+waits for the jobs running there and keeps new ones out until it ends. A job
+here on the same resource runs beside it. It runs the runner’s engine pass by
+the runner’s own policy and comes home like a sent job: its log streams here
+as it runs, <code>skram kill</code> ends it and frees the leases there, and its
+<code>status.json</code> names the runner and what it freed. It has no prune step: the
+runner’s job storage is pruned each time a job is sent to it (<code>prune_after:</code>,
+see <a href="#runner-storage">Runner storage</a>). While one is pending for that runner,
+asking again returns it. <code>skram doctor</code>’s maintenance line stays about this
+machine.</p>
+<h3 id="a-runners-soft-floor">A runner’s soft floor</h3>
+<p>The <a href="/skram/config#a-soft-floor">soft floor</a> applies to a job sent to a runner
+too. The runner’s first answer measures its disk (and the Docker engine’s
+storage for a project that uses Docker); when that is under this machine’s
+<code>preflight.reap_below:</code> or <code>docker_reap_below:</code> but above the fail floors,
+nothing is sent: Skram queues a maintenance job for that runner ahead of the
+job on its lanes, the job right behind it. Once maintenance has run, the job
+is sent, whatever the figure is then. The job’s log says <code>waited for maintenance &#x3C;job></code>, as a job here does. <code>SKRAM_REAP_DISABLE=1</code> in the
+processor’s environment turns it off.</p>
 <h2 id="sharing-a-resource-with-the-runner">Sharing a resource with the runner</h2>
 <p>Every resource is guarded by a lease on the machine that has it. A job takes
 the lease for each of its <code>resource:</code> names as it starts and gives it back
@@ -695,8 +740,9 @@ volume holding Skram’s data on the runner, or
 inside the Docker engine. With the <a href="/skram/config#reaper"><code>reaper:</code></a> block on,
 Skram has already <a href="/skram/config#reaping-once-before-failing">reaped there once</a>
 and <code>reason_detail</code> ends with what that freed. Free space on the runner
-(<code>skram reap --runner &#x3C;name></code>, see <a href="#reaping-a-runners-docker">Reaping a runner’s
-Docker</a>), or run the job here.</li>
+(<code>skram maintain --runner &#x3C;name></code> or <code>skram reap --runner &#x3C;name></code>, see
+<a href="#reaping-a-runners-docker">Reaping a runner’s Docker</a>), or run the job
+here.</li>
 <li><strong><code>docker_down</code></strong>: for Docker Desktop and OrbStack, Skram has already
 <a href="/skram/config#starting-a-stopped-engine">started the engine there once</a>, and
 <code>reason_detail</code> names the command and how it ended. Restart the engine on
